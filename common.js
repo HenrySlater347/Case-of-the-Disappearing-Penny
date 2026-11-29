@@ -177,6 +177,26 @@
   const us = usRaw.map(r => ({ year: r[0], cpi: r[1], infl: r[2], pp: r[3], idx: (r[3] / 32.52) * 100, nom: spendBy.get(r[0])[1], real: spendBy.get(r[0])[2] }));
   us.forEach((d, i) => { d.realChg = i ? (d.real / us[i - 1].real - 1) * 100 : null; d.nomChg = i ? (d.nom / us[i - 1].nom - 1) * 100 : null; });
 
+
+  /* ---------- Evidence Room additions ---------- */
+  // University of Oregon Klio, "Debasement of Antoninianus, 238-274" (klio.uoregon.edu/maps/re/debasement2.htm), after Walker.
+  // [mid year, label, weight g, purity %, silver g]
+  const klioAnt = [[238,"Pupienus & Balbinus, 238",4.79,49.5,2.38],[238.5,"Gordian III, 238",4.50,48.5,2.20],[241,"Gordian III, 241",4.43,44.5,1.98],[243,"Gordian III, 243",4.16,41.5,1.62],[244,"Philip, 244",4.12,43,1.74],[248,"Philip, 248",4.12,47,1.94],[250,"Trajan Decius, 250",3.97,41,1.64],[251,"Trebonianus Gallus, 251",3.46,36,1.26],[253,"Aemilian, 253",3.53,35.5,1.26],[253.5,"Valerian, 253",3.10,22,0.68],[257.5,"Valerian, 255-60",3.07,19,0.58],[260,"Gallienus, 260",3.03,18,0.54],[262,"Gallienus, 261-63",2.97,15.5,0.46],[264,"Gallienus, 263-65",2.75,13,0.38],[265.5,"Gallienus, 265-66",2.81,9,0.31],[267.5,"Gallienus, 267-68",2.69,6,0.16],[268.2,"Claudius II, 268",2.95,3,0.09],[269,"Claudius II, 269",2.60,2,0.05],[270,"Claudius II, 270",3.39,3,0.10],[270.5,"Aurelian, 270",3.15,2.5,0.08],[274,"Aurelian, 274",3.88,5,0.20]]
+    .map(r => ({ x: r[0], label: r[1], wg: r[2], pct: r[3], ag: r[4] }));
+
+  // US Mint annual reports (total unit cost to produce and distribute, cents), FY2005-2024, as tabulated by CoinNews.
+  const coinCost = [[2005,0.97,4.84],[2006,1.21,5.97],[2007,1.67,9.53],[2008,1.42,8.83],[2009,1.62,6.03],[2010,1.79,9.22],[2011,2.41,11.18],[2012,2.00,10.09],[2013,1.83,9.41],[2014,1.66,8.09],[2015,1.43,7.44],[2016,1.50,6.32],[2017,1.82,6.60],[2018,2.06,7.53],[2019,1.99,7.62],[2020,1.76,7.42],[2021,2.10,8.52],[2022,2.72,10.41],[2023,3.07,11.54],[2024,3.69,13.78]]
+    .map(r => ({ year: r[0], cent: r[1], nickel: r[2] }));
+
+  // Legionary base pay, denarii a year. Augustus and Domitian are well attested; Severus and Caracalla are modern
+  // estimates (after M.A. Speidel, JRS 82, 1992) and disputed, so each carries a range. Silver per coin from Walker.
+  const armyPay = [
+    { who: "Augustus", year: 14, pay: 225, lo: 225, hi: 225, ag: 3.81, coin: "denarius at 98% silver" },
+    { who: "Domitian", year: 84, pay: 300, lo: 300, hi: 300, ag: 3.06, coin: "denarius after the 85 cut, 93.5%" },
+    { who: "Septimius Severus", year: 197, pay: 450, lo: 400, hi: 500, ag: 1.82, coin: "denarius at 56.5%", est: true },
+    { who: "Caracalla", year: 212, pay: 675, lo: 600, hi: 750, ag: 1.66, coin: "denarius at 51.5%", est: true }
+  ];
+
   /* ---------- Measures: each returns [{x (calendar), y, label, approx}] ---------- */
   const MEASURES = {
     rome: {
@@ -383,5 +403,5 @@
     };
   }
 
-  global.PENNY = { PAL, SERIES, romeWalker, romeBP, celtic, celticQual, ptolSeries, ptolCoins, tudor, us, MEASURES, indexed, fmtYear, makeCoin, guilloche, silverScale, makeMelt, makeWaffle };
+  global.PENNY = { PAL, SERIES, klioAnt, coinCost, armyPay, romeWalker, romeBP, celtic, celticQual, ptolSeries, ptolCoins, tudor, us, MEASURES, indexed, fmtYear, makeCoin, guilloche, silverScale, makeMelt, makeWaffle };
 })(window);

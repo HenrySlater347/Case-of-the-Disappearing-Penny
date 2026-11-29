@@ -69,6 +69,18 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance
 
 /* ---------- Personal narrative (prologue / epilogue) ---------- */
 .note-sec { padding-block: 72px; }
+.hero .question { font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); color: var(--brass-hi); margin: 18px 0 0; }
+.beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 22px; }
+.beats > div { border-top: 2px solid var(--brass-hi); padding-top: 8px; }
+.beats b { display: block; font-family: var(--f-type); font-weight: normal; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-hi); margin-bottom: 4px; }
+.beats span { font-size: 17px; line-height: 1.4; color: var(--text); }
+.beats-ink > div { border-top-color: var(--bronze); }
+.beats-ink b { color: var(--red); }
+.beats-ink span { color: #2b2a26; }
+.chapter-head .beats { max-width: 52em; }
+.bridge { padding-block: 56px; background: var(--band); border-block: 1px solid var(--rule); }
+@media (max-width: 640px) { .beats { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+
 .letter { max-width: 760px; margin: 0 auto; padding: 44px clamp(22px, 5vw, 64px) 48px; position: relative; }
 .letter .eyebrow { color: var(--red); }
 .letter h2 { font-size: clamp(26px, 3.4vw, 38px); color: var(--ink); margin: 8px 0 20px; }
@@ -103,7 +115,8 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance
 .figure svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
 /* chart text */
-svg text { font-family: var(--f-type); fill: var(--muted); }
+svg text { font-family: var(--f-type); }
+svg text:not([fill]) { fill: var(--muted); }
 .axis path, .axis line { stroke: var(--rule); }
 .axis text { font-size: 11.5px; fill: var(--muted); }
 .grid line { stroke: var(--rule); stroke-dasharray: 2 4; }
@@ -209,48 +222,23 @@ svg text { font-family: var(--f-type); fill: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .step::before { transition: none; } }
 
-/* ---------- Designer's annotations: slate panel, IBM Plex, deliberately outside the story's warm palette ---------- */
-.anno { --a-bg: #4A5560; --a-fg: #E4E6E8; --a-dim: #C3C9CC; --a-line: rgba(228,230,232,.35);
-  background: var(--a-bg); color: var(--a-fg); font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.55;
-  border: 1px dashed var(--a-line); padding: 16px 20px 16px; margin-block: 22px 30px; max-width: 62em; position: relative; }
-.anno .anno-tag { display: inline-flex; align-items: center; gap: 8px; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
-  color: #1F2A2E; background: #E4E6E8; padding: 3px 8px; margin-bottom: 10px; }
-.anno .anno-tag::before { content: "✎"; font-size: 12px; letter-spacing: 0; }
-.anno p { margin: 0 0 .6em; color: var(--a-fg); font-size: 15px; }
-.anno p:last-child { margin-bottom: 0; }
-.anno ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; border-top: 1px solid var(--a-line); padding-top: 10px; }
-.anno li { color: var(--a-dim); font-size: 13.5px; }
-.anno li b { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--a-fg); margin-right: 8px; }
-.anno ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
-.anno ol li { color: var(--a-fg); font-size: 14px; }
-.anno-band { background: #3A434B; border-bottom: 1px solid rgba(228,230,232,.18); padding-block: 6px; }
-.anno-band .anno { background: transparent; border: 0; padding-inline: 0; margin-block: 14px; }
-body.no-anno .anno, body.no-anno .anno-band { display: none; }
-.anno-toggle { position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-  background: #4A5560; color: #E4E6E8; border: 1px solid rgba(228,230,232,.5); padding: 9px 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
-.anno-toggle:hover { background: #E4E6E8; color: #1F2A2E; }
-.anno-toggle[aria-pressed="false"] { opacity: .75; }
 </style>
 </head>
 <body>
-<div class="anno-band"><div class="wrap"><aside class="anno" aria-label="Annotation: How this page works"><div class="anno-tag">Annotation · How this page works</div><p>I built this page as a scrollytelling case file in seven movements. It opens with my personal <b>prologue</b>, moves through four historical cases (I&nbsp;Rome, II&nbsp;Britain, III&nbsp;Alexandria, IV&nbsp;London), ties them together with <b>the red string</b>, opens the sealed <b>Case V</b> (the US dollar) and its continuation on nominal and real spending (<b>concern, and hope</b>), sums every case up in <b>the verdict</b>, and closes with my <b>epilogue</b>.</p><p>I gave every case the same three beats so you only have to learn the pattern once: (1) a <b>sticky chart</b> that changes as the paper notes scroll past it, (2) a full-width <b>breakout</b> visual that restates the case at a glance, and (3) a paper <b>summary folder</b> with the headline figures. I don't name a culture until its case opens, and I hold the dollar back until the end so the macro point lands as the reveal.</p><ul><li><b>Colour</b>I use silver to verdigris as my data language: the lighter the coin, the purer the metal; bronze and green mean it is failing. Bronze, brass, file paper and the red string carry my story. I put these notes in slate so they sit outside both palettes.</li><li><b>Type</b>I chose Cinzel for titles because it echoes Roman inscriptions, Special Elite for evidence tags and chart labels as my investigator's typewriter, and Crimson Pro for the narrative.</li><li><b>Copy</b>I write for history readers first: every economic term is explained where it appears, and every figure in the text comes from the case files. The headings, dates, chart labels, figures and sources are real.</li><li><b>Charts</b>Every sticky chart has a hover layer: move or drag across it to scrub through the records, and the coin in the corner repaints to match.</li><li><b>Reading</b>Use the ✎ button at the bottom right to hide my notes for a clean read.</li></ul></aside>
-</div></div>
 <!-- ======================= HERO ======================= -->
 <header class="hero">
   <canvas id="guilloche" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <div class="eyebrow">A case file</div>
+      <div class="eyebrow">Case file · opened 12 November 2025</div>
       <h1>The Case of the <span>Disappearing Penny</span></h1>
-      <p class="dek">On 12 November 2025 the United States struck its last penny, a coin that cost 3.69 cents to make. The penny did not vanish that day. It had been disappearing for two thousand years, in every treasury that spent more than it could tax.</p>
+      <p class="dek">In Philadelphia, a press struck the last penny the United States will ever make for circulation. Each had cost 3.69 cents to make and deliver, and each was worth one cent. The penny isn't gone. It is fading out of use, slowly, the way silver once faded out of Roman coins. And this has happened before. Again and again.</p>
+      <p class="question">Why does it keep happening?</p>
       <div class="scroll-cue">Scroll to open the file</div>
-      <aside class="anno" aria-label="Annotation: Opening"><div class="anno-tag">Annotation · Opening</div><p>I open on Exhibit A, an antoninianus of Tetricus I at about 2% silver, and I deliberately don't explain it yet. I animate it from bright silver to corroded bronze on load so you see the whole story in one object before you know what you're looking at.</p></aside>
-
     </div>
     <div class="exhibitA">
       <svg id="coinA" viewBox="-130 -130 260 260" role="img" aria-label="Sketch of a worn bronze coin with traces of silver"></svg>
-      <div class="tag paper"><b>Exhibit A.</b> An antoninianus of Tetricus I, AD 270 to 273, dug up at Winchester. It was made to pass for silver. It is about 2% silver.</div>
+      <div class="tag paper"><b>Exhibit A.</b> A Roman coin dug up at Winchester, struck in the early 270s AD to pass for silver. It is about 2% silver. It is the first clue.</div>
     </div>
   </div>
 </header>
@@ -258,15 +246,20 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 <!-- ======================= PROLOGUE ======================= -->
 <section class="note-sec">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Prologue"><div class="anno-tag">Annotation · Prologue</div><p>This is my personal way in: sorting pennies with my grandfather, and his jar of pre-1982 copper cents. I wanted a first-person, human way in before any data appears, and the 1982 change from copper to zinc quietly sets up Exhibit Z at the end. I set it on a pinned paper sheet with a drop cap so it reads as a letter from me, not as one of the case notes.</p></aside>
     <article class="letter paper">
-      <div class="eyebrow">Prologue</div>
-      <h2>The Pennies My Grandfather Kept</h2>
-      <p class="lead">My grandfather counted his change. Every evening it came out of his pocket and onto the kitchen table, and I was allowed to help sort it: quarters, dimes, nickels, and a long tail of pennies. He had one rule I didn't understand for years. Pennies dated before 1982 went into a separate jar. Those, he said, were the real ones.</p>
-      <p>He was right, in a way a ten-year-old couldn't appreciate. A penny struck before 1982 is 95% copper and weighs 3.11 grams. That year the Mint switched to a zinc core under a thin copper skin, 2.5 grams, because copper had become too expensive to put in a one-cent coin. The coin looked the same. The face value was the same. What was inside it had changed, and almost nobody noticed. He noticed.</p>
-      <p>I work in markets now. My job is weighing financial risk, and I spend a lot of time watching how numbers are explained to the public, and how often they are explained badly. Words like "money printing," "the deficit" and "debasement" come up in the news every week and slide past most people, because nothing connects them to anything we can hold. That matters. Policy the public can't follow is policy the public can't check.</p>
-      <p>So this file starts with something you can hold: five coins, from five places, across two thousand years, each recording in its own metal the moment a government ran short of money. Read them the way a detective would. Evidence first, verdict last.</p>
-      <div class="sig">Henry Slater</div>
+      <div class="eyebrow">The briefing</div>
+      <h2>The Last Penny</h2>
+      <p class="lead">On 12 November 2025, the Treasurer of the United States pressed a button at the Philadelphia Mint, and the last circulating penny dropped out of the press. The Mint had made the coin for 232 years. It stopped because each penny now cost 3.69 cents to produce, counting the metal, the labor and the shipping, and was worth one cent.</p>
+      <p>Nothing was recalled. Your pennies are still money: about 114 billion of them sit in jars, drawers and cash registers, and they will drift out of use over years, not overnight. That is why this is the case of the <i>disappearing</i> penny, not the vanished one. The coin is fading the way the silver faded from a Roman coin, so gradually that almost nobody noticed while it happened.</p>
+      <p>Which is what makes it a case. Rulers separated by oceans and centuries, who never heard of one another, kept arriving at the same quiet moment: the money in people's hands stopped being worth what it said. The question is why.</p>
+      <p>Every case in this file has the same three parts. Watch for them each time:</p>
+      <div class="beats beats-ink">
+        <div><b>The coin</b><span>What people trusted, and what was in it.</span></div>
+        <div><b>The pressure</b><span>The bill a ruler couldn't pay.</span></div>
+        <div><b>The cut</b><span>What quietly changed inside the money.</span></div>
+      </div>
+      <p>We begin at the original crime scene: Rome, under its first emperor.</p>
+      <div class="sig">Henry</div>
     </article>
   </div>
 </section>
@@ -275,29 +268,27 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 <section class="chapter" id="rome">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="case-no">Case I · Rome</div>
+      <div class="case-no">Case I · Rome · the original crime scene</div>
       <h2>The denarius</h2>
-      <p>Rome did not wreck its money with one bad decision. It took nearly three centuries of small, reasonable-sounding ones. Watch the silver.</p>
+      <p>Rome gets the deepest look, because it has everything a case needs: a motive, a method and three centuries of evidence. Its emperors needed to pay an army without raising taxes, and they controlled the mint. Watch the silver.</p><div class="beats"><div><b>The coin</b><span>The denarius: 3.89 grams, about 98% silver.</span></div><div><b>The pressure</b><span>An army whose pay was the empire's biggest bill.</span></div><div><b>The cut</b><span>Less silver in every coin, reign after reign, for nearly 300 years.</span></div></div>
     </div>
-        <aside class="anno" aria-label="Annotation: Case I · Rome · scrolling chart"><div class="anno-tag">Annotation · Case I · Rome · scrolling chart</div><p>I drive one chart with seven notes: denarius fineness by reign from Walker's XRF data, 27 BC to AD 301. Each note reveals more of the line, swaps my annotation and re-colours the coin in the corner from silver toward verdigris.</p><p>In note I-b I add a dashed brass line for silver weight per coin, to show that Nero hid the loss in the weight. In note I-g I overlay Butcher &amp; Ponting's drilled-sample results in red. That's my source-criticism beat for specialist readers.</p><ul><li><b>Data</b>Walker 1976-78 (34 reigns); Butcher &amp; Ponting 2005 (12 periods). I draw values recorded only as ranges with dashed segments and range bars.</li><li><b>Interaction</b>Scroll-driven; hover any point for the ruler, dates and note.</li></ul></aside>
     <div class="scrolly" data-chapter="rome">
       <div class="steps">
         <div class="step"><div class="card paper"><div class="ex">Exhibit I-a · 27 BC to AD 14</div><h3>The Emperor's Standard</h3><p>When Augustus took sole power, the denarius was the backbone of the Mediterranean economy: 3.89 grams at about 98% silver. A legionary earned roughly 225 denarii a year, and soldiers' pay is the thread to follow. The army was Rome's largest bill. Whenever that bill outgrew the taxes, the mint was the easiest place to find the difference.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit I-b · AD 64</div><h3>Nero Shrinks the Coin</h3><p>In July AD 64 fire destroyed much of Rome, and Nero had a city to rebuild. His mint barely touched the silver content at first. It made the coin smaller instead: 3.89 grams down to 3.18, and 22% less silver in every coin. If you have ever found a familiar candy bar a little lighter at the same price, you have met Nero's reform.</p><div class="note">The dashed brass line is silver per coin, in grams. It falls harder than the fineness line above it. That gap is the part of the cut nobody was meant to see.</div></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit I-b · AD 64</div><h3>Nero Shrinks the Coin</h3><p>In July AD 64 fire destroyed much of Rome, and Nero had a city to rebuild. His mint barely touched the silver content at first. It made the coin smaller instead: 3.89 grams down to 3.18, and 22% less silver in every coin. If you have ever found a familiar candy bar a little lighter at the same price, you have met Nero's reform.</p><div class="note">The dashed brass line is silver per coin, in grams. It falls harder than the silver-share line above it. That gap is the part of the cut nobody was meant to see.</div></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit I-c · AD 82 to 85</div><h3>Domitian Tries to Undo It</h3><p>In AD 82 Domitian did something rare: he put the denarius back to 98% silver. Around 84 he also raised army pay by a third, to 300 denarii. By 85 he had cut the silver back to 93.5%. A government can promise sound money, or a large raise for its soldiers. Domitian discovered it could not easily afford both.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit I-d · AD 107 to 211</div><h3>A Century of Quiet Cuts</h3><p>No emperor in this stretch announced a debasement. Trajan, Antoninus Pius and Marcus Aurelius each shaved a few points, from 89% down to 79%, while Marcus fought on the Danube and a plague swept the empire. Then Septimius Severus raised army pay for the first time in over a century and took the coin down to 56.5%. His reported advice to his sons: enrich the soldiers, and scorn everyone else.</p></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit I-d · AD 107 to 211</div><h3>A Century of Quiet Cuts</h3><p>No emperor in this stretch announced a cut. Trajan, Antoninus Pius and Marcus Aurelius each shaved a few points, from 89% down to 79%, while Marcus fought on the Danube and a plague swept the empire. Then Septimius Severus raised army pay for the first time in over a century and took the coin down to 56.5%. His reported advice to his sons: enrich the soldiers, and scorn everyone else.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit I-e · AD 215 to 241</div><h3>Two Denarii on Paper</h3><p>In 215 Caracalla introduced a new coin, the antoninianus. It was valued at two denarii but carried only about one and a half denarii's worth of silver, like a gift card printed with $2 that buys $1.50 of goods. People responded the way people always do. They spent the new coins and hid the old ones. By Gordian III in 241 the coin was 48% silver. Half of every "silver" coin was now something else.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit I-f · AD 253 to 301</div><h3>Silver Skin</h3><p>Then the floor gave way. The Persians captured the emperor Valerian in 260, the empire split into rival states, and the mints ran flat out to pay whoever held the frontier. Under Gallienus the coin held about 5% silver; under Claudius II, 2 to 4%. It was bronze, dipped to look like silver. In 301 Diocletian tried to fix prices by law, on pain of death. Goods disappeared from the markets instead.</p><div class="note">After AD 253 the texts record only ranges (15-20%, 2-4%). I plot the midpoint and draw those stretches dashed.</div></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit I-g · Source criticism</div><h3>Don't Trust the Surface</h3><p>Here the evidence argues with itself. Walker measured with X-ray fluorescence, which reads only a coin's outer skin. Roman mints treated debased blanks in acid, stripping copper from the surface and leaving a bright, silver-rich layer, the same principle as a gold-plated watch. Butcher and Ponting drilled into the core instead. For Severus, Walker reads 56.5%; the drill finds 46%. When the two disagree, the surface is usually flattering the coin.</p><div class="note">Red marks are Butcher &amp; Ponting's drilled samples. I show both series and erase neither.</div></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit I-f · AD 253 to 301</div><h3>Silver Skin</h3><p>Then the floor gave way. The Persians captured the emperor Valerian in 260, the empire split into rival states, and the mints ran flat out to pay whoever held the frontier. Under Gallienus the coin held about 5% silver; under Claudius II, 2 to 4%. It was bronze, dipped to look like silver. In 301 Diocletian tried to fix prices by law, on pain of death. Goods disappeared from the markets instead.</p><div class="note">After AD 253 the coins vary from batch to batch, so scholars record ranges (15-20%, 2-4%), not single numbers. I plot the midpoint and draw those stretches dashed.</div></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit I-g · Source criticism</div><h3>Don't Trust the Surface</h3><p>Here the evidence argues with itself. Walker's figures come from an X-ray scan that reads only a coin's outer skin. Roman mints soaked their cheapened blanks in acid, stripping copper from the surface and leaving a bright, silver-rich layer, the same principle as a gold-plated watch. Butcher and Ponting drilled into the core instead. For Severus, Walker reads 56.5%; the drill finds 46%. When the two disagree, the surface is usually flattering the coin.</p><div class="note">Red marks are Butcher &amp; Ponting's drilled samples. I show both series and erase neither.</div></div></div>
       </div>
-      <div class="figure"><div class="plate"><div class="title">Silver fineness of the denarius by reign · % silver</div><svg></svg></div></div>
+      <div class="figure"><div class="plate"><div class="title">How much of the denarius was silver, by reign · %</div><svg></svg></div></div>
     </div>
   </div>
 </section>
 
 <section class="breakout" id="bo-rome">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Breakout · melting coins"><div class="anno-tag">Annotation · Breakout · melting coins</div><p>I give each reign one coin; the silver band from the bottom is its fineness and base metal fills the rest. I restate Case I in a form you can take in at a glance, laid out like a coin tray. I put dashed rings around values known only from ranges in the texts.</p><ul><li><b>Motion</b>The coins drain in sequence the first time this band scrolls into view; Replay reruns it.</li></ul></aside>
     <div class="bo-head">
       <div><div class="eyebrow">27 BC to c. AD 300 · silver content by reign</div><h2 class="bo-title">The coin that turned to <em>bronze</em></h2></div>
       <p class="bo-dek">Each disc is one reign, filled from the bottom with its share of silver. Read across the tray and the metal changes color under your eye, from bright coin to green-brown base metal, in about three hundred years.</p>
@@ -305,24 +296,23 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
     <div class="bo-viz" id="vizMelt"></div>
     <div class="bo-foot">
       <div class="key"><span><i class="c" style="background:var(--fine)"></i>Silver</span><span><i class="c" style="background:var(--bronze)"></i>Base metal</span><span><i class="c" style="border:1px dashed var(--paper)"></i>Estimated from texts</span><button type="button" class="replay" data-replay="melt">Replay</button></div>
-      <div class="src">Source: D.R. Walker, The Metrology of the Roman Silver Coinage (1976-78). Values after AD 253 are midpoints of recorded ranges.</div>
+      <div class="src">Source: D.R. Walker, The Metrology of the Roman Silver Coinage (1976-78), as tabulated by the University of Oregon Klio project. After AD 253 coins vary from batch to batch; values shown are midpoints of recorded ranges.</div>
     </div>
   </div>
 </section>
 
 <section class="summary">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Case I · summary"><div class="anno-tag">Annotation · Case I · summary</div><p>I close each case with a paper folder: four headline figures, a short recap and a sparkline of fineness indexed to 100. It gives skimmers the takeaway and gives every reader a pause before I reveal the next culture.</p></aside>
     <div class="folder paper">
       <div class="tab">Case I · Summary</div>
       <div class="sum-grid">
         <div class="tiles">
-          <div class="tile"><div class="v">98%</div><div class="k">Augustan fineness, 27 BC</div></div>
+          <div class="tile"><div class="v">98%</div><div class="k">Silver in Augustus's denarius, 27 BC</div></div>
           <div class="tile"><div class="v down">~5%</div><div class="k">Gallienus, AD 260s</div></div>
           <div class="tile"><div class="v">~300 yrs</div><div class="k">From standard to wash</div></div>
           <div class="tile"><div class="v">3</div><div class="k">Attempted recoveries: Domitian, Pertinax, Macrinus</div></div>
         </div>
-        <div class="sum-text"><h3>Death by a Thousand Cuts</h3><p>Rome's money did not fail in one crisis. It failed through routine. Each emperor inherited a coin slightly worse than his predecessor's and a bill slightly larger, and made whichever cut looked smallest at the time. Three tried to reverse course; none held. By the time Diocletian reached for price controls, the coin carried about a twentieth of Augustus's silver. This is chronic debasement: no single villain, just a habit.</p><svg class="spark" data-key="rome" data-m="fine" role="img" aria-label="Sparkline of Roman fineness"></svg></div>
+        <div class="sum-text"><h3>Death by a Thousand Cuts</h3><p>Rome's money did not fail in one crisis. It failed through routine. Each emperor inherited a coin slightly worse than his predecessor's and a bill slightly larger, and made whichever cut looked smallest at the time. Three tried to reverse course; none held. By the time Diocletian reached for price controls, the coin carried about a twentieth of Augustus's silver. No single villain, just a habit, and the hardest kind of damage to notice while it happens.</p><svg class="spark" data-key="rome" data-m="fine" role="img" aria-label="Sparkline of Roman fineness"></svg></div>
       </div>
     </div>
   </div>
@@ -332,16 +322,15 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 <section class="chapter" id="britain">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="case-no">Case II · Britain</div>
+      <div class="case-no">Case II · Britain · a second witness</div>
       <h2>Gold staters</h2>
-      <p>Britain's gold tells a faster story. Rome took three centuries to empty its coin. The Celtic stater lost most of its gold in a few generations, and war set the pace.</p>
+      <p>One case could be a Roman habit. A second, unrelated one starts to make a pattern. Britain's rulers never shared Rome's coins or its treasury, yet their gold tells the same story, faster, because war set the pace.</p><div class="beats"><div><b>The coin</b><span>The gold stater: 7.8 grams, about 75% gold.</span></div><div><b>The pressure</b><span>Caesar's war in Gaul, and the fighting around it.</span></div><div><b>The cut</b><span>Copper in place of gold, until copper was 70% of the coin.</span></div></div>
     </div>
-        <aside class="anno" aria-label="Annotation: Case II · Britain · scrolling chart"><div class="anno-tag">Annotation · Case II · Britain · scrolling chart</div><p>I break six staters into gold, silver and copper with stacked bars, revealed in date order, and track stater weight in a lower panel with the Gallic War shaded. The gold coin in the corner shifts toward copper as the alloy changes.</p><p>I hatch the metal the source didn't report rather than guess at it. I outline the Whitwell coin in red because it's a single surface XRF reading with an assigned date.</p><ul><li><b>Data</b>Van Arsdell, Celtic Coinage of Britain (electron microprobe, SEM-EDS, metrology).</li><li><b>Interaction</b>Scroll-driven; hover segments for bounds and method.</li></ul></aside>
     <div class="scrolly" data-chapter="celtic">
       <div class="steps">
         <div class="step"><div class="card paper"><div class="ex">Exhibit II-a · c. 125 BC</div><h3>Almost Pure Gold</h3><p>The first gold coins in Britain crossed the Channel from northern Gaul around 125 BC. They were large, 7.8 grams, and about 75% gold, with most of the rest silver: close to gold as it comes from the ground. Their design was a copy of a copy of Philip II of Macedon's gold stater, two centuries removed. These were not pocket change. They were most likely used for alliances, tribute and paying warriors.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit II-b · c. 100 to 75 BC</div><h3>Small Steps, Never Back Up</h3><p>Over the next fifty years the gold slipped below 70% and the silver rose above 25%. The weight fell too, from 7.8 to 6.45 grams, in steps of about 5% at a time. No single step was large enough to alarm anyone, which is exactly why it worked. It is the logic of the cereal box that loses a few grams each year. You only notice when you line the boxes up.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit II-c · 58 to 50 BC</div><h3>Caesar Comes to Gaul</h3><p>In 58 BC Julius Caesar marched into Gaul, and the coinage went to war with it. Gallic tribes needed gold to hire allies and pay fighters, and Britons crossed the Channel to help them, which Caesar later gave as his reason for invading Britain. In eight years the stater lost another tenth of its weight, 6.35 to 5.8 grams, and its gold fell below 60%. This is acute debasement: not drift, but emergency.</p></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit II-c · 58 to 50 BC</div><h3>Caesar Comes to Gaul</h3><p>In 58 BC Julius Caesar marched into Gaul, and the coinage went to war with it. Gallic tribes needed gold to hire allies and pay fighters, and Britons crossed the Channel to help them, which Caesar later gave as his reason for invading Britain. In eight years the stater lost another tenth of its weight, 6.35 to 5.8 grams, and its gold fell below 60%. This isn't drift. It's an emergency.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit II-d · after 50 BC</div><h3>Copper Takes Over</h3><p>After the war, British rulers began striking staters with their own names on them. They kept the look of a gold coin and changed what was inside: copper rose to 30-40%, replacing both gold and silver, and the coins turned reddish. By 10 BC the weight had settled at 5.4 grams. Not every tribe followed. The Iceni of Norfolk briefly restored their gold around 45 BC.</p><div class="note">The red outline is a single coin from the Whitwell hoard, read once at the surface, with a date I assigned. Its 48% gold is likely flattering. Hatching marks metal the source did not report; I don't guess it.</div></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit II-e · 1st century AD</div><h3>The Last Staters</h3><p>By the first century AD, seven late staters from two neighboring tribes, the Dobunni and the Corieltauvi, average about 20% gold, 10% silver and 70% copper. A coin that began as three-quarters gold was now mostly copper. The two tribes' coins match so closely that they may have shared a standard. In AD 43 Claudius invaded, and Roman coins soon replaced them.</p><div class="note">The 1st-century date is my assignment; the source does not give one. These are initial SEM-EDS results on seven coins.</div></div></div>
       </div>
@@ -352,7 +341,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="breakout" id="bo-celtic">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Breakout · 100 parts"><div class="anno-tag">Annotation · Breakout · 100 parts</div><p>I turn three staters into 10&nbsp;x&nbsp;10 grids, filled gold first, then silver, then copper. I wanted percentages you can count, so you can see copper take over the coin without reading a number.</p><ul><li><b>Motion</b>The cells fill in order on first view; Replay reruns it.</li></ul></aside>
     <div class="bo-head">
       <div><div class="eyebrow">Three staters · alloy by electron microprobe</div><h2 class="bo-title">A stater in <em>100 parts</em></h2></div>
       <p class="bo-dek">Each grid is one stater broken into a hundred parts, filled gold first, then silver, then copper. Count the gold squares as you go: about seventy-five, then under sixty, then twenty.</p>
@@ -367,7 +355,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="summary">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Case II · summary"><div class="anno-tag">Annotation · Case II · summary</div><p>I keep the same folder format as Case I so the rhythm stays predictable: gold at the start and end, the weight loss and the final copper share, with a sparkline of gold content.</p></aside>
     <div class="folder paper">
       <div class="tab">Case II · Summary</div>
       <div class="sum-grid">
@@ -377,7 +364,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
           <div class="tile"><div class="v">5.4 g</div><div class="k">Stater weight by c. 10 BC, from 7.8 g</div></div>
           <div class="tile"><div class="v down">70%</div><div class="k">Copper in the last staters</div></div>
         </div>
-        <div class="sum-text"><h3>War Spent the Gold</h3><p>The stater's gold share fell by nearly three-quarters, and it fell fastest when the fighting was closest. The weight dropped 31%, from 7.8 to 5.4 grams, and copper filled the space. There was no slow inherited habit here, as in Rome. Britain's coin was spent down in emergencies, war by war. Acute debasement is quicker to see, and quicker to hurt the people holding the coins.</p><svg class="spark" data-key="celtic" data-m="gold" role="img" aria-label="Sparkline of stater gold content"></svg></div>
+        <div class="sum-text"><h3>War Spent the Gold</h3><p>The stater's gold share fell by nearly three-quarters, and it fell fastest when the fighting was closest. The weight dropped 31%, from 7.8 to 5.4 grams, and copper filled the space. There was no slow inherited habit here, as in Rome. Britain's coin was spent down in emergencies, war by war. A cut made in an emergency is quicker to see, and quicker to hurt the people holding the coins.</p><svg class="spark" data-key="celtic" data-m="gold" role="img" aria-label="Sparkline of stater gold content"></svg></div>
       </div>
     </div>
   </div>
@@ -387,16 +374,15 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 <section class="chapter" id="alexandria">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="case-no">Case III · Alexandria</div>
+      <div class="case-no">Case III · Alexandria · a third witness</div>
       <h2>Ptolemaic bronze</h2>
-      <p>Egypt's Ptolemaic kings ran daily life on bronze, not silver. Their debasement often left the metal alone and changed the number on the coin. It is the most modern trick in the file.</p>
+      <p>Egypt's Ptolemaic kings ran daily life on bronze, not silver. Here the cut came two ways: first less metal, then something stranger. They left the coin alone and changed the number it was worth. It is the most modern trick in the file.</p><div class="beats"><div><b>The coin</b><span>A bronze Zeus Ammon coin: about 40 grams for 100 units.</span></div><div><b>The pressure</b><span>A twenty-year revolt, then a foreign invasion.</span></div><div><b>The cut</b><span>Less bronze per coin, then a bigger number on the same coin.</span></div></div>
     </div>
-        <aside class="anno" aria-label="Annotation: Case III · Alexandria · scrolling chart"><div class="anno-tag">Annotation · Case III · Alexandria · scrolling chart</div><p>I plot Ptolemaic bronze types as a scatter: face value across, mean weight up, dot size by specimens weighed. The slope of each line from the origin is grams of bronze per unit of value, so a flatter line means a debased standard.</p><p>In note III-c I animate one coin, Sv1424B, sliding from 100 to 120 units at the same 22.5 g. I wanted you to watch debasement by decree, with no new metal struck.</p><ul><li><b>Data</b>AJN 2021 metrological survey, 39 types, Svoronos numbers. Only Classes 2, 4 and 6 are dated; I place the rest by series order.</li><li><b>Interaction</b>Scroll-driven; hover any dot for catalogue number, weight and n.</li></ul></aside>
     <div class="scrolly" data-chapter="ptol">
       <div class="steps">
         <div class="step"><div class="card paper"><div class="ex">Exhibit III-a · late 3rd to early 2nd c. BC</div><h3>A Coin You Could Weigh</h3><p>Start with a heavy coin. In the late third century BC, Alexandria struck Zeus Ammon bronzes valued at 100 units and weighing 38.5 to 40.7 grams, about as much as sixteen modern pennies. That is 0.385 grams of bronze for every unit of value. On the chart, each coin sits on a line from the corner: the steeper the line, the more bronze each unit buys. Bronze paid for bread and wages, so this ratio touched daily life.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit III-b · 2nd c. BC</div><h3>Same Coin, Half the Metal</h3><p>A generation later the same 100-unit Zeus Ammon weighed 22.5 grams, about 42% less bronze for the same face value. It was the workhorse coin of its day; the survey counts 907 surviving specimens. The kingdom had reason to be short of money. From about 206 to 186 BC a revolt held Upper Egypt, and its taxes, out of the king's reach. Watch the lines from the corner flatten.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit III-c · 2nd c. BC</div><h3>Debasement by Decree</h3><p>Then the state found a way to debase without touching the metal. It re-tariffed the coin, which means it changed the official value the coin carried. (The word has nothing to do with import duties.) The same 22.5-gram coin was now worth 120 units instead of 100, so every debt counted in units could be paid with a sixth less bronze. Imagine your bank announcing that every $100 in your account is now $120, while prices are free to follow. You have more units. You don't have more money.</p></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit III-c · 2nd c. BC</div><h3>Same Coin, New Number</h3><p>Then the state found a way to cut without touching the metal. It simply raised the official value of the coin: the same 22.5-gram piece that had been worth 100 units was now worth 120. Every debt counted in units could be paid with a sixth less bronze. Imagine your bank announcing that every $100 in your account is now $120, while prices are free to follow. You have more units. You don't have more money.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit III-d · c. 168 to 163 BC</div><h3>The Queen's Low Point</h3><p>The low point carries a royal name. Coins inscribed for Queen Kleopatra, Cleopatra II, who shared the throne with her brothers, hold just 0.187 grams of bronze per unit, less than half the starting standard. The timing fits. From 170 to 168 BC the Seleucid king Antiochus IV invaded Egypt, and it took a Roman envoy, drawing a circle in the sand around him at Eleusis, to send him home. A kingdom that needs Rome to rescue it is a kingdom short of money.</p><div class="note">This is one of only three firmly dated groups in the survey (c. 168-163 BC). I place the others by their order in the series and mark them approximate.</div></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit III-e · 115 BC to 30 BC</div><h3>Back Up, But Not All the Way</h3><p>Then the trend turns. Dated coins of Ptolemy IX and Cleopatra III (c. 115-112 BC) carry more bronze per unit, and under Cleopatra VII the last Ptolemaic bronzes stamp their value on the face: Π for 80 units, M for 40. The 80-unit coin weighs 17.2 grams. Bronze per unit climbed from 49% of the original standard back to about 57%. Recovery was possible; full recovery never came. In 30 BC Egypt became a Roman province.</p></div></div>
       </div>
@@ -407,7 +393,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="breakout" id="bo-ptol">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Breakout · true weight"><div class="anno-tag">Annotation · Breakout · true weight</div><p>I draw four coins with area proportional to mean weight; the dashed ring is the 40.7 g Standard 3 coin. I wanted the cut to feel physical: the same Zeus Ammon type at nearly half the bronze, then re-tariffed upward.</p><ul><li><b>Motion</b>The coins scale up in sequence on first view; Replay reruns it.</li></ul></aside>
     <div class="bo-head">
       <div><div class="eyebrow">Zeus Ammon and Cleopatra VII · drawn to relative weight</div><h2 class="bo-title">Same god, <em>half the bronze</em></h2></div>
       <p class="bo-dek">Each coin is drawn to scale by weight; the dashed ring is the original 40.7-gram coin. Same god on the face, same 100 units in name, and visibly half the bronze.</p>
@@ -422,7 +407,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="summary">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Case III · summary"><div class="anno-tag">Annotation · Case III · summary</div><p>Here I pull out bronze per unit, the low point, the deepest cut and the re-tariffed coin, with a sparkline of grams per unit in series order.</p></aside>
     <div class="folder paper">
       <div class="tab">Case III · Summary</div>
       <div class="sum-grid">
@@ -432,7 +416,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
           <div class="tile"><div class="v down">-51%</div><div class="k">Deepest cut against Standard 3</div></div>
           <div class="tile"><div class="v">100 → 120</div><div class="k">Units on the same Sv1424B coin</div></div>
         </div>
-        <div class="sum-text"><h3>The Number Was the Lever</h3><p>Alexandria shows that debasement does not need cheaper metal. A decree will do: change what a coin is worth on paper, and every price and debt quietly adjusts around it. Bronze per unit fell by half in about forty years, then partly recovered under later rulers. The lesson cuts both ways. A state can cheapen its money with a number, and it can claw some of that back. It cannot easily undo all of it.</p><svg class="spark" data-key="ptol" data-m="gpu" role="img" aria-label="Sparkline of bronze per unit"></svg></div>
+        <div class="sum-text"><h3>The Number Was the Lever</h3><p>Alexandria shows that cutting money's value doesn't even need cheaper metal. A decree will do: change what a coin is worth on paper, and every price and debt quietly adjusts around it. Bronze per unit fell by half in about forty years, then partly recovered under later rulers. The lesson cuts both ways. A state can cheapen its money with a number, and it can claw some of that back. It cannot easily undo all of it.</p><svg class="spark" data-key="ptol" data-m="gpu" role="img" aria-label="Sparkline of bronze per unit"></svg></div>
       </div>
     </div>
   </div>
@@ -442,27 +426,25 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 <section class="chapter" id="london">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="case-no">Case IV · London</div>
+      <div class="case-no">Case IV · London · the witness that fought back</div>
       <h2>The Tudor penny</h2>
-      <p>England left the clearest paper trail in the file: signed contracts with the Tower Mint stating exactly how much silver every coin must hold. It also offers the rarest thing in this file, a government that undid most of the damage.</p>
+      <p>England left the clearest paper trail in the file: signed contracts with the Tower Mint stating exactly how much silver every coin must hold. It also offers the rarest thing in the file, a government that undid most of the damage.</p><div class="beats"><div><b>The coin</b><span>The sterling penny: 92.5% silver.</span></div><div><b>The pressure</b><span>Henry VIII's wars in France and Scotland.</span></div><div><b>The cut</b><span>Silver cut to a quarter in nine years, then mostly put back.</span></div></div>
     </div>
-        <aside class="anno" aria-label="Annotation: Case IV · London · scrolling chart"><div class="anno-tag">Annotation · Case IV · London · scrolling chart</div><p>I stack two panels on one timeline: Tower Mint indenture fineness as a step line above, fine silver in a single penny below, against the 1526 benchmark. I expand the x-axis for 1541-1554 so the Great Debasement is readable.</p><p>I dash the stretches where my file has no indenture, and the red tick in 1542 is Munro's alternative reading of an ambiguous indenture.</p><ul><li><b>Data</b>Challis 1992, App. 2 (indentures); Munro 2010 (penny fine silver).</li><li><b>Interaction</b>Scroll-driven; hover points for dates, wording and notes.</li></ul></aside>
     <div class="scrolly" data-chapter="tudor">
       <div class="steps">
         <div class="step"><div class="card paper"><div class="ex">Exhibit IV-a · 5 November 1526</div><h3>Sterling</h3><p>On 5 November 1526 the Tower Mint signed an indenture, a contract fixing the standard: 11 ounces 2 pennyweights of silver in every 12 ounces of metal. That is 92.5%, sterling, the same "925" stamped on silver jewelry today. The penny was made a little lighter that year, but its silver stayed honest at 0.639 grams. This is the benchmark. Everything after is measured against it.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit IV-b · 1542 to 1546</div><h3>The Great Debasement</h3><p>Henry VIII had wars in France and Scotland to pay for, and had already run through much of the wealth seized from the monasteries. In May 1542 he turned to the mint. Within four years the indentures fell from about 76% silver to 50%, then to one third, and the Crown kept the difference as profit on every coin. The silver wore so thin that the copper showed through on the tip of the king's nose on his own shillings. The public called him Old Coppernose.</p><div class="note">The 1542 indenture reads "10 oz sterling silver and 2 oz alloy." If those 10 ounces were themselves sterling, the coin was 77.08% silver: Munro's reading, the red tick. Challis reads 75.83%. I show both.</div></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit IV-b · 1542 to 1546</div><h3>Henry's Great Cut</h3><p>Henry VIII had wars in France and Scotland to pay for, and had already run through much of the wealth seized from the monasteries. In May 1542 he turned to the mint. Within four years the mint contracts fell from about 76% silver to 50%, then to one third, and the Crown kept the difference as profit on every coin. The silver wore so thin that the copper showed through on the tip of the king's nose on his own shillings. The public called him Old Coppernose.</p><div class="note">The 1542 indenture reads "10 oz sterling silver and 2 oz alloy." If those 10 ounces were themselves sterling, the coin was 77.08% silver: Munro's reading, the red tick. Challis reads 75.83%. I show both.</div></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit IV-c · 15 April 1551</div><h3>One Sixth of a Penny</h3><p>Henry died in 1547, but his son's government kept the presses running. In April 1551, under Edward VI, the standard reached 3 ounces in 12, one quarter silver. A penny now held 0.108 grams of silver, one sixth of the 1526 coin. Prices across England had risen sharply, and anyone paid in coin, which was nearly everyone, felt it.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit IV-d · October 1551 to June 1553</div><h3>Two Pennies at Once</h3><p>In October 1551 the mint began striking a fine penny again, 0.477 grams of silver, but kept issuing base coins beside it. For two years England had two pennies with the same face value and very different insides. People did what Thomas Gresham, then the Crown's agent in Antwerp, became famous for describing: they spent the bad coins and kept the good ones. If you have ever paid with a gift card before cash, you know the instinct.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit IV-e · 1553 to 1601</div><h3>Most of the Way Back</h3><p>Mary I restored a near-sterling standard in August 1553. Then, in 1560, Elizabeth I did the hard thing. Her Great Recoinage called in the base coin across the country, melted it and reissued it at full sterling. It is one of the few times in this file a government chose to repair its money instead of spending it down. The repair was partial: the new penny held 0.48 grams of silver, still a quarter less than in 1526, and in 1601 it was lightened again.</p></div></div>
       </div>
-      <div class="figure"><div class="plate"><div class="title">Tower Mint fineness, % silver · fine silver in one penny, g</div><svg></svg></div></div>
+      <div class="figure"><div class="plate"><div class="title">Silver share set by the mint contracts, % · silver in one penny, g</div><svg></svg></div></div>
     </div>
   </div>
 </section>
 
 <section class="breakout" id="bo-tudor">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Breakout · inside the penny"><div class="anno-tag">Annotation · Breakout · inside the penny</div><p>I put a silver disc inside each penny, sized to its fine silver; the dashed ring is the 1526 penny. I wanted to show the low of 1551, and that even Elizabeth's restored penny never refilled the ring.</p><ul><li><b>Motion</b>The discs shrink from the 1526 size on first view; Replay reruns it.</li></ul></aside>
     <div class="bo-head">
       <div><div class="eyebrow">1526 to 1601 · fine silver in one penny</div><h2 class="bo-title">What's left <em>inside the penny</em></h2></div>
       <p class="bo-dek">Each penny holds a silver disc drawn to the size of its fine silver; the dashed ring is the 1526 penny. Watch the disc nearly vanish in 1551, then return without ever quite filling the ring.</p>
@@ -477,7 +459,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="summary">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Case IV · summary"><div class="anno-tag">Annotation · Case IV · summary</div><p>I file sterling, the 1551 low, the 1601 penny and the permanent 27% loss, with a sparkline of fine silver per penny. This folder ends my historical cases.</p></aside>
     <div class="folder paper">
       <div class="tab">Case IV · Summary</div>
       <div class="sum-grid">
@@ -487,7 +468,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
           <div class="tile"><div class="v">0.464 g</div><div class="k">Fine silver per penny in 1601, from 0.639 g</div></div>
           <div class="tile"><div class="v down">-27%</div><div class="k">Silver never recovered after restoration</div></div>
         </div>
-        <div class="sum-text"><h3>Debased, Then Mostly Repaired</h3><p>Henry VIII and his son cut the penny's silver by five-sixths in nine years. His daughters spent the next decade putting it back. Elizabeth's recoinage restored sterling fineness, but never the old weight: the 1601 penny held 27% less silver than the 1526 one. London is the hopeful case in this file, and an honest one. Repair was possible. It was slow, deliberate and partial, and it took a ruler willing to absorb the cost instead of passing it on.</p><svg class="spark" data-key="tudor" data-m="penny" role="img" aria-label="Sparkline of fine silver per penny"></svg></div>
+        <div class="sum-text"><h3>Cut, Then Mostly Repaired</h3><p>Henry VIII and his son cut the penny's silver by five-sixths in nine years. His daughters spent the next decade putting it back. Elizabeth's recoinage restored the sterling standard, but never the old weight: the 1601 penny held 27% less silver than the 1526 one. London is the hopeful case in this file, and an honest one. Repair was possible. It was slow, deliberate and partial, and it took a ruler willing to absorb the cost instead of passing it on.</p><svg class="spark" data-key="tudor" data-m="penny" role="img" aria-label="Sparkline of fine silver per penny"></svg></div>
       </div>
     </div>
   </div>
@@ -499,12 +480,11 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
     <div class="chapter-head">
       <div class="case-no">Connecting the cases</div>
       <h2>The red string</h2>
-      <p>Four cases, four metals, more than a thousand years apart. Put them on one board, each measured against its own starting point, and a single pattern appears.</p>
+      <p>Four cases, four metals, more than a thousand years apart, from cultures that never traded notes. Put them on one board, each measured against its own starting point, and a single pattern appears. Now it can have its name. Historians call it <b>debasement</b>: cutting the precious metal in money while the face value stays the same.</p>
     </div>
-        <aside class="anno" aria-label="Annotation: The red string · synthesis"><div class="anno-tag">Annotation · The red string · synthesis</div><p>Here I put the four cases on one board. I index each series to 100 at its first record and plot it by years elapsed, so you can compare the shape and pace of loss across different metals and centuries. In the second note I draw the red string between where each case ends.</p><p>This is the hinge of my piece: it closes the history and teases the one file I've kept sealed.</p><ul><li><b>Caution</b>My series measure different things (fineness, gold share, bronze per unit, silver per penny), so the index compares shape, not quantity.</li></ul></aside>
     <div class="scrolly" data-chapter="string">
       <div class="steps">
-        <div class="step"><div class="card paper"><div class="ex">The board</div><h3>One Board, Four Cases</h3><p>Each line starts at 100, its own first record, and runs by years elapsed, so a Roman reign and a Tudor indenture can sit side by side. The shapes differ. Rome's is a long, slow slide. London and Alexandria lose half within thirty years. Britain falls in steps. But every line heads the same way.</p><div class="note">The lines measure different things: fineness, gold share, bronze per unit, silver per penny. Compare the shape and the pace, not the level.</div></div></div>
+        <div class="step"><div class="card paper"><div class="ex">The board</div><h3>One Board, Four Cases</h3><p>Each line starts at 100, its own first record, and runs by years elapsed, so a Roman reign and a Tudor indenture can sit side by side. The shapes differ. Rome's is a long, slow slide. London and Alexandria lose half within thirty years. Britain falls in steps. But every line heads the same way.</p><div class="note">The lines measure different things: silver share, gold share, bronze per unit, silver per penny. Compare the shape and the pace, not the level.</div></div></div>
         <div class="step"><div class="card paper"><div class="ex">Where each case ends</div><h3>Where the String Ends</h3><p>Follow the red string to the end of each line. Rome finishes near 5% of its starting silver, Britain near 27% of its gold. Alexandria climbs back to about 57%, London to about 73%. Two cases fell and kept falling; two fell and then partly recovered. One case file is still on the desk, and it is still sealed.</p></div></div>
       </div>
       <div class="figure"><div class="plate"><div class="title">Each series indexed to its first value = 100 · years since that value</div><svg></svg></div></div>
@@ -512,21 +492,32 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
   </div>
 </section>
 
+<!-- ======================= BRIDGE: SONG CHINA ======================= -->
+<section class="note-sec bridge">
+  <div class="wrap">
+    <article class="letter paper">
+      <div class="eyebrow">One more clue, from the other side of the world</div>
+      <h2>Money With No Metal at All</h2>
+      <p class="lead">Every case so far needed metal to cut. The last case doesn't, so the file needs one more piece of evidence. In 1024, in the province of Sichuan, the Song dynasty of China began issuing its own paper money, the first government anywhere to do so. In the twelfth century, under pressure to pay for its defense, the Song spread paper money across its empire.</p>
+      <p>When the state issued more notes than it could back with coins, each note bought less. No silver was removed. No coin was clipped. The paper simply lost value. The result was the same, with no metal involved. Keep that clue in your pocket. It unlocks the last case.</p>
+    </article>
+  </div>
+</section>
+
 <!-- ======================= CASE V ======================= -->
 <section class="chapter" id="washington">
   <div class="wrap">
     <div class="chapter-head">
-      <div class="case-no" style="color:var(--red-hi)">Case V · Unsealed</div>
+      <div class="case-no" style="color:var(--red-hi)">Case V · Unsealed · the modern version</div>
       <h2>The dollar in your pocket</h2>
-      <p>The last file is ours. The US dollar has no silver in it, so no mint can debase it the way Nero did. It loses value another way: through prices. Here is what a 1913 dollar still buys.</p>
+      <p>The last file is ours, and here the evidence changes shape. The dollar has held no silver since 1965 and no link to gold since 1971, so nobody can cut its metal. What shrinks instead is what a dollar buys. That isn't debasement, and I won't call it that. It is the same pattern, by a different route, like Song China's paper.</p><div class="beats"><div><b>The coin</b><span>The dollar, and the penny in your pocket.</span></div><div><b>The pressure</b><span>Two world wars, the Depression, and later the oil shocks.</span></div><div><b>The cut</b><span>No metal taken out. Prices rose, and each dollar bought less.</span></div></div>
     </div>
-        <aside class="anno" aria-label="Annotation: Case V · the macro reveal"><div class="anno-tag">Annotation · Case V · the macro reveal</div><p>This is the one place I step out of history: the US dollar's purchasing power from 1913 to 2025 (BLS CPI-U), indexed to 1913 = 100. I shrink a penny in the corner in step with the dollar's value.</p><p>I dropped the old note V-e, which re-projected the dollar onto the ancient board by years elapsed. It mixed purchasing power with metal content on one axis and didn't read. The comparison now lives in <b>The verdict</b> at the end, where every case is measured against its own start.</p><ul><li><b>Caution</b>Purchasing power and metal content are different measures, and I say so on the page.</li><li><b>Interaction</b>Scroll-driven. Hover or drag across the chart to scrub any year: the penny resizes to that year's value.</li></ul></aside>
     <div class="scrolly" data-chapter="macro">
       <div class="steps">
         <div class="step"><div class="card paper"><div class="ex">Exhibit V-a · 1913 to 1929</div><h3>The Fed Goes to War</h3><p>The Federal Reserve was created in December 1913, and this chart starts there, with a dollar worth 100 cents. Within four years America was at war. As in Rome and Tudor England, war spending ran ahead of taxes, and prices doubled between 1915 and 1920. Half the dollar's buying power was gone in seven years. A sharp deflation in 1921 won some of it back.</p></div></div>
         <div class="step"><div class="card paper"><div class="ex">Exhibit V-b · 1930 to 1945</div><h3>Deflation, Then Devaluation</h3><p>From 1929 to 1933 prices fell by almost a quarter, and the dollar briefly bought 76 cents of its 1913 value. It sounds like good news. It was a disaster: falling prices meant falling wages and debts that grew heavier every month. In 1933-34 Washington called in private gold and revalued it from $20.67 to $35 an ounce, a 41% devaluation against gold. Then came another war, and steel pennies in 1943, because copper was needed for shell casings.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit V-c · 1946 to 1971</div><h3>Silver Leaves the Pocket</h3><p>After 1945 the dollar anchored the world's money, convertible to gold at $35 an ounce for foreign governments. Prices still crept up, and the US carried out a literal debasement of its own: the Coinage Act of 1965 took the silver out of dimes and quarters and replaced it with a copper-nickel sandwich. On 15 August 1971 President Nixon closed the gold window. By then the dollar held about a quarter of its 1913 buying power.</p></div></div>
-        <div class="step"><div class="card paper"><div class="ex">Exhibit V-d · 1972 to 2025</div><h3>Paper Alone</h3><p>With the gold link gone, the dollar was backed by policy alone. Inflation reached 13.5% in 1980, until the Federal Reserve under Paul Volcker pushed interest rates near 20% and broke it, at the cost of a deep recession. In 1982 the penny changed too: a zinc core under a copper skin. The decline since has been slower, but it has never stopped. By 2025 the dollar kept 3.1 cents of its 1913 value, and the last penny cost 3.69 cents to make.</p></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit V-c · 1946 to 1971</div><h3>The Metal Leaves</h3><p>After 1945 the dollar anchored the world's money, convertible to gold at $35 an ounce for foreign governments. Then the metal left in two steps. The Coinage Act of 1965 took the silver out of dimes and quarters, replacing it with a copper-nickel sandwich. On 15 August 1971 President Nixon closed the gold window. This is the turn in the case: from here on, metal stops being the measure of the dollar, and what it buys becomes the measure. By 1971 a dollar bought about a quarter of what it had in 1913.</p></div></div>
+        <div class="step"><div class="card paper"><div class="ex">Exhibit V-d · 1972 to 2025</div><h3>Policy Alone</h3><p>With the gold link gone, the dollar rested on policy alone. Inflation hit 13.5% in 1980, until the Federal Reserve under Paul Volcker pushed interest rates near 20% and broke it, at the cost of a deep recession. Since 2012 the Fed has openly aimed for about 2% a year: a slow, planned loss, not Rome's third-century collapse. By 2025 a dollar kept 3.1 cents of its 1913 buying power, and a penny cost 3.69 cents in total to make.</p></div></div>
       </div>
       <div class="figure"><div class="plate"><div class="title" id="macroTitle">Purchasing power of the US dollar · 1913 = 100</div><svg></svg></div></div>
     </div>
@@ -535,7 +526,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="breakout" id="bo-us">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Breakout · a hundred cents"><div class="anno-tag">Annotation · Breakout · a hundred cents</div><p>I lay out one hundred cents, each worth one per cent of a 1913 dollar's buying power. A year counter runs from 1913 to 2025 and the cents go dark as value is lost, until only 3 are left. It's the most direct image I have of the macro point.</p><ul><li><b>Motion</b>It runs once on first view (about five seconds); Replay reruns it.</li></ul></aside>
     <div class="bo-head">
       <div><div class="eyebrow">1913 to 2025 · CPI-U purchasing power</div><h2 class="bo-title">One dollar, <em>a hundred cents</em></h2></div>
       <p class="bo-dek">One hundred cents, each worth a hundredth of a 1913 dollar's buying power. As the counter runs from 1913 to 2025 the cents go dark, one by one, until three are left.</p>
@@ -550,7 +540,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="summary">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Case V · summary"><div class="anno-tag">Annotation · Case V · summary</div><p>I give the dollar the same folder as the historical cases: what it costs in 2025 to buy 1913's dollar, the 3.1% left, the 1980 peak and the span. I file it as just another case on purpose.</p></aside>
     <div class="folder paper">
       <div class="tab">Case V · Summary</div>
       <div class="sum-grid">
@@ -560,7 +549,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
           <div class="tile"><div class="v">13.5%</div><div class="k">Peak annual inflation, 1980</div></div>
           <div class="tile"><div class="v">112 yrs</div><div class="k">1913 to 2025</div></div>
         </div>
-        <div class="sum-text"><h3>No One Clipped This Coin</h3><p>Nobody in Washington clipped a coin or rewrote a mint contract. The dollar lost value the modern way, through a century of prices rising faster than the money: about 97 cents of every 1913 dollar is gone. Most of that loss came before 1971, in wars and their aftermath, and the rest has been steady since. Like Rome, it is chronic. Unlike Rome, it is measured, published and argued over every month.</p><svg class="spark" data-key="us" data-m="pp" role="img" aria-label="Sparkline of dollar purchasing power"></svg></div>
+        <div class="sum-text"><h3>No One Clipped This Coin</h3><p>Nobody in Washington clipped a coin or rewrote a mint contract. The dollar followed the same pattern by the modern route, a century of prices rising faster than the money: about 97 cents of every 1913 dollar is gone. Most of that loss came before 1971, in wars and their aftermath, and the rest has been steady since. Like Rome, it is chronic. Unlike Rome, it is measured, published and argued over every month.</p><svg class="spark" data-key="us" data-m="pp" role="img" aria-label="Sparkline of dollar purchasing power"></svg></div>
       </div>
     </div>
   </div>
@@ -574,7 +563,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
       <h2>Concern, and hope</h2>
       <p>Buying power is half the picture. The other half is how much the country spends, and here the numbers can mislead you in both directions.</p>
     </div>
-    <aside class="anno" aria-label="Annotation: Case V continued · spending"><div class="anno-tag">Annotation · Case V continued · nominal and real spending</div><p>I bring in the second half of my US file: spending in nominal dollars and the same series in 1913 dollars (nominal × 1913 CPI ÷ that year's CPI). Both lines share one axis in billions, so there's no dual-axis trick. The gap between them is what prices took.</p><p>The five notes alternate on purpose. <b>Concern</b>: the headline number is mostly prices, and real spending fell three years running in 2022-24. <b>Hope</b>: on a log scale the real line climbs 22-fold, about 2.8% a year, and it turned up again in 2025.</p><ul><li><b>Motion</b>I animate the y-axis from linear to log, then zoom the x-axis into 2000-2025 and back out.</li><li><b>Interaction</b>Hover or drag to scrub any year for nominal, real, inflation and the real change.</li><li><b>Data</b>Macro_US_Data.xlsx, columns "Nominal $'s in Billions" and "Real $'s in Billions 1913 Dollars".</li></ul></aside>
     <div class="scrolly" data-chapter="spend">
       <div class="steps">
         <div class="step"><div class="card paper"><div class="ex">Exhibit V-e · Reason for concern</div><h3>The Headline Number</h3><p>In 1913 this series stood at $3.4 billion. In 2025 it was $2,432 billion, 711 times larger. Numbers like that fill headlines and sound alarming. But a 1913 dollar and a 2025 dollar are not the same unit, so most of what that headline measures is prices.</p></div></div>
@@ -590,7 +578,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 
 <section class="breakout" id="bo-spend">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Breakout · up years and down years"><div class="anno-tag">Annotation · Breakout · up years and down years</div><p>I draw one bar per year for the change in real spending: fine silver above the line when it grew after inflation, red below when it shrank. A running tally counts the hopeful years against the worrying ones as the bars build left to right.</p><ul><li><b>Motion</b>The bars grow in sequence on first view (about five seconds); Replay reruns it. Hover any bar for its year.</li><li><b>Reading</b>81 years up, 31 down. The deepest falls cluster after the two world wars and in 1979-81; the latest run is 2022-24.</li></ul></aside>
     <div class="bo-head">
       <div><div class="eyebrow">1914 to 2025 · annual change in real spending</div><h2 class="bo-title">Up years, <em>down years</em></h2></div>
       <p class="bo-dek">One bar for every year since 1914: silver above the line when real spending grew after inflation, red below when it shrank. Most years grow. The bad years cluster around wars and inflation spikes.</p>
@@ -612,7 +599,6 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
       <h2>What was left</h2>
       <p>Every case, measured against its own beginning. Press Play to watch each coin fall to its lowest point, then see which ones found their way back.</p>
     </div>
-    <aside class="anno" aria-label="Annotation: The verdict"><div class="anno-tag">Annotation · The verdict · final summary</div><p>This replaces the comparison I cut from note V-e. Instead of forcing five measures onto one timeline, I measure every case against its own starting value (= 100%) and show three moments: the start, the lowest record and the last record. The red string runs from start to low; a silver bracket shows any recovery. I keep hope in fine silver, the "pure" end of my metal scale, so it never borrows verdigris, which means corrosion here.</p><p>The last row is the reason for hope from Case V: real spending, which is not a coin at all. It runs off the scale at 2,187% of its 1913 level, and I draw it that way on purpose.</p><ul><li><b>Interaction</b>Use Start / Lowest / Where it ended to move every coin together, or Play to run all three. Hover a row for the record behind each number.</li><li><b>Caution</b>Each row keeps its own measure (fineness, gold share, bronze per unit, silver per penny, purchasing power). Compare the share kept, not the metal.</li></ul></aside>
     <div class="controls">
       <span class="seg" id="verdictSeg"><button type="button" data-v="start" aria-pressed="false">Start</button><button type="button" data-v="low" aria-pressed="false">Lowest</button><button type="button" data-v="end" aria-pressed="true">Where it ended</button></span>
       <button type="button" class="replay" data-replay="verdict">▶ Play</button>
@@ -630,18 +616,17 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
   <div class="wrap">
     <div class="chapter-head">
       <div class="case-no">The last exhibit</div>
-      <h2>Two coins with a thin skin</h2>
-      <p>Exhibit A and Exhibit Z were made seventeen centuries apart, and in the same way: a cheap core, dressed to look like the coin it replaced.</p>
+      <h2>One pattern, two sides</h2>
+      <p>Exhibit A and Exhibit Z were made seventeen centuries apart with the same trick: a cheap core, dressed to look like the coin it replaced. But their stories run in opposite directions. Rome shrank what was inside its money, on purpose, to stretch its spending. In America the money shrank around the metal: after a century of rising prices, the zinc and copper in a cent were worth more than the cent. Either way, a coin stopped being worth what it said.</p>
     </div>
-    <aside class="anno" aria-label="Annotation: The last exhibit"><div class="anno-tag">Annotation · The last exhibit</div><p>I pair Exhibit A with the modern US cent: one is bronze under a silver wash, the other zinc under a copper skin. It's my visual bookend, returning you to the coin you held at the start.</p></aside>
     <div class="pair">
       <figure>
         <svg id="coinT" viewBox="-110 -110 220 220" role="img" aria-label="Sketch of the Tetricus antoninianus"></svg>
-        <figcaption class="paper"><div class="eyebrow" style="color:var(--red)">Exhibit A, again</div><h3>Antoninianus of Tetricus I · AD 270 to 273</h3><p>Struck in the breakaway Gallic Empire and found at Winchester, this coin wore a thin silver wash over bronze. It is about 2% silver. Whoever held it was meant to see a silver coin.</p></figcaption>
+        <figcaption class="paper"><div class="eyebrow" style="color:var(--red)">Exhibit A, again · the metal was cut</div><h3>Antoninianus of Tetricus I · AD 270 to 273</h3><p>Struck in the breakaway Gallic Empire and found at Winchester. A thin silver wash over bronze, about 2% silver. The ruler took the metal out and kept the face.</p></figcaption>
       </figure>
       <figure>
         <svg id="coinL" viewBox="-110 -110 220 220" role="img" aria-label="Sketch of a copper-plated zinc cent with zinc showing through"></svg>
-        <figcaption class="paper"><div class="eyebrow" style="color:var(--red)">Exhibit Z</div><h3>US one-cent piece · 1982 to 2025</h3><p>A zinc core under a copper coat: 97.5% zinc, 2.5% copper, 2.5 grams. By 2024 it cost 3.69 cents to make. The last one for circulation was struck in Philadelphia on 12 November 2025.</p></figcaption>
+        <figcaption class="paper"><div class="eyebrow" style="color:var(--red)">Exhibit Z · the money shrank around it</div><h3>US one-cent piece · 1982 to 2025</h3><p>97.5% zinc under a 2.5% copper coat. A government normally makes a small profit on every coin it strikes, the gap between cost and face value. By 2024 a penny cost 3.69 cents in total to make and deliver, and the profit had become a loss. The nickel loses money too, at nearly 14 cents, and survives because a nickel still buys something. The penny no longer did.</p></figcaption>
       </figure>
     </div>
   </div>
@@ -650,32 +635,34 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 <!-- ======================= EPILOGUE ======================= -->
 <section class="note-sec">
   <div class="wrap">
-    <aside class="anno" aria-label="Annotation: Epilogue"><div class="anno-tag">Annotation · Epilogue</div><p>My closing verdict: the penny did not vanish in 2025, it had been disappearing for two thousand years. I name the concern, then end on the recoveries, because the choice to repair money is still open. I mirror the prologue's letter format so my voice bookends the piece. After it I hand you off through <b>Case closed</b> into the Evidence Room, followed by my full source list.</p></aside>
     <article class="letter paper">
-      <div class="eyebrow">Epilogue</div>
-      <h2>The Penny Did Not Vanish</h2>
-      <p class="lead">The penny did not disappear in November 2025. It had been disappearing for two thousand years. Every case in this file follows the same plot. A government spends more than it can raise, reaches for the one thing it fully controls, its money, and lets the people holding that money cover the difference a little at a time. The Roman who handled a 5% silver coin felt what we feel reading a grocery receipt. They were not strangers.</p>
-      <p>That is the worrying half of the verdict, and it applies to us. The dollar has kept about 3 cents of its 1913 value, and the last few years showed how quickly inflation can take back what wages gain. Nobody needs to clip a coin to do this anymore. It happens through prices, quietly, every month.</p>
-      <p>But the file has a second half. London and Alexandria both recovered, not all the way, but deliberately, because someone decided the money was worth repairing. After inflation, the country still spends twenty-two times what it did in 1913. The difference between Rome and London was never the metal. It was the choice. That choice is still open, and it is easier to make when people can see it clearly. The evidence is in the next room. Check my work.</p>
-      <div class="sig">Henry Slater</div>
+      <div class="eyebrow">Case closed</div>
+      <h2>The Penny in Your Pocket</h2>
+      <p class="lead">Think of the jar of pennies on your counter. Every coin in it is still money. What it no longer does is buy anything, and that is the whole case in one object. Not a sudden theft. A slow leak that no single day ever made visible.</p>
+      <p>You have now watched that leak five times. A Roman emperor short of army pay. British rulers funding a war. Egyptian kings facing revolt and invasion. A Tudor king with wars in France. A modern government with wars, debts and a century of rising prices. Historians call the old version <b>debasement</b>. The modern version is not the same mechanism, since there's no silver left to take out, but it is the same pattern: the unit of money buys a little less, year after year.</p>
+      <p>It would be easy to come away feeling helpless. That isn't the verdict. Every cut in this file was a decision made by people, under pressure, for reasons you can name, and some were reversed: Elizabeth I rebuilt England's coins, and later Ptolemies put bronze back into theirs. Rising prices are not all one thing, either. Today's Federal Reserve aims for about 2% a year on purpose, the rate it judges most consistent with stable prices and full employment. Rome's third century, when the coin lost nearly all its silver, was a collapse. One is a policy you can debate. The other is a warning.</p>
+      <p>You have felt this case already: in a grocery bill, in a candy bar that quietly got smaller, in a paycheck that stretches less than it used to. This file won't tell you what to do with your money. It gives you something better than a tip: the ability to see the pattern when it appears, and to know it is never a force of nature. It is always somebody's choice.</p>
+      <div class="sig">Henry</div>
     </article>
     <div class="final">
       <div class="eyebrow" style="color:var(--red-hi);margin-bottom:12px">Case closed</div>
       <a class="cta" href="explore.html">Open the evidence room →</a>
-      <div class="sub">Compare any two cases, break coins into parts, and read every row of the data.</div>
+      <div class="sub">Nine exhibits re-argue the case, one for each turn in the story. Check my work.</div>
     </div>
     <div class="sources">
-      <p><b>Rome.</b> D.R. Walker, <i>The Metrology of the Roman Silver Coinage</i>, 3 vols (1976-78), XRF surface analysis. K. Butcher &amp; M. Ponting, <i>Oxford Journal of Archaeology</i> 24.2 (2005), AAS/ICP-AES on drilled samples.</p>
+      <div class="eyebrow" style="margin-bottom:10px">Sources · for readers and teachers who want to check the work</div>
+      <p><b>The last penny.</b> <a href="https://www.usmint.gov/news/press-releases/united-states-mint-hosts-historic-ceremonial-strike-for-final-production-of-the-circulating-one-cent-coin" target="_blank" rel="noopener">US Mint, final circulating cent struck, 12 Nov 2025</a>; <a href="https://www.pbs.org/newshour/nation/u-s-mint-in-philadelphia-to-press-final-penny-as-the-1-cent-coin-gets-canceled" target="_blank" rel="noopener">AP via PBS NewsHour, 12 Nov 2025</a>; <a href="https://home.treasury.gov/news/featured-stories/penny-production-cessation-faqs" target="_blank" rel="noopener">US Treasury, penny production FAQs</a> (legal tender); <a href="https://www.stlouisfed.org/open-vault/2026/jan/making-sense-of-not-making-cents" target="_blank" rel="noopener">St. Louis Fed, "Making Sense of Not Making Cents"</a> (about 114 billion in circulation); <a href="https://www.stlouisfed.org/publications/page-one-economics/2026/may/penny-costs-more-than-penny-economics-behind-ending-the-cent" target="_blank" rel="noopener">S. Wolla, "When a Penny Costs More Than a Penny," St. Louis Fed, May 2026</a>. Unit costs: US Mint annual reports, tabulated by <a href="https://www.coinnews.net/2025/02/10/penny-costs-3-69-cents-to-make-in-2024/" target="_blank" rel="noopener">CoinNews</a>; 3.69 cents is the total cost to make and deliver one cent in fiscal 2024.</p>
+      <p><b>Rome.</b> D.R. Walker, <i>The Metrology of the Roman Silver Coinage</i>, 3 vols (1976-78), as tabulated by the <a href="https://klio.uoregon.edu/maps/re/debasement2.htm" target="_blank" rel="noopener">University of Oregon Klio project, "Fineness of Denarius"</a>. K. Butcher &amp; M. Ponting, <i>Oxford Journal of Archaeology</i> 24.2 (2005), drilled samples. Late third-century values are ranges because coins of that era vary from batch to batch.</p>
       <p><b>Britain.</b> R.D. Van Arsdell, <a href="https://vanarsdellcelticcoinageofbritain.com/background-pages_ccb3/manufacturing_methods_2_ccb3.html" target="_blank" rel="noopener">Celtic Coinage of Britain, 3rd ed. online, Manufacturing Methods p.2</a>.</p>
       <p><b>Alexandria.</b> <a href="https://www.academia.edu/83883614/A_Metrological_Survey_of_Ptolemaic_Bronze_Coins_II_Alexandria_First_and_Second_Centuries_BC" target="_blank" rel="noopener">A Metrological Survey of Ptolemaic Bronze Coins II</a>, <i>AJN</i> (2021), Tables 1-4.</p>
       <p><b>London.</b> C.E. Challis, "Appendix 2: Mint Contracts, 1279-1817," <i>A New History of the Royal Mint</i> (CUP 1992), pp. 717-728. J. Munro (2010), University of Toronto Economics Working Paper 417.</p>
-      <p><b>Washington.</b> US Bureau of Labor Statistics, CPI-U annual averages, 1913-2025. Final penny: <a href="https://thegrio.com/2025/11/12/us-mint-presses-final-pennies/" target="_blank" rel="noopener">theGrio, 12 Nov 2025</a>.</p>
+      <p><b>Song China.</b> R. von Glahn, <i>Fountain of Fortune: Money and Monetary Policy in China, 1000-1700</i> (1996).</p>
+      <p><b>Washington.</b> US Bureau of Labor Statistics, CPI-U annual averages, 1913-2025. Nominal and real spending from the project file Macro_US_Data.xlsx.</p>
       <p><b>Exhibit A.</b> Antoninianus of Tetricus I, Hampshire Cultural Trust. Coins on this page are sketches, not photographs.</p>
     </div>
   </div>
 </section>
 
-<button type="button" class="anno-toggle" id="annoToggle" aria-pressed="true">✎ Annotations: on</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="common.js"></script>
 <script>
@@ -809,7 +796,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
     bp.selectAll("line.seg").data(P.romeBP).join("line").attr("class", "seg").attr("x1", d => x(d.s) - (d.s === d.e ? 2 : 0)).attr("x2", d => x(d.e) + (d.s === d.e ? 2 : 0)).attr("y1", d => y(d.pct)).attr("y2", d => y(d.pct)).attr("stroke", C.red).attr("stroke-width", 4).attr("stroke-linecap", "round");
     bp.selectAll("line.rg").data(P.romeBP.filter(d => d.lo != null)).join("line").attr("class", "rg").attr("x1", d => x(d.mid)).attr("x2", d => x(d.mid)).attr("y1", d => y(d.lo)).attr("y2", d => y(d.hi)).attr("stroke", C.red).attr("stroke-width", 1.4);
     const lg = legendRow(svg, [
-      { label: "Fineness (Walker, surface XRF)", color: C.fine },
+      { label: "Silver share (Walker, surface scans)", color: C.fine },
       { label: "Silver per coin, % of Augustan 3.81 g", color: C.brass, dash: "5 4", w: 1.8, cls: "lg-silver" },
       { label: "Drilled samples (Butcher & Ponting)", color: C.red, w: 4, cls: "lg-bp" }
     ], m.l + 10, h - m.b - 70);
@@ -1120,7 +1107,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 25, 50, 75, 100]).tickFormat(d => d + "%").tickSize(0)).call(g => g.select(".domain").remove());
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y2).tickValues([0, 0.2, 0.4, 0.6]).tickFormat(d => d + " g").tickSize(0)).call(g => g.select(".domain").remove());
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues(narrow ? [1526, 1544, 1551, 1560, 1601] : [1526, 1542, 1544, 1546, 1551, 1553, 1560, 1601]).tickFormat(d3.format("d")).tickSizeOuter(0));
-    svg.append("text").attr("class", "lbl-sm").attr("fill", C.paper).attr("x", m.l + 6).attr("y", m.t - 12).text("Fineness");
+    svg.append("text").attr("class", "lbl-sm").attr("fill", C.paper).attr("x", m.l + 6).attr("y", m.t - 12).text("Silver share");
     svg.append("text").attr("class", "lbl-sm").attr("fill", C.paper).attr("x", m.l + 6).attr("y", topB + 44).text("Fine silver in one penny");
     const clip = svg.append("defs").append("clipPath").attr("id", "tudClip").append("rect").attr("x", 0).attr("y", 0).attr("height", h).attr("width", x(1527.5));
     const g = svg.append("g").attr("clip-path", "url(#tudClip)");
@@ -1133,7 +1120,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
     g.append("path").datum([{ t: 1546.5, pct: 33.33 }, { t: 1551.29, pct: 33.33 }]).attr("d", d3.line().x(d => x(d.t)).y(d => y(d.pct))).attr("fill", "none").attr("stroke", TC).attr("stroke-width", 2).attr("stroke-dasharray", "3 4");
     g.append("path").datum(b).attr("d", step).attr("fill", "none").attr("stroke", TC).attr("stroke-width", 2.4);
     const fDots = g.selectAll("circle.f").data(F).join("circle").attr("class", "f").attr("cx", d => x(d.t)).attr("cy", d => y(d.pct)).attr("r", 3.6).attr("fill", d => P.silverScale(d.pct / 100)).attr("stroke", C.ground);
-    g.append("line").attr("x1", x(1542.37) - 6).attr("x2", x(1542.37) + 6).attr("y1", y(77.08)).attr("y2", y(77.08)).attr("stroke", C.red).attr("stroke-width", 2).append("title").text("Munro's reading of the 1542 indenture: 77.08%");
+    g.append("line").attr("x1", x(1542.37) - 6).attr("x2", x(1542.37) + 6).attr("y1", y(77.08)).attr("y2", y(77.08)).attr("stroke", C.red).attr("stroke-width", 2).append("title").text("Munro's reading of the 1542 mint contract: 77.08%");
     const PN = P.tudor.filter(d => d.pg != null);
     svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y2(0.639)).attr("y2", y2(0.639)).attr("stroke", C.brass).attr("stroke-dasharray", "2 4").attr("opacity", .7);
     svg.append("text").attr("x", w - m.r - 4).attr("y", y2(0.639) - 6).attr("text-anchor", "end").attr("class", "lbl-sm").attr("fill", C.brass).text("1526 penny: 0.639 g");
@@ -1674,7 +1661,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
   const verdictState = { at: "end", go: null };
   BO.verdict = () => {
     const DEF = [
-      { key: "rome", m: "fine", metal: "silver", what: "silver fineness of the denarius", span: "27 BC to AD 301 · ~330 yrs" },
+      { key: "rome", m: "fine", metal: "silver", what: "share of the denarius that was silver", span: "27 BC to AD 301 · ~330 yrs" },
       { key: "celtic", m: "gold", metal: "gold", what: "gold share of the stater", span: "c. 125 BC to 1st c. AD · ~150 yrs" },
       { key: "ptol", m: "gpu", metal: "bronze", what: "bronze per unit of face value", span: "c. 205 to 30 BC · ~175 yrs" },
       { key: "tudor", m: "penny", metal: "silver", what: "fine silver in one penny", span: "1526 to 1601 · 75 yrs" },
@@ -1857,15 +1844,5 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 })();
 </script>
 
-<script>
-(function () {
-  const btn = document.getElementById("annoToggle");
-  let on = true;
-  try { on = localStorage.getItem("pennyAnno") !== "off"; } catch (e) {}
-  function apply() { document.body.classList.toggle("no-anno", !on); btn.setAttribute("aria-pressed", String(on)); btn.textContent = "✎ Annotations: " + (on ? "on" : "off"); }
-  btn.addEventListener("click", () => { on = !on; try { localStorage.setItem("pennyAnno", on ? "on" : "off"); } catch (e) {} apply(); window.dispatchEvent(new Event("resize")); });
-  apply();
-})();
-</script>
 </body>
 </html>

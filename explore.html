@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>The Evidence Room</title>
+<title>The Evidence Room · The Case of the Disappearing Penny</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Special+Elite&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: the evidence room on a bronze ground. Case tags on the left rail, the comparison board on the right,
-   then full-width exhibits: melting coins, coins in 100 parts, bronze at true weight, the race, the loss sheet and the ledger. */
+/* The Evidence Room, rebuilt as an argument: an evidence board of nine pinned claims, then one exhibit per claim,
+   each with a heading claim, a chart that proves only that claim, a "what this proves" line and the designer's reasoning. */
 :root {
   --ground: #211711; --ground-2: #2C1F17; --band: #2A1C13; --ink: #1F2A2E; --paper: #EFE4CC;
   --bronze: #A86B3C; --bronze-hi: #C98450; --brass: #B98B2E; --brass-hi: #D2A93E; --red: #8C2F2B; --red-hi: #C9524A;
@@ -55,26 +55,13 @@ section.band { background: var(--band); }
 .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 .seg-label { font-family: var(--f-type); font-size: 12px; color: var(--muted); margin-right: 6px; }
 
-/* compare */
-.board { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 24px; align-items: start; }
-.rail { display: grid; gap: 10px; }
-.case { padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: center; }
-.case input { width: 18px; height: 18px; accent-color: var(--red); margin: 0; }
-.case label { font-family: var(--f-display); font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.swatch { width: 14px; height: 4px; display: inline-block; }
-.case select { grid-column: 2; width: 100%; font-family: var(--f-type); font-size: 13px; padding: 5px 6px; background: rgba(31,42,46,.06); color: var(--ink); border: 1px solid rgba(31,42,46,.3); color-scheme: light; }
-.case.off { opacity: .55; }
-.chartbox { position: relative; background: var(--ground-2); border: 1px solid var(--rule); min-height: 460px; }
-#overlay { width: 100%; height: 480px; display: block; }
-.multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; padding: 12px; }
-.multiples .panel { background: rgba(0,0,0,.14); border: 1px solid var(--rule); padding: 8px 8px 4px; min-width: 0; }
-.multiples .panel h3 { font-size: 15px; display: flex; gap: 8px; align-items: center; }
-.multiples .panel .m { font-family: var(--f-type); font-size: 12px; color: var(--muted); }
-.multiples svg { width: 100%; height: 190px; display: block; }
+
 .tip { position: absolute; pointer-events: none; padding: 10px 12px; font-family: var(--f-type); font-size: 13px; line-height: 1.4; max-width: 280px; box-shadow: 0 8px 20px rgba(0,0,0,.45); z-index: 5; }
 .tip b { font-weight: normal; color: var(--red); }
 .foot { font-family: var(--f-type); font-size: 12.5px; color: var(--muted); margin-top: 10px; }
-svg text { font-family: var(--f-type); fill: var(--muted); }
+svg text { font-family: var(--f-type); }
+svg text:not([fill]) { fill: var(--muted); }
+.axis text { fill: var(--muted); }
 .axis path, .axis line { stroke: var(--rule); }
 .axis text { font-size: 11.5px; }
 .grid line { stroke: var(--rule); stroke-dasharray: 2 4; }
@@ -87,22 +74,6 @@ svg text { font-family: var(--f-type); fill: var(--muted); }
 .key i { width: 12px; height: 12px; display: inline-block; }
 .key i.c { border-radius: 50%; }
 
-/* waffles */
-.waffles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
-.wpanel { min-width: 0; }
-.wpanel svg { width: 100%; height: auto; display: block; }
-.wpanel .big { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 3.4vw, 42px); line-height: 1; margin-top: 14px; color: var(--paper); font-variant-numeric: tabular-nums; }
-.wpanel .big.low { color: var(--bronze-hi); }
-.wpanel select { width: 100%; margin-top: 8px; font-family: var(--f-type); font-size: 13px; padding: 5px 6px; background: var(--ground-2); color: var(--text); border: 1px solid var(--rule); }
-.wpanel .sub { font-family: var(--f-type); font-size: 12px; color: var(--muted); margin-top: 6px; }
-
-/* race */
-.race-ctrl { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
-.play { background: var(--brass-hi); color: var(--ink); border: 0; padding: 9px 18px; font-family: var(--f-display); font-weight: 700; letter-spacing: .05em; cursor: pointer; min-width: 110px; }
-.play:hover { background: var(--paper); }
-#yr { flex: 1 1 260px; accent-color: var(--red-hi); }
-#yrOut { font-family: var(--f-display); font-size: 22px; color: var(--paper); min-width: 140px; font-variant-numeric: tabular-nums; }
-#race { width: 100%; height: 380px; display: block; background: var(--ground-2); border: 1px solid var(--rule); }
 
 /* tables */
 .tablewrap { overflow-x: auto; border: 1px solid var(--rule); }
@@ -121,14 +92,7 @@ td .nm { font-family: var(--f-display); font-weight: 700; }
 .conf { font-family: var(--f-type); font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; white-space: nowrap; }
 .conf.hi { color: var(--verdigris-hi); } .conf.md { color: var(--brass-hi); } .conf.lo { color: var(--red-hi); }
 .src { font-family: var(--f-type); font-size: 13px; color: var(--muted); margin-top: 10px; }
-/* spending exhibits */
-#spMain { width: 100%; height: 420px; display: block; }
-#spCtx { width: 100%; height: 70px; display: block; border-top: 1px solid var(--rule); }
-.sub-h { font-size: 18px; color: var(--paper); margin: 34px 0 10px; }
-.sub-h span { font-family: var(--f-type); font-weight: normal; font-size: 12.5px; color: var(--muted); letter-spacing: 0; }
-#stripes { position: relative; }
-#stripes rect, #decades rect.hitb { cursor: pointer; }
-#decades { position: relative; }
+
 .machine { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
 .mc-in { padding: 18px 20px; display: grid; gap: 6px; font-family: var(--f-type); font-size: 13px; }
 .mc-in label { margin-top: 8px; color: #5b5444; }
@@ -139,201 +103,244 @@ td .nm { font-family: var(--f-display); font-weight: 700; }
 .mc-res .big { font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; color: var(--red); font-variant-numeric: tabular-nums; }
 .mc-res div:last-child { font-family: var(--f-body); font-size: 17px; color: #2b2a26; margin-top: 6px; }
 .mc-viz svg { width: 100%; height: 360px; display: block; overflow: visible; }
+
+/* ---------- the rebuilt Evidence Room ---------- */
+.board-sec { padding-block: 36px 44px; }
+.board { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 22px 18px; margin-top: 16px; }
+.board .string { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: visible; }
+.pin { z-index: 1; }
+.pin::before { content: ""; position: absolute; left: 16px; top: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 2px 0 rgba(0,0,0,.35), inset -2px -2px 0 rgba(0,0,0,.25); }
+.pin { position: relative; display: grid; gap: 4px; padding: 18px 16px 16px; text-decoration: none; color: var(--ink); transform: rotate(-.6deg); transition: transform .2s, box-shadow .2s; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.pin:nth-child(odd) { transform: rotate(.7deg); }
+.pin:hover, .pin:focus-visible { transform: rotate(0) translateY(-3px); box-shadow: 0 12px 22px rgba(0,0,0,.45); }
+.pin .n { font-family: var(--f-display); font-weight: 700; font-size: 28px; line-height: 1; color: var(--red); }
+.pin b { font-family: var(--f-type); font-weight: normal; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #6b3f22; }
+.pin span:last-child { font-size: 17px; line-height: 1.3; }
+.exhibit { scroll-margin-top: 10px; }
+.ex-head { max-width: 50em; margin-bottom: 20px; }
+.ex-head .eyebrow { color: var(--red-hi); }
+.ex-head h2 { font-size: clamp(28px, 3.8vw, 46px); line-height: 1.06; color: var(--paper); margin-top: 8px; }
+.ex-head h2 em { font-style: normal; color: var(--bronze-hi); }
+.claim { font-size: 20px; margin: 12px 0 0; }
+.proves { font-size: 19px; margin: 22px 0 0; padding: 12px 16px; border-left: 3px solid var(--red-hi); background: rgba(201,82,74,.08); max-width: 52em; }
+.proves b { font-family: var(--f-type); font-weight: normal; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--red-hi); margin-right: 6px; }
+.viz { position: relative; }
+.viz svg.chart { display: block; width: 100%; overflow: visible; }
+.play { background: var(--brass-hi); color: var(--ink); border: 0; padding: 10px 20px; font-family: var(--f-display); font-weight: 700; letter-spacing: .05em; cursor: pointer; }
+.play:hover { background: var(--paper); }
+.methods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.method { background: var(--ground-2); border: 1px solid var(--rule); padding: 14px 14px 16px; display: grid; align-content: start; gap: 4px; }
+.method .mk { font-family: var(--f-display); font-weight: 700; font-size: 20px; color: var(--paper); }
+.method .mw { font-family: var(--f-type); font-size: 12px; color: var(--muted); }
+.method svg { width: 100%; height: auto; display: block; margin-top: 4px; overflow: visible; }
+.method .mr { font-family: var(--f-type); font-size: 13px; color: var(--muted); }
+.method .mr b { font-family: var(--f-display); font-size: 17px; color: var(--paper); }
+.method .mr .chg { color: var(--red-hi); font-size: 14px; margin-left: 4px; }
+.method .mn { margin: 6px 0 0; font-size: 16px; line-height: 1.4; }
+.multiples, .cost-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.panel { background: var(--ground-2); border: 1px solid var(--rule); padding: 10px 8px 6px; min-width: 0; }
+.panel h3 { font-size: 17px; color: var(--paper); display: flex; gap: 8px; align-items: center; padding-left: 6px; }
+.panel .m { font-family: var(--f-type); font-size: 12px; color: var(--muted); padding-left: 6px; margin-bottom: 4px; }
+.panel svg { display: block; width: 100%; overflow: visible; }
+.swatch { width: 14px; height: 4px; display: inline-block; }
+.turnkey { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--f-type); font-size: 12px; color: var(--muted); margin-top: 8px; }
+.turnkey span::before { content: "┊ "; color: var(--paper); opacity: .5; }
+.tiles3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.tiles3 .t { padding: 14px 16px; }
+.tiles3 .v { font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 3vw, 34px); color: var(--red); line-height: 1.05; }
+.tiles3 .k { font-size: 16px; color: #2b2a26; margin-top: 4px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.presets button { background: transparent; border: 1px solid rgba(31,42,46,.35); color: var(--ink); font-family: var(--f-type); font-size: 12px; padding: 5px 8px; cursor: pointer; }
+.presets button:hover { background: var(--ink); color: var(--paper); }
+.tip .s { color: #6b6250; font-size: 12px; }
 footer { padding-block: 30px 50px; font-family: var(--f-type); font-size: 13px; color: var(--muted); }
-
+footer p { max-width: 70em; }
+@media (max-width: 960px) { .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
-  .board, .sec-head { grid-template-columns: minmax(0, 1fr); }
-  .rail { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
-  #overlay { height: 380px; }
-  .waffles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .machine { grid-template-columns: minmax(0, 1fr); }
-  #spMain { height: 340px; }
+  .multiples, .cost-grid, .tiles3, .machine { grid-template-columns: minmax(0, 1fr); }
+  header .wrap { align-items: start; }
 }
+@media (max-width: 480px) { .methods { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-
-/* ---------- Designer's annotations: slate panel, IBM Plex, deliberately outside the story's warm palette ---------- */
-.anno { --a-bg: #4A5560; --a-fg: #E4E6E8; --a-dim: #C3C9CC; --a-line: rgba(228,230,232,.35);
-  background: var(--a-bg); color: var(--a-fg); font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.55;
-  border: 1px dashed var(--a-line); padding: 16px 20px 16px; margin-block: 22px 30px; max-width: 62em; position: relative; }
-.anno .anno-tag { display: inline-flex; align-items: center; gap: 8px; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
-  color: #1F2A2E; background: #E4E6E8; padding: 3px 8px; margin-bottom: 10px; }
-.anno .anno-tag::before { content: "✎"; font-size: 12px; letter-spacing: 0; }
-.anno p { margin: 0 0 .6em; color: var(--a-fg); font-size: 15px; }
-.anno p:last-child { margin-bottom: 0; }
-.anno ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; border-top: 1px solid var(--a-line); padding-top: 10px; }
-.anno li { color: var(--a-dim); font-size: 13.5px; }
-.anno li b { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--a-fg); margin-right: 8px; }
-.anno ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
-.anno ol li { color: var(--a-fg); font-size: 14px; }
-.anno-band { background: #3A434B; border-bottom: 1px solid rgba(228,230,232,.18); padding-block: 6px; }
-.anno-band .anno { background: transparent; border: 0; padding-inline: 0; margin-block: 14px; }
-body.no-anno .anno, body.no-anno .anno-band { display: none; }
-.anno-toggle { position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-  background: #4A5560; color: #E4E6E8; border: 1px solid rgba(228,230,232,.5); padding: 9px 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
-.anno-toggle:hover { background: #E4E6E8; color: #1F2A2E; }
-.anno-toggle[aria-pressed="false"] { opacity: .75; }
 </style>
 </head>
 <body>
-<div class="anno-band"><div class="wrap"><aside class="anno" aria-label="Annotation: Summary · the Evidence Room"><div class="anno-tag">Annotation · Summary · the Evidence Room</div><p><b>In short:</b> the story guides you through the cases in order; this room lets you test them yourself. It holds the same five datasets (Rome, Britain, Alexandria, London and the US dollar) with every figure traceable to its source row.</p><p><b>What the new spending data adds:</b> nominal US spending rose 711-fold from 1913 to 2025, but 97 of every 100 of those 2025 dollars is the rise in prices. After inflation it still grew 22-fold, about 2.8% a year. That is the reason for hope beside the reason for concern; real spending fell in 31 of 112 years, most recently 2022-24.</p><p><b>What the evidence shows:</b> every series loses value. At its lowest, Rome's denarius keeps about 3% of its Augustan silver, the last British staters about 27% of their gold, Ptolemaic bronze about 49% of its bronze per unit, and the Tudor penny about 17% of its 1526 silver. The dollar ends at about 3% of its 1913 purchasing power. Only London and Alexandria partly recover.</p><p><b>How to use it:</b> start with Compare for the big picture, then use the coin exhibits to see single moments, and finish in the Ledger to check any number. The exhibits run from broad comparison to raw data:</p><ol><li><b>Compare the cases</b>: all series indexed to 100 by years elapsed, or side by side in their own units and calendars; switch measures per case and hover for the source.</li><li><b>The melting coins</b>: one coin per record for any case, filled with what remains.</li><li><b>Break a coin into 100 pieces</b>: four 10&nbsp;x&nbsp;10 grids; pick any moment for each.</li><li><b>Bronze at true weight</b>: every Ptolemaic standard at relative size; click one to lay out all its denominations.</li><li><b>The race to the bottom</b>: all cases start on the same day; press play to run the years.</li><li><b>What the dollars actually bought</b>: nominal and real US spending on one axis, with log or linear scale, zoom presets and a brushable strip, plus a year-by-year inflation strip.</li><li><b>Decade by decade</b>: nominal against real growth for every decade, sortable, so the good decades and the bad ones separate.</li><li><b>The dollar time machine</b>: any amount between any two years, with the cents kept drawn out and real spending growth over the same span alongside.</li><li><b>Rate of loss</b>: sortable table of first, lowest, years to half and annual rate.</li><li><b>The ledger</b>: every row from the source files with method and confidence.</li></ol><ul><li><b>Data</b>The same figures as the story, from common.js; the original spreadsheets ship in the data folder.</li><li><b>Memory</b>Case selections are remembered in this browser only.</li><li><b>Reading</b>Use the ✎ button at the bottom right to hide these annotations.</li></ul></aside>
-</div></div>
+
 <header>
   <div class="wrap">
     <div>
       <div class="eyebrow">The Case of the Disappearing Penny · Part two</div>
       <h1>The Evidence Room</h1>
-      <p>The story told you what I think the coins mean. This room lets you check it. Every chart here draws on the same five case files, and every number traces back to its source in the ledger.</p>
-      <nav class="jump" aria-label="Exhibits on this page"><a href="#compare">Compare</a><a href="#melt">Melting coins</a><a href="#parts">100 parts</a><a href="#weight">True weight</a><a href="#raceSec">The race</a><a href="#spendSec">Spending</a><a href="#decadeSec">By decade</a><a href="#machineSec">Time machine</a><a href="#lossSec">Rate of loss</a><a href="#ledgerSec">Ledger</a></nav>
+      <p>The story walked you through the case in order. This room re-argues it. Nine exhibits, one for each turn in the case, each making a single claim and showing you the evidence for it. Then the ledger, with every record, so you can check my work.</p>
     </div>
-    <a class="back" href="./">← Back to the case file</a>
+    <a class="back" href="index.html">← Back to the story</a>
   </div>
 </header>
 
-<section id="compare">
+<section class="board-sec">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 1 · all five cases</div><h2>Compare the <em>cases</em></h2></div>
-      <p>Overlay any of the five cases and switch between measures. Each series is indexed to its own first record, so a Roman reign and a Tudor indenture start on the same line. Watch whose line falls fastest, and whose comes back.</p>
-    </div>
-    <div class="board">
-      <div class="rail" id="rail"></div>
-      <div>
-        <div class="controls">
-          <span><span class="seg-label">View</span><span class="seg" id="viewSeg"><button type="button" data-v="overlay" aria-pressed="true">Indexed overlay</button><button type="button" data-v="multi" aria-pressed="false">Side by side</button></span></span>
-          <span id="scaleWrap"><span class="seg-label">Scale</span><span class="seg" id="scaleSeg"><button type="button" data-v="lin" aria-pressed="true">Linear</button><button type="button" data-v="log" aria-pressed="false">Log</button></span></span>
-        </div>
-        <div class="chartbox" id="chartbox">
-          <svg id="overlay" role="img" aria-label="Indexed comparison of the selected series"></svg>
-          <div class="multiples" id="multi" hidden></div>
-          <div class="tip paper" id="tip" hidden></div>
-        </div>
-        <div class="foot">Indexed: each series = 100 at its first record, by years elapsed. Red-ringed points are approximate or placed values. CPI is inverted when indexed, since a higher CPI means the holder lost value.</div>
-      </div>
+    <div class="eyebrow" style="color:var(--muted)">The evidence board · follow the string</div>
+    <div class="board" id="board">
+      <svg class="string" id="boardString" aria-hidden="true"></svg>
+      <a class="pin paper" href="#ex1"><span class="n">1</span><b>The motive</b><span>Rome paid its army more coins, not more silver.</span></a>
+      <a class="pin paper" href="#ex2"><span class="n">2</span><b>The method</b><span>Four ways to cut a coin and keep its face.</span></a>
+      <a class="pin paper" href="#ex3"><span class="n">3</span><b>The evidence holds</b><span>Sources disagree by a few points, never about the fall.</span></a>
+      <a class="pin paper" href="#ex4"><span class="n">4</span><b>The pattern</b><span>In four unrelated cultures, the pressure comes first.</span></a>
+      <a class="pin paper" href="#ex5"><span class="n">5</span><b>The reopened cases</b><span>Two coins were repaired. Recovery is a choice.</span></a>
+      <a class="pin paper" href="#ex6"><span class="n">6</span><b>The turn</b><span>Metal left the dollar in steps. Its value fell all along.</span></a>
+      <a class="pin paper" href="#ex7"><span class="n">7</span><b>The penny's crime scene</b><span>The money shrank around the metal.</span></a>
+      <a class="pin paper" href="#ex8"><span class="n">8</span><b>Two kinds of inflation</b><span>A planned 2% is not a collapse.</span></a>
+      <a class="pin paper" href="#ex9"><span class="n">9</span><b>In your pocket</b><span>The same pattern, in your own prices.</span></a>
     </div>
   </div>
 </section>
 
-<section id="melt" class="band">
+<!-- 1 · THE MOTIVE -->
+<section id="ex1" class="exhibit">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 2 · one coin per record</div><h2>The melting <em>coins</em></h2></div>
-      <p>One coin for every record in a case: precious metal fills from the bottom, base metal fills the rest. Pick a case and read the tray left to right, like a collector's album arranged by date.</p>
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 1 · The motive</div>
+      <h2>Rome paid its army more coins, <em>not more silver</em></h2>
+      <p class="claim">Every emperor needed the army's loyalty, and pay was the price. From Augustus to Caracalla, a legionary's pay tripled when you count coins. Count the silver in those coins and it rose by a third at most, and under Severus it actually fell. Thinning the coin let an emperor announce a generous raise he could actually afford.</p>
     </div>
-    <div class="controls"><span class="seg-label">Case</span><span class="seg" id="meltSeg"></span></div>
-    <div class="viz" id="meltViz"></div>
-    <div class="key"><div class="items" id="meltKey"></div><div id="meltSrc"></div></div>
+    <div class="controls"><span class="seg-label">Show</span><span class="seg" id="payShow"><button type="button" data-v="coins" aria-pressed="false">Pay in coins</button><button type="button" data-v="both" aria-pressed="true">Coins and silver</button></span></div>
+    <div class="viz" id="vizPay"></div>
+    <div class="key"><div class="items"><span><i style="background:var(--brass-hi)"></i>Pay counted in coins</span><span><i style="background:var(--fine)"></i>Pay counted in silver</span><span><i style="border:1px dashed var(--paper)"></i>Disputed estimate (range shown)</span></div><div>Both indexed to Augustus = 100</div></div>
+    <p class="proves"><b>What this proves:</b> the cut wasn't an accident or a mystery. It was the cheapest way to pay the people an emperor couldn't afford to anger.</p>
   </div>
 </section>
 
-<section id="parts">
+<!-- 2 · THE METHOD -->
+<section id="ex2" class="exhibit band">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 3 · pick any four moments</div><h2>Break a coin into <em>100 pieces</em></h2></div>
-      <p>Choose any four moments and break each coin into a hundred squares, filled by metal. It is the quickest way to see when copper stopped being an ingredient and became the coin.</p>
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 2 · The method</div>
+      <h2>Four ways to cut a coin <em>and keep its face</em></h2>
+      <p class="claim">Each culture found its own trick, but every trick had the same aim: the coin still said the same thing, while it held less. Press the button to make all four cuts at once.</p>
     </div>
-    <div class="controls"><span class="seg-label">Case</span><span class="seg" id="partSeg"></span></div>
-    <div class="waffles" id="waffles"></div>
-    <div class="key"><div class="items" id="partKey"></div><div id="partSrc"></div></div>
+    <div class="controls"><button type="button" class="play" id="cutBtn" aria-pressed="false">Make the cuts</button></div>
+    <div class="methods" id="methods"></div>
+    <p class="proves"><b>What this proves:</b> the methods differ, but the move is the same each time. Keep the face, shrink what's behind it.</p>
   </div>
 </section>
 
-<section id="weight" class="band">
+<!-- 3 · THE EVIDENCE HOLDS -->
+<section id="ex3" class="exhibit">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 4 · Alexandria · drawn to relative weight</div><h2>Bronze at <em>true weight</em></h2></div>
-      <p>Alexandria's coins at their true relative weight. Compare the same face value across standards and you can see the cut in the metal before you read a single number.</p>
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 3 · The evidence holds</div>
+      <h2>The sources argue about decimals, <em>never about the fall</em></h2>
+      <p class="claim">How can anyone know the silver in an 1,800-year-old coin? Scholars have measured Roman coins in different ways: scanning the surface, drilling into the core, and tracking the antoninianus year by year. They disagree by a few points; on this chart the widest gap is about ten, over Severus. Every layer shows the same collapse. After about AD 253 even a single year's coins vary from batch to batch, so those values are ranges, not points.</p>
     </div>
-    <div class="viz" id="weightTop"></div>
-    <div class="foot" id="weightNote">Select a standard to lay out all of its denominations below, on the same scale.</div>
-    <div class="viz" id="weightDetail" style="margin-top:18px"></div>
-    <div class="key"><div class="items"><span>Coin area proportional to mean weight · dashed ring = Standard 3's 40.7 g coin</span></div><div>Source: AJN 2021, Tables 1-4</div></div>
+    <div class="controls"><span class="seg-label">Layers</span><span class="seg" id="relLayers"><button type="button" data-v="walker" aria-pressed="true">Denarius, surface scans</button><button type="button" data-v="klio" aria-pressed="true">Antoninianus, year by year</button><button type="button" data-v="bp" aria-pressed="true">Drilled cores</button></span></div>
+    <div class="viz" id="vizRel"></div>
+    <div class="key"><div class="items"><span><i class="c" style="background:var(--fine)"></i>Denarius by reign (Walker)</span><span><i class="c" style="background:var(--brass-hi)"></i>Antoninianus by year (Klio tables)</span><span><i class="c" style="background:var(--red-hi)"></i>Drilled samples (Butcher &amp; Ponting)</span><span><i style="background:rgba(239,228,204,.18)"></i>Recorded as a range</span></div><div>% silver · AD 150 to 300</div></div>
+    <p class="proves"><b>What this proves:</b> you don't need to trust any single number. You only need to see that every method points the same way.</p>
   </div>
 </section>
 
-<section id="raceSec">
+<!-- 4 · THE PATTERN -->
+<section id="ex4" class="exhibit band">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 5 · same start, years elapsed</div><h2>The race to <em>the bottom</em></h2></div>
-      <p>Every case starts at 100 on the same day zero and runs by years elapsed. It is a race nobody meant to enter. The measures differ, so compare pace and shape, not level.</p>
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 4 · The pattern</div>
+      <h2>Four cultures that never met. <em>The pressure comes first.</em></h2>
+      <p class="claim">Rome, Celtic Britain, Ptolemaic Egypt and Tudor England never shared a treasury, a mint or an advisor. Mark the moments each was under the most pressure (war, revolt, invasion) as red bands. In every case the pressure comes first and the fall follows, usually right away. Britain is the slow one: its gold kept sliding for decades after Caesar's war.</p>
     </div>
-    <div class="race-ctrl">
-      <button type="button" class="play" id="play">▶ Play</button>
-      <input type="range" id="yr" min="0" max="330" step="1" value="0" aria-label="Years elapsed">
-      <output id="yrOut" for="yr">Year 0</output>
-    </div>
-    <svg id="race" role="img" aria-label="Animated comparison of what remains of each series by years elapsed"></svg>
+    <div class="multiples" id="patterns"></div>
+    <div class="key"><div class="items"><span><i style="background:rgba(201,82,74,.35)"></i>The pressure: war, revolt or invasion</span><span><i class="c" style="background:var(--paper)"></i>The coin at its first record = 100</span><span><i class="c" style="background:var(--red-hi)"></i>Lowest point</span></div><div>Each coin indexed to its own first record</div></div>
+    <p class="proves"><b>What this proves:</b> one example is a Roman habit. Four unrelated ones, with the same cause and effect, are a pattern.</p>
   </div>
 </section>
 
-<section id="spendSec" class="band">
+<!-- 5 · THE REOPENED CASES -->
+<section id="ex5" class="exhibit">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 6 · Washington · nominal and real spending</div><h2>What the dollars <em>actually bought</em></h2></div>
-      <p>Nominal and real US spending on one axis, so you can see how much of the growth was prices. Use the log scale to compare growth rates, and drag the strip below the chart to zoom into any span of years.</p>
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 5 · The reopened cases</div>
+      <h2>Two coins were repaired. <em>Recovery is a choice.</em></h2>
+      <p class="claim">Each line runs from a coin's lowest point to its last record. Rome and Britain never came back. London and Alexandria did, though not all the way, because a ruler decided the money was worth the cost of fixing. Hover a line to see what the repair took.</p>
     </div>
-    <div class="controls">
-      <span><span class="seg-label">Scale</span><span class="seg" id="spScale"><button type="button" data-v="log" aria-pressed="true">Log</button><button type="button" data-v="lin" aria-pressed="false">Linear</button></span></span>
-      <span><span class="seg-label">Show</span><span class="seg" id="spShow"><button type="button" data-v="both" aria-pressed="true">Nominal &amp; real</button><button type="button" data-v="real" aria-pressed="false">Real only</button></span></span>
-      <span><span class="seg-label">Zoom</span><span class="seg" id="spZoom"><button type="button" data-v="1913,2025" aria-pressed="true">All</button><button type="button" data-v="1913,1950">1913-50</button><button type="button" data-v="1965,1990">1965-90</button><button type="button" data-v="2000,2025">2000-25</button></span></span>
-    </div>
-    <div class="chartbox" id="spBox">
-      <svg id="spMain" role="img" aria-label="Nominal and real US spending, 1913 to 2025"></svg>
-      <svg id="spCtx" role="img" aria-label="Drag to choose the years shown above"></svg>
-      <div class="tip paper" id="spTip" hidden></div>
-    </div>
-    <div class="foot">Drag across the strip under the chart to zoom into any span of years; double-click it to reset. Real = nominal × 1913 CPI ÷ that year's CPI.</div>
-    <h3 class="sub-h">Inflation, year by year <span>· click a year to load it into the time machine below</span></h3>
-    <div class="viz" id="stripes"></div>
-    <div class="key"><div class="items" id="stripeKey"></div><div>Source: BLS CPI-U annual inflation</div></div>
+    <div class="viz" id="vizRecover"></div>
+    <p class="proves"><b>What this proves:</b> the pattern is not a law of nature. People made these cuts, and people reversed some of them.</p>
   </div>
 </section>
 
-<section id="decadeSec">
+<!-- 6 · THE TURN -->
+<section id="ex6" class="exhibit band">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 7 · growth by decade</div><h2>Decade by <em>decade</em></h2></div>
-      <p>Each decade's growth before and after inflation. Sort by real growth and the hopeful decades rise to the top; sort by inflation and the war years and the 1970s stand out.</p>
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 6 · The turn</div>
+      <h2>Metal left the dollar in steps. <em>Its value fell all along.</em></h2>
+      <p class="claim">This is where the old crime becomes a modern pattern. The dollar lost its gold coins in 1933, the silver in dimes and quarters in 1965, its last gold link in 1971 and most of the copper in its penny in 1982. But look at the top line. About three-quarters of a 1913 dollar's buying power was already gone before the gold link was cut. Prices, not metal, did most of the work.</p>
     </div>
-    <div class="controls"><span class="seg-label">Sort</span><span class="seg" id="decSort"><button type="button" data-v="time" aria-pressed="true">By decade</button><button type="button" data-v="real" aria-pressed="false">By real growth</button><button type="button" data-v="infl" aria-pressed="false">By inflation</button></span></div>
-    <div class="viz" id="decades"></div>
-    <div class="key"><div class="items"><span><i style="background:#D2A93E"></i>Nominal growth</span><span><i style="background:#E4E6E8"></i>Real growth (after inflation)</span><span><i style="background:#C9524A"></i>Real decline</span></div><div>Source: Macro_US_Data.xlsx · 1913-20 is a seven-year span; 2020-25 is five years</div></div>
+    <div class="viz" id="vizTurn"></div>
+    <p class="proves"><b>What this proves:</b> the modern version isn't debasement, because there's no metal left to cut. It is the same pattern by a different route, and it was already well under way while the metal was still there.</p>
   </div>
 </section>
 
-<section id="machineSec" class="band">
+<!-- 7 · THE PENNY'S CRIME SCENE -->
+<section id="ex7" class="exhibit">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 8 · any two years</div><h2>The dollar <em>time machine</em></h2></div>
-      <p>Pick an amount and any two years to see what it would take to buy the same things. The grid counts how many cents of buying power survive the trip.</p>
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 7 · The penny's own crime scene</div>
+      <h2>The money shrank <em>around the metal</em></h2>
+      <p class="claim">A government normally makes a small profit on every coin: the gap between what it costs to make and what it's worth. Rome widened that gap on purpose. For the penny it closed, then flipped. From 2006 on, every cent cost more than a cent to make and deliver, and by 2024 the total was 3.69 cents. The nickel loses money too, and it survives because a nickel still buys something.</p>
+    </div>
+    <div class="cost-grid" id="vizCost"></div>
+    <div class="key"><div class="items"><span><i style="background:var(--red-hi)"></i>Cost above face value: a loss on every coin</span><span><i style="background:var(--fine)"></i>Cost below face value: a profit</span><span><i style="border-top:2px dashed var(--paper);height:0"></i>Face value</span></div><div>Total unit cost to make and deliver, cents, fiscal years</div></div>
+    <p class="proves"><b>What this proves:</b> Rome and the penny are two sides of one pattern. Either the state shrinks what's inside the money, or the money shrinks around the metal. Either way, a coin stops being worth what it says.</p>
+  </div>
+</section>
+
+<!-- 8 · TWO KINDS OF INFLATION -->
+<section id="ex8" class="exhibit band">
+  <div class="wrap">
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 8 · Two kinds of inflation</div>
+      <h2>A planned 2% <em>is not a collapse</em></h2>
+      <p class="claim">Rising prices are not all one thing. Since 2012 the Federal Reserve has aimed for about 2% a year on purpose, the rate it judges most consistent with stable prices and full employment. At that pace prices double in about 35 years. The spikes are different: war years and the oil shocks, when prices doubled in a handful of years. And Rome's third century was different again.</p>
+    </div>
+    <div class="controls"><span class="seg-label">Highlight</span><span class="seg" id="inflHi"><button type="button" data-v="all" aria-pressed="true">All years</button><button type="button" data-v="calm" aria-pressed="false">Near the target (0-3%)</button><button type="button" data-v="spike" aria-pressed="false">Spikes (over 8%)</button><button type="button" data-v="defl" aria-pressed="false">Falling prices</button></span></div>
+    <div class="viz" id="vizInfl"></div>
+    <div class="tiles3">
+      <div class="t paper"><div class="v">~35 yrs</div><div class="k">for prices to double at the Fed's 2% target</div></div>
+      <div class="t paper"><div class="v">~5½ yrs</div><div class="k">to double at 1980's 13.5%</div></div>
+      <div class="t paper"><div class="v">44.5% → 3%</div><div class="k">silver in Rome's antoninianus, AD 241 to 270: a 93% fall in 29 years</div></div>
+    </div>
+    <p class="proves"><b>What this proves:</b> the modern pattern is real, but it comes in degrees. A slow, planned rate is a policy you can debate. A collapse is a warning.</p>
+  </div>
+</section>
+
+<!-- 9 · IN YOUR POCKET -->
+<section id="ex9" class="exhibit">
+  <div class="wrap">
+    <div class="ex-head">
+      <div class="eyebrow">Exhibit 9 · In your pocket</div>
+      <h2>The same pattern, <em>in your own prices</em></h2>
+      <p class="claim">Pick any amount and any two years. The grid counts how many cents of buying power survived the trip. The bars on the right show the other half of the story: after inflation, the country still spent far more at the end than at the start. Concern and hope, in one calculation.</p>
     </div>
     <div class="machine">
       <div class="mc-in paper">
         <label for="mcAmt">Amount, $</label><input type="number" id="mcAmt" value="100" min="0" step="1">
         <label for="mcFrom">From <output id="mcFromOut">1913</output></label><input type="range" id="mcFrom" min="1913" max="2025" value="1913">
         <label for="mcTo">To <output id="mcToOut">2025</output></label><input type="range" id="mcTo" min="1913" max="2025" value="2025">
+        <div class="presets"><button type="button" data-p="1913,2025">1913 to now</button><button type="button" data-p="1971,2025">Since the gold window closed</button><button type="button" data-p="2020,2025">Since 2020</button></div>
         <div class="mc-res"><div class="big" id="mcBig"></div><div id="mcLine"></div></div>
       </div>
-      <div class="mc-viz"><svg id="mcSvg" role="img" aria-label="Cents of buying power kept between the two years"></svg></div>
+      <div class="mc-viz"><svg id="mcSvg" role="img" aria-label="Cents of buying power kept between the two years, and real spending at each end"></svg></div>
     </div>
+    <p class="proves"><b>What this proves:</b> you have already seen this case, in a grocery bill or a shrinking package. Now you can recognise the pattern, and name it.</p>
   </div>
 </section>
 
-<section id="lossSec">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 9 · computed from the selected measures</div><h2>Rate of <em>loss</em></h2></div>
-      <p>How fast did each case lose value? This table measures the fall from the first record to the lowest, the years it took to lose half, and the average yearly rate. Sort any column.</p>
-    </div>
-    <div class="tablewrap"><table id="loss"><thead></thead><tbody></tbody></table></div>
-  </div>
-</section>
-
+<!-- LEDGER -->
 <section id="ledgerSec" class="band">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Exhibit 10 · every row in the file</div><h2>The <em>ledger</em></h2></div>
-      <p>Every row in the five case files, with its method, source and confidence. If a number in the story looks wrong to you, this is where to check it.</p>
+    <div class="ex-head">
+      <div class="eyebrow">The case file · every record</div>
+      <h2>The <em>ledger</em></h2>
+      <p class="claim">Every row behind every exhibit, with its method, source and confidence. If a number anywhere in this file looks wrong to you, this is where to check it.</p>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="tablewrap"><table id="ledger"></table></div>
@@ -342,529 +349,404 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
 </section>
 
 <footer>
-  <div class="wrap">Sources: Walker 1976-78; Butcher &amp; Ponting 2005 (OJA 24.2); Van Arsdell, Celtic Coinage of Britain 3rd ed. online; AJN 2021 Metrological Survey of Ptolemaic Bronze Coins II; Challis 1992, App. 2; Munro 2010 (Toronto WP 417); BLS CPI-U; US nominal and real spending from Macro_US_Data.xlsx. <a href="./">Return to the case file</a>.</div>
+  <div class="wrap">
+    <p><b>Sources.</b> Rome: D.R. Walker, <i>The Metrology of the Roman Silver Coinage</i> (1976-78), as tabulated by the <a href="https://klio.uoregon.edu/maps/re/debasement2.htm" target="_blank" rel="noopener">University of Oregon Klio project</a>; K. Butcher &amp; M. Ponting, <i>OJA</i> 24.2 (2005); army pay after M.A. Speidel, <i>JRS</i> 82 (1992). Britain: R.D. Van Arsdell, <i>Celtic Coinage of Britain</i>, 3rd ed. online. Alexandria: <i>AJN</i> (2021) Metrological Survey of Ptolemaic Bronze Coins II. London: C.E. Challis (1992), App. 2; J. Munro (2010), Toronto WP 417. Washington: BLS CPI-U; nominal and real spending from Macro_US_Data.xlsx. Coin costs: US Mint annual reports via <a href="https://www.coinnews.net/2025/02/10/penny-costs-3-69-cents-to-make-in-2024/" target="_blank" rel="noopener">CoinNews</a>; <a href="https://www.stlouisfed.org/publications/page-one-economics/2026/may/penny-costs-more-than-penny-economics-behind-ending-the-cent" target="_blank" rel="noopener">St. Louis Fed (May 2026)</a>.</p>
+    <p><a href="index.html">← Back to the story</a></p>
+  </div>
 </footer>
-
-<button type="button" class="anno-toggle" id="annoToggle" aria-pressed="true">✎ Annotations: on</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="common.js"></script>
 <script>
 (function () {
   const P = window.PENNY;
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const KEYS = ["rome", "celtic", "ptol", "tudor", "us"];
-  const DEFAULT_M = { rome: "fine", celtic: "gold", ptol: "gpu", tudor: "penny", us: "pp" };
-  const C = { paper: "#EFE4CC", muted: "#B3A58E", red: "#C9524A", brass: "#D2A93E", fine: "#E4E6E8", ground: "#211711", ground2: "#2C1F17", bronze: "#A86B3C", bronzeHi: "#C98450", dark: "#3a2a1f", gold: "#D2A93E", copper: "#A86B3C", verd: "#5FA08E" };
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem("evidenceRoom2") || "{}"); } catch (e) { saved = {}; }
-  const state = {
-    on: Object.assign({ rome: true, celtic: true, ptol: true, tudor: true, us: true }, saved.on || {}),
-    m: Object.assign({}, DEFAULT_M, saved.m || {}),
-    view: "overlay", scale: "lin", melt: saved.melt || "rome", part: saved.part || "rome"
-  };
-  KEYS.forEach(k => { if (!P.MEASURES[k][state.m[k]]) state.m[k] = DEFAULT_M[k]; });
-  const persist = () => { try { localStorage.setItem("evidenceRoom2", JSON.stringify({ on: state.on, m: state.m, melt: state.melt, part: state.part })); } catch (e) {} };
+  const C = { paper: "#EFE4CC", muted: "#B3A58E", red: "#C9524A", redDk: "#8C2F2B", brass: "#D2A93E", fine: "#E4E6E8", ground: "#211711", ground2: "#2C1F17", bronze: "#A86B3C", bronzeHi: "#C98450", verd: "#5FA08E", gold: "#D2A93E", rule: "rgba(239,228,204,0.13)" };
+  const by = y => P.us.find(d => d.year === y);
+  const fmtY = P.fmtYear;
 
-  function fmtRaw(v, u) {
-    if (u === "%") return (Math.abs(v) < 10 ? v.toFixed(1) : v.toFixed(1).replace(/\.0$/, "")) + "%";
-    if (u === "g/unit") return v.toFixed(3) + " g/unit";
-    if (u === "g") return v.toFixed(v < 1 ? 3 : 2) + " g";
-    return v.toFixed(1);
+  /* ---------- helpers ---------- */
+  function frame(id, h) {
+    const box = d3.select("#" + id);
+    box.selectAll("svg.chart").remove();
+    const w = Math.max(300, box.node().clientWidth);
+    const svg = box.insert("svg", ":first-child").attr("class", "chart").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
+    return { box, svg, w, h, narrow: w < 640 };
   }
-
-  /* ================= Exhibit 1: compare ================= */
-  const rail = d3.select("#rail");
-  KEYS.forEach(k => {
-    const s = P.SERIES[k];
-    const c = rail.append("div").attr("class", "case paper").attr("id", "case-" + k);
-    c.append("input").attr("type", "checkbox").attr("id", "on-" + k).property("checked", state.on[k]).on("change", function () { state.on[k] = this.checked; persist(); update(); });
-    const lab = c.append("label").attr("for", "on-" + k);
-    lab.append("span").attr("class", "swatch").style("background", s.color === "#E4E6E8" ? "#8f9699" : s.color);
-    lab.append("span").text(s.name);
-    const sel = c.append("select").attr("id", "m-" + k).attr("aria-label", s.name + " measure").on("change", function () { state.m[k] = this.value; persist(); update(); });
-    Object.entries(P.MEASURES[k]).forEach(([mk, mv]) => sel.append("option").attr("value", mk).property("selected", mk === state.m[k]).text(mv.label));
-  });
-  function segHook(id, keyName, after) {
+  function tipFor(box) {
+    let t = box.select(":scope > .tip");
+    if (t.empty()) t = box.append("div").attr("class", "tip paper").attr("hidden", true);
+    return {
+      show(ev, html) {
+        const [x, y] = d3.pointer(ev, box.node());
+        t.attr("hidden", null).html(html);
+        const tw = t.node().offsetWidth, th = t.node().offsetHeight, W = box.node().clientWidth;
+        let lx = x + 16; if (lx + tw > W - 4) lx = x - tw - 16;
+        let ly = y - th - 12; if (ly < 0) ly = y + 16;
+        t.style("left", Math.max(0, lx) + "px").style("top", ly + "px");
+      },
+      hide() { t.attr("hidden", true); }
+    };
+  }
+  const T = (sel, on, d = 900) => (on && !REDUCED ? sel.transition().duration(d).ease(d3.easeCubicInOut) : sel);
+  function segToggle(id, cb, multi) {
     d3.selectAll(`#${id} button`).on("click", function () {
-      state[keyName] = this.dataset.v; persist();
-      d3.selectAll(`#${id} button`).attr("aria-pressed", function () { return String(this.dataset.v === state[keyName]); });
-      after();
+      if (multi) { const on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", String(on)); }
+      else { const v = this.dataset.v; d3.selectAll(`#${id} button`).attr("aria-pressed", function () { return String(this.dataset.v === v); }); }
+      cb(this.dataset.v);
     });
   }
-  segHook("viewSeg", "view", () => update()); segHook("scaleSeg", "scale", () => update());
-  const active = () => KEYS.filter(k => state.on[k]).map(k => ({ key: k, mkey: state.m[k], meta: P.SERIES[k], measure: P.MEASURES[k][state.m[k]], pts: P.indexed(k, state.m[k]) }));
-
-  const tip = d3.select("#tip");
-  const box = document.getElementById("chartbox");
-  function showTip(ev, s, p) {
-    const r = box.getBoundingClientRect();
-    tip.attr("hidden", null).html(`<b>${s.meta.name}</b> · ${p.label}<br>${fmtRaw(p.raw, s.measure.unit)} · index ${p.y.toFixed(1)}<br>` + (p.note ? `<span style="color:#5b5444">${p.note}</span><br>` : "") + `<span style="color:#6b6250;font-size:12px">${p.src}</span>`);
-    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
-    let lx = ev.clientX - r.left + 14, ly = ev.clientY - r.top + 14;
-    if (lx + tw > r.width - 6) lx = ev.clientX - r.left - tw - 14;
-    if (ly + th > r.height - 6) ly = ev.clientY - r.top - th - 14;
-    tip.style("left", Math.max(4, lx) + "px").style("top", Math.max(4, ly) + "px");
+  const pressed = id => d3.selectAll(`#${id} button`).nodes().filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.v);
+  function hatch(svg, id, col) {
+    const p = svg.append("defs").append("pattern").attr("id", id).attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
+    p.append("line").attr("y2", 6).attr("stroke", col).attr("stroke-width", 1.6);
   }
-  const ov = d3.select("#overlay");
-  function drawOverlay(anim) {
-    const node = ov.node();
-    const w = node.clientWidth || 800, h = node.clientHeight || 480;
-    ov.attr("viewBox", `0 0 ${w} ${h}`);
-    const narrow = w < 560;
-    const m = { t: 22, r: narrow ? 74 : 104, b: 40, l: 46 };
-    const S = active();
-    const maxEl = d3.max(S, s => d3.max(s.pts, p => p.el)) || 100;
-    const maxY = Math.max(110, d3.max(S, s => d3.max(s.pts, p => p.y)) || 110);
-    const x = d3.scaleLinear([0, maxEl * 1.02], [m.l, w - m.r]);
-    const y = state.scale === "log" ? d3.scaleLog([1, maxY * 1.05], [h - m.b, m.t]).clamp(true) : d3.scaleLinear([0, maxY * 1.02], [h - m.b, m.t]);
-    let g = ov.select("g.root");
-    if (g.empty()) {
-      g = ov.append("g").attr("class", "root");
-      g.append("g").attr("class", "grid gy"); g.append("g").attr("class", "axis ay"); g.append("g").attr("class", "axis ax");
-      g.append("line").attr("class", "base"); g.append("text").attr("class", "baseT");
-      g.append("g").attr("class", "lines"); g.append("g").attr("class", "lbls"); g.append("g").attr("class", "dots");
-      g.append("text").attr("class", "xlab");
-      g.append("rect").attr("class", "hit").attr("fill", "transparent");
+
+  /* ---------- evidence board: a red string through the pins ---------- */
+  function drawBoard() {
+    const board = document.getElementById("board"), svg = d3.select("#boardString");
+    const br = board.getBoundingClientRect();
+    svg.attr("width", br.width).attr("height", br.height).selectAll("*").remove();
+    const pts = [...board.querySelectorAll(".pin")].map(p => { const r = p.getBoundingClientRect(); return [r.left - br.left + 22, r.top - br.top + 6]; });
+    svg.append("path").attr("d", d3.line().curve(d3.curveCatmullRom.alpha(.6))(pts)).attr("fill", "none").attr("stroke", C.red).attr("stroke-width", 2).attr("opacity", .85);
+  }
+
+  /* ================= 1 · THE MOTIVE ================= */
+  let payMode = "both";
+  function drawPay(anim) {
+    const { box, svg, w, narrow } = frame("vizPay", 380), h = 380;
+    const tip = tipFor(box);
+    const m = { t: 30, r: 10, b: 58, l: 46 };
+    const D = P.armyPay.map(d => ({ ...d, coins: d.pay / 225 * 100, cLo: d.lo / 225 * 100, cHi: d.hi / 225 * 100, silver: d.pay * d.ag / (225 * 3.81) * 100, sLo: d.lo * d.ag / (225 * 3.81) * 100, sHi: d.hi * d.ag / (225 * 3.81) * 100 }));
+    const x = d3.scaleBand(D.map(d => d.who), [m.l, w - m.r]).padding(0.28), xi = d3.scaleBand(["coins", "silver"], [0, x.bandwidth()]).padding(0.1);
+    const y = d3.scaleLinear([0, 340], [h - m.b, m.t]);
+    svg.append("g").attr("class", "grid").selectAll("line").data([100, 200, 300]).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 100, 200, 300]).tickSize(0)).call(g => g.select(".domain").remove());
+    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(100)).attr("y2", y(100)).attr("stroke", C.paper).attr("stroke-opacity", .5).attr("stroke-dasharray", "4 4");
+    svg.append("text").attr("x", m.l + 4).attr("y", y(100) - 6).attr("font-size", 11).text("Augustus = 100");
+    const g = svg.selectAll("g.grp").data(D).join("g").attr("class", "grp").attr("transform", d => `translate(${x(d.who)},0)`);
+    g.append("text").attr("x", x.bandwidth() / 2).attr("y", h - m.b + 20).attr("text-anchor", "middle").attr("fill", C.paper).style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", narrow ? 12 : 15).text(d => (narrow ? d.who.split(" ").pop() : d.who));
+    g.append("text").attr("x", x.bandwidth() / 2).attr("y", h - m.b + 38).attr("text-anchor", "middle").attr("font-size", 11.5).text(d => `AD ${d.year}`);
+    const bars = (k, col) => g.append("rect").attr("class", "b-" + k).attr("x", xi(k)).attr("width", xi.bandwidth()).attr("rx", 2).attr("fill", col)
+      .attr("stroke", d => (d.est ? C.paper : "none")).attr("stroke-dasharray", "3 3").attr("stroke-width", 1)
+      .attr("y", y(0)).attr("height", 0);
+    const cb = bars("coins", C.brass), sb = bars("silver", C.fine);
+    const err = (k, lo, hi) => g.filter(d => d.est).append("path").attr("class", "e-" + k).attr("stroke", C.paper).attr("stroke-width", 1.3).attr("fill", "none")
+      .attr("d", d => { const cx = xi(k) + xi.bandwidth() / 2; return `M${cx - 5},${y(d[hi])}H${cx + 5}M${cx},${y(d[hi])}V${y(d[lo])}M${cx - 5},${y(d[lo])}H${cx + 5}`; }).attr("opacity", 0);
+    const ce = err("coins", "cLo", "cHi"), se = err("silver", "sLo", "sHi");
+    const lab = (k, txt) => g.append("text").attr("class", "l-" + k).attr("x", xi(k) + xi.bandwidth() / 2).attr("text-anchor", "middle").attr("font-size", narrow ? 9.5 : 11.5).attr("fill", C.paper).attr("y", y(0) - 6).attr("opacity", 0).text(txt);
+    const cl = lab("coins", d => (narrow ? d.pay : d.pay + " den.")), sl = lab("silver", d => Math.round(d.pay * d.ag) + " g");
+    function set(animate) {
+      const both = payMode === "both", go = animate && !REDUCED;
+      const tr = (sel, dl) => (go ? sel.transition().delay(dl).duration(900).ease(d3.easeCubicInOut) : sel);
+      tr(cb, (d, i) => i * 120).attr("y", d => y(d.coins)).attr("height", d => y(0) - y(d.coins));
+      tr(cl, (d, i) => i * 120).attr("y", d => y(d.cHi) - 8).attr("opacity", 1);
+      tr(ce, 0).attr("opacity", 1);
+      tr(sb, (d, i) => 700 + i * 120).attr("y", d => y(both ? d.silver : 0)).attr("height", d => (both ? y(0) - y(d.silver) : 0));
+      tr(sl, (d, i) => 700 + i * 120).attr("y", d => (both ? y(d.sHi) - 8 : y(0) - 6)).attr("opacity", both ? 1 : 0);
+      tr(se, 700).attr("opacity", both ? 1 : 0);
     }
-    const tv = state.scale === "log" ? [1, 2, 5, 10, 25, 50, 100] : d3.range(0, maxY + 1, 25);
-    const dur = anim && !REDUCED ? 750 : 0;
-    g.select(".gy").selectAll("line").data(tv).join("line").attr("x1", m.l).attr("x2", w - m.r).transition().duration(dur).attr("y1", d => y(d)).attr("y2", d => y(d));
-    g.select(".ay").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tv).tickFormat(d3.format("~g")).tickSize(0)).select(".domain").remove();
-    g.select(".ax").attr("transform", `translate(0,${h - m.b})`).transition().duration(dur).call(d3.axisBottom(x).ticks(narrow ? 4 : 8).tickSizeOuter(0));
-    g.select(".xlab").attr("x", w - m.r).attr("y", h - 6).attr("text-anchor", "end").attr("font-size", 11.5).text("years since first record");
-    g.select(".base").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(100)).attr("y2", y(100)).attr("stroke", C.paper).attr("stroke-opacity", .35);
-    g.select(".baseT").attr("x", m.l + 6).attr("y", y(100) - 6).attr("font-size", 11).text(S.length ? "first record = 100" : "Select at least one case on the left");
-    const line = d3.line().x(p => x(p.el)).y(p => y(Math.max(1, p.y)));
-    g.select(".lines").selectAll("path").data(S, s => s.key).join(
-      enter => enter.append("path").attr("fill", "none").attr("stroke-width", 2.4).attr("stroke", s => s.meta.color).attr("d", s => line(s.pts)).attr("opacity", 0).call(e => e.transition().duration(dur).attr("opacity", 1)),
-      upd => upd.call(u => u.transition().duration(dur).attr("d", s => line(s.pts)).attr("opacity", 1)),
-      exit => exit.transition().duration(dur / 2).attr("opacity", 0).remove()
-    ).attr("stroke-dasharray", s => (s.key === "ptol" ? "6 3" : null));
-    const flat = S.flatMap(s => s.pts.map(p => ({ s, p })));
-    const rr = d => (d.s.key === "us" ? 1.6 : 3.2);
-    g.select(".dots").selectAll("circle").data(flat, d => d.s.key + d.p.x + d.p.label).join("circle")
-      .attr("r", rr).attr("fill", d => d.s.meta.color).attr("stroke", d => (d.p.approx ? C.red : C.ground)).attr("stroke-width", d => (d.p.approx ? 1.4 : .8))
-      .transition().duration(dur).attr("cx", d => x(d.p.el)).attr("cy", d => y(Math.max(1, d.p.y)));
-    const ends = S.map(s => { const p = s.pts[s.pts.length - 1]; return { s, x: x(p.el), y: y(Math.max(1, p.y)), v: p.y }; }).sort((a, b) => a.y - b.y);
-    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
-    g.select(".lbls").selectAll("text").data(ends, e => e.s.key).join("text").attr("font-size", 12).attr("fill", e => e.s.meta.color)
-      .text(e => `${e.s.meta.name} ${Math.round(e.v)}`).transition().duration(dur).attr("x", e => Math.min(e.x + 8, w - m.r + 8)).attr("y", e => e.y + 4);
-    g.select(".hit").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b)
-      .on("mousemove", ev => {
-        const [mx, my] = d3.pointer(ev, node);
-        const best = d3.least(flat, d => Math.hypot(x(d.p.el) - mx, y(Math.max(1, d.p.y)) - my));
-        if (!best || Math.hypot(x(best.p.el) - mx, y(Math.max(1, best.p.y)) - my) > 40) { tip.attr("hidden", true); return; }
-        g.select(".dots").selectAll("circle").attr("r", d => (d === best ? 6 : rr(d)));
-        showTip(ev, best.s, best.p);
-      })
-      .on("mouseleave", () => { tip.attr("hidden", true); g.select(".dots").selectAll("circle").attr("r", rr); });
+    g.append("rect").attr("width", x.bandwidth()).attr("y", m.t).attr("height", h - m.t - m.b).attr("fill", "transparent")
+      .on("pointermove", (ev, d) => tip.show(ev, `<b>${d.who}, AD ${d.year}</b><br>${d.est ? `About ${d.pay} denarii a year (estimates ${d.lo}-${d.hi})` : `${d.pay} denarii a year`}<br>Coin: ${d.coin}, ${d.ag} g of silver each<br>Silver in a year's pay: about ${Math.round(d.pay * d.ag)} g<br><span class="s">Coins ×${(d.pay / 225).toFixed(2)} · silver ×${(d.pay * d.ag / 857.25).toFixed(2)} vs Augustus</span>`))
+      .on("pointerleave", () => tip.hide());
+    drawPay.set = set;
+    set(anim);
   }
-  function drawMulti() {
-    const S = active();
-    const panels = d3.select("#multi").selectAll("div.panel").data(S, s => s.key + s.mkey).join(enter => {
-      const d = enter.append("div").attr("class", "panel");
-      const h3 = d.append("h3"); h3.append("span").attr("class", "swatch"); h3.append("span").attr("class", "t");
-      d.append("div").attr("class", "m"); d.append("svg");
-      return d;
-    });
-    panels.select(".swatch").style("background", s => s.meta.color);
-    panels.select(".t").text(s => s.meta.full);
-    panels.select(".m").text(s => s.measure.label);
-    panels.each(function (s) {
-      const svg = d3.select(this).select("svg"); svg.selectAll("*").remove();
-      const w = svg.node().clientWidth || 340, h = 190, m = { t: 10, r: 12, b: 24, l: 46 };
-      svg.attr("viewBox", `0 0 ${w} ${h}`);
-      const pts = s.measure.pts().slice().sort((a, b) => a.x - b.x);
-      const x = d3.scaleLinear(d3.extent(pts, p => p.x), [m.l, w - m.r]).nice();
-      const y = d3.scaleLinear([0, d3.max(pts, p => p.hi != null ? p.hi : p.y) * 1.08], [h - m.b, m.t]).nice();
-      svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
-      svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0)).select(".domain").remove();
-      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(4).tickFormat(P.fmtYear).tickSizeOuter(0));
-      svg.selectAll("line.r").data(pts.filter(p => p.lo != null)).join("line").attr("class", "r").attr("x1", p => x(p.x)).attr("x2", p => x(p.x)).attr("y1", p => y(p.lo)).attr("y2", p => y(p.hi)).attr("stroke", s.meta.color).attr("stroke-width", 5).attr("opacity", .3);
-      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", s.meta.color).attr("stroke-width", 2).attr("d", d3.line().x(p => x(p.x)).y(p => y(p.y)));
-      svg.selectAll("circle").data(pts).join("circle").attr("cx", p => x(p.x)).attr("cy", p => y(p.y)).attr("r", s.key === "us" ? 1.4 : 3).attr("fill", s.meta.color).attr("stroke", p => p.approx ? C.red : "none")
-        .append("title").text(p => `${p.label}: ${fmtRaw(p.y, s.measure.unit)}${p.note ? " · " + p.note : ""}`);
-    });
-  }
+  segToggle("payShow", v => { payMode = v; drawPay.set(true); });
 
-  /* ================= Shared "moments" for exhibits 2 and 3 ================= */
-  const CASES = {
-    rome: {
-      name: "Rome", src: "Walker 1976-78 · values after AD 253 are midpoints of recorded ranges", good: C.fine, base: C.bronze,
-      key: [["Silver", C.fine], ["Base metal", C.bronze]],
-      rows: () => P.romeWalker.map(d => ({ id: d.ruler, label: d.ruler.replace(" (", ", ").replace(")", ""), sub: `${P.fmtYear(d.s)}-${P.fmtYear(d.e)}`, frac: d.pct / 100, est: !!d.approx, val: (d.lo != null ? "~" : "") + d.pct + "%", parts: [{ v: d.pct, color: C.fine }, { v: 100 - d.pct, color: C.bronze }] })),
-      pick: ["Augustus", "Commodus (late)", "Severus Alexander (early)", "Gallienus (sole reign)"]
-    },
-    celtic: {
-      name: "Britain", src: "Van Arsdell · Whitwell coin is a single surface XRF reading", good: C.gold, base: C.copper,
-      key: [["Gold", C.gold], ["Silver", C.fine], ["Copper", C.copper], ["Not reported", "#5a4a3c"]],
-      rows: () => P.celtic.filter(d => d.au != null).sort((a, b) => a.year - b.year).map(d => ({ id: String(d.id), label: d.series, sub: d.label, frac: d.au / 100, est: !!d.single || d.id === 2 || d.id === 5, val: d.au + "% gold", parts: [{ v: d.au, color: C.gold }, { v: d.ag, color: C.fine }, { v: d.cu || 0, color: C.copper }, { v: Math.max(0, 100 - d.au - d.ag - (d.cu || 0)), color: "#5a4a3c" }] })),
-      pick: ["1", "2", "7", "10"]
-    },
-    ptol: {
-      name: "Alexandria", src: "AJN 2021 · bronze per unit of face value, against Standard 3 (0.385 g)", good: C.bronzeHi, base: C.dark,
-      key: [["Bronze per unit, share of Standard 3", C.bronzeHi], ["Gone", C.dark]],
-      rows: () => P.ptolSeries.map(d => { const f = d.gpu / 0.385; return { id: d.key, label: d.name, sub: d.date, frac: f, est: !d.anchored, val: d.gpu.toFixed(3) + " g", parts: [{ v: f * 100, color: C.bronzeHi }, { v: 100 - f * 100, color: C.dark }] }; }),
-      pick: ["S3", "S4", "S5K", "C6"]
-    },
-    tudor: {
-      name: "London", src: "Challis 1992 indentures · fineness of the silver coinage", good: C.fine, base: C.bronze,
-      key: [["Silver", C.fine], ["Alloy", C.bronze]],
-      rows: () => P.tudor.filter(d => d.pct != null).map(d => ({ id: d.date, label: d.mon, sub: d.date, frac: d.pct / 100, est: d.t === 1542.37, val: d.pct + "%", parts: [{ v: d.pct, color: C.fine }, { v: 100 - d.pct, color: C.bronze }] })),
-      pick: ["5 Nov 1526", "28 May 1544", "15 Apr 1551", "Nov 1560"]
-    },
-    us: {
-      name: "Washington", src: "BLS CPI-U · cents of 1913 purchasing power left in one dollar", good: C.bronzeHi, base: C.dark,
-      key: [["Cents of 1913 value left", C.bronzeHi], ["Gone", C.dark]],
-      rows: () => [1913, 1920, 1930, 1933, 1940, 1950, 1960, 1971, 1980, 1990, 2000, 2010, 2020, 2025].map(yy => { const d = P.us.find(u => u.year === yy); return { id: String(yy), label: String(yy), sub: "CPI " + d.cpi, frac: d.idx / 100, est: false, val: Math.round(d.idx) + "¢", parts: [{ v: d.idx, color: C.bronzeHi }, { v: 100 - d.idx, color: C.dark }] }; }),
-      pick: ["1913", "1945", "1971", "2025"].map(s => s === "1945" ? "1950" : s)
+  /* ================= 2 · THE METHOD ================= */
+  const METHODS = [
+    { k: "Shrink it", who: "Rome, AD 64 · Nero", face: "1 denarius", faceB: "1 denarius", inside: "Silver in the coin", a: 3.81, b: 2.97, unit: " g", kind: "size", good: C.fine, base: C.bronze, note: "Same coin, same name, made smaller. 3.81 g of silver became 2.97 g." },
+    { k: "Thin it", who: "Britain, c. 125 BC to 1st c. AD", face: "1 gold stater", faceB: "1 gold stater", inside: "Gold in the coin", a: 75, b: 20, unit: "%", kind: "fill", good: C.gold, base: C.bronzeHi, note: "Same shape, same design. Copper replaced the gold until only a fifth was left." },
+    { k: "Renumber it", who: "Alexandria, 2nd c. BC · Sv1424B", face: "100 units", faceB: "120 units", inside: "Bronze per unit of value", a: 0.225, b: 0.1875, unit: " g", kind: "label", good: C.bronzeHi, base: C.bronzeHi, note: "Not a gram of metal changed. The same 22.5 g coin was simply declared to be worth more." },
+    { k: "Swap the metal", who: "London, 1526 to 1551", face: "1 penny", faceB: "1 penny", inside: "Silver in the coin", a: 92.5, b: 25, unit: "%", kind: "fill", good: C.fine, base: C.bronze, note: "Sterling cut to a quarter silver. The copper showed through on the king's nose." }
+  ];
+  let cut = false;
+  function drawMethods() {
+    const box = d3.select("#methods"); box.selectAll("*").remove();
+    METHODS.forEach((M, i) => {
+      const card = box.append("div").attr("class", "method");
+      card.append("div").attr("class", "mk").text(M.k);
+      card.append("div").attr("class", "mw").text(M.who);
+      const W = 220, H = 170, svg = card.append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+      svg.append("text").attr("x", W / 2).attr("y", 14).attr("text-anchor", "middle").attr("font-size", 11).text("THE FACE SAYS");
+      const face = svg.append("text").attr("class", "face").attr("x", W / 2).attr("y", 34).attr("text-anchor", "middle").attr("fill", C.paper).style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", 17).text(M.face);
+      const R = 48, cg = svg.append("g").attr("transform", `translate(${W / 2},${100})`);
+      const coin = P.makeMelt(cg, { r: R, frac: M.kind === "fill" ? M.a / 100 : 1, good: M.good, base: M.base, rim: "#5a4030" });
+      const ring = cg.append("circle").attr("r", R).attr("fill", "none").attr("stroke", C.paper).attr("stroke-dasharray", "3 4").attr("opacity", 0);
+      const mark = cg.append("text").attr("text-anchor", "middle").attr("dy", "0.35em").style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", 22).attr("fill", "rgba(0,0,0,.35)").text(M.kind === "label" ? "100" : "");
+      const read = card.append("div").attr("class", "mr");
+      const fmt = v => (M.unit === "%" ? v + "%" : v.toFixed(M.a < 1 ? 3 : 2) + " g");
+      const chg = Math.round((M.b / M.a - 1) * 100);
+      card.append("p").attr("class", "mn").text(M.note);
+      card.node().__set = (on, animate) => {
+        const d = animate && !REDUCED ? 1000 : 0, delay = animate ? i * 180 : 0;
+        if (M.kind === "fill") coin.set(on ? M.b / 100 : M.a / 100, d, delay);
+        if (M.kind === "size") { const k = on ? Math.sqrt(M.b / M.a) : 1; (d ? coin.g.transition().delay(delay).duration(d) : coin.g).attr("transform", `scale(${k})`); T(ring, animate).attr("opacity", on ? .8 : 0); }
+        if (M.kind === "label") { face.text(on ? M.faceB : M.face).attr("fill", on ? C.red : C.paper); mark.text(on ? "120" : "100"); T(ring, animate).attr("opacity", on ? .8 : 0); }
+        read.html(`${M.inside}: <b>${fmt(on ? M.b : M.a)}</b>${on ? ` <span class="chg">${chg}%</span>` : ""}`);
+      };
+      card.node().__set(cut, false);
+    });
+  }
+  d3.select("#cutBtn").on("click", function () {
+    cut = !cut; this.setAttribute("aria-pressed", String(cut)); this.textContent = cut ? "Restore the coins" : "Make the cuts";
+    document.querySelectorAll("#methods .method").forEach(n => n.__set(cut, true));
+  });
+
+  /* ================= 3 · THE EVIDENCE HOLDS ================= */
+  function drawRel(anim) {
+    const { box, svg, w, narrow } = frame("vizRel", 420), h = 420;
+    const tip = tipFor(box);
+    const m = { t: 20, r: 14, b: 34, l: 44 };
+    const x = d3.scaleLinear([150, 302], [m.l, w - m.r]), y = d3.scaleLinear([0, 100], [h - m.b, m.t]);
+    const on = new Set(pressed("relLayers"));
+    svg.append("rect").attr("x", x(253)).attr("width", x(302) - x(253)).attr("y", m.t).attr("height", h - m.t - m.b).attr("fill", "rgba(239,228,204,.05)");
+    svg.append("text").attr("x", x(255)).attr("y", m.t + 14).attr("font-size", 11).text(narrow ? "batch-to-batch" : "From 253: coins vary batch to batch");
+    svg.append("g").attr("class", "grid").selectAll("line").data([25, 50, 75, 100]).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 25, 50, 75, 100]).tickFormat(v => v + "%").tickSize(0)).call(g => g.select(".domain").remove());
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues([150, 175, 200, 225, 250, 275, 300]).tickFormat(v => "AD " + v).tickSizeOuter(0));
+    const pts = [];
+    if (on.has("walker")) {
+      const W = P.romeWalker.filter(d => d.e >= 148);
+      const gw = svg.append("g");
+      gw.selectAll("rect").data(W.filter(d => d.lo != null)).join("rect").attr("x", d => x(Math.max(150, d.s)) ).attr("width", d => Math.max(4, x(d.e) - x(d.s))).attr("y", d => y(d.hi)).attr("height", d => y(d.lo) - y(d.hi)).attr("fill", "rgba(239,228,204,.18)");
+      gw.append("path").datum(W.filter(d => d.mid >= 150)).attr("d", d3.line().x(d => x(d.mid)).y(d => y(d.pct))).attr("fill", "none").attr("stroke", C.fine).attr("stroke-width", 2);
+      W.filter(d => d.mid >= 150).forEach(d => pts.push({ px: x(d.mid), py: y(d.pct), col: C.fine, r: 4, html: `<b>${d.ruler}</b><br>Denarius, ${d.lo != null ? d.lo + "-" + d.hi : d.pct}% silver${d.approx ? " (range in the texts)" : ""}<br><span class="s">Walker, surface scan</span>` }));
     }
-  };
-  function caseSeg(id, keyName, after) {
-    const seg = d3.select("#" + id);
-    KEYS.forEach(k => seg.append("button").attr("type", "button").attr("data-v", k).attr("aria-pressed", String(state[keyName] === k)).text(CASES[k].name));
-    segHook(id, keyName, after);
-  }
-  function keyRow(sel, items) {
-    sel.selectAll("*").remove();
-    items.forEach(([t, c]) => { const s = sel.append("span"); s.append("i").attr("class", "c").style("background", c); s.append("span").text(t); });
-  }
-
-  /* ================= Exhibit 2: melting coins ================= */
-  caseSeg("meltSeg", "melt", () => drawMelt(true));
-  function drawMelt(anim) {
-    const cs = CASES[state.melt];
-    const rows = cs.rows();
-    const box = d3.select("#meltViz"); box.selectAll("*").remove();
-    const w = Math.max(280, box.node().clientWidth);
-    const cols = w > 1000 ? 8 : w > 760 ? 6 : w > 520 ? 4 : 3;
-    const cw = w / cols, r = Math.min(40, cw * 0.3), ch = r * 2 + 70;
-    const h = Math.ceil(rows.length / cols) * ch;
-    const svg = box.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
-    rows.forEach((d, i) => {
-      const g = svg.append("g").attr("transform", `translate(${(i % cols) * cw + cw / 2},${Math.floor(i / cols) * ch + r + 6})`);
-      const c = P.makeMelt(g, { r, frac: anim && !REDUCED ? 1 : d.frac, good: cs.good, base: cs.base, est: d.est });
-      if (anim && !REDUCED) c.set(d.frac, 900, i * 45);
-      const lab = d.label.length > 18 ? d.label.slice(0, 17) + "…" : d.label;
-      g.append("text").attr("y", r + 20).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", C.paper).text(lab);
-      g.append("text").attr("y", r + 34).attr("text-anchor", "middle").attr("font-size", 10).text(d.sub.length > 22 ? d.sub.slice(0, 21) + "…" : d.sub);
-      g.append("text").attr("y", r + 58).attr("text-anchor", "middle").style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", 19).attr("fill", d.frac < 0.25 ? C.bronzeHi : C.paper).text(d.val);
-      g.append("title").text(`${d.label} · ${d.sub}: ${d.val}${d.est ? " (estimate, bound or single reading)" : ""}`);
-    });
-    keyRow(d3.select("#meltKey"), cs.key.concat([["Estimate, bound or single reading", "transparent"]]));
-    d3.select("#meltKey").select("span:last-child i").style("border", "1px dashed #EFE4CC");
-    d3.select("#meltSrc").text(cs.src);
-  }
-
-  /* ================= Exhibit 3: 100 pieces ================= */
-  caseSeg("partSeg", "part", () => drawParts(true));
-  function drawParts(anim) {
-    const cs = CASES[state.part];
-    const rows = cs.rows();
-    const wrap = d3.select("#waffles"); wrap.selectAll("*").remove();
-    const picks = cs.pick.map(id => rows.find(r => r.id === id) || rows[0]);
-    picks.forEach((sel0, k) => {
-      const p = wrap.append("div").attr("class", "wpanel");
-      const svg = p.append("svg").attr("viewBox", "0 0 200 200");
-      const wf = P.makeWaffle(svg, { size: 200, gap: 3 });
-      const big = p.append("div").attr("class", "big");
-      const sub = p.append("div").attr("class", "sub");
-      const select = p.append("select").attr("aria-label", "Moment " + (k + 1));
-      rows.forEach(r => select.append("option").attr("value", r.id).property("selected", r.id === sel0.id).text(`${r.sub} · ${r.label}`.slice(0, 48)));
-      function show(r, animate) {
-        big.text(r.val).classed("low", r.frac < 0.25);
-        sub.text(`${r.label} · ${r.sub}${r.est ? " · estimate or bound" : ""}`);
-        if (animate && !REDUCED) { wf.set([], 0); wf.set(r.parts, 260, 5); } else wf.set(r.parts);
+    if (on.has("klio")) {
+      const K = P.klioAnt;
+      svg.append("path").datum(K).attr("d", d3.line().x(d => x(d.x)).y(d => y(d.pct))).attr("fill", "none").attr("stroke", C.brass).attr("stroke-width", 1.6).attr("stroke-dasharray", "1 0");
+      K.forEach(d => pts.push({ px: x(d.x), py: y(d.pct), col: C.brass, r: 3.2, html: `<b>Antoninianus · ${d.label}</b><br>${d.pct}% silver, ${d.wg} g coin, ${d.ag} g silver<br><span class="s">Klio table (after Walker)</span>` }));
+    }
+    if (on.has("bp")) {
+      P.romeBP.filter(d => d.mid >= 150).forEach(d => pts.push({ px: x(d.mid), py: y(d.pct), col: C.red, r: 6, lo: d.lo, hi: d.hi, html: `<b>${d.ruler}</b><br>Drilled core: ${d.lo != null ? d.lo + "-" + d.hi : d.pct}% silver<br><span class="s">Butcher &amp; Ponting 2005 · ${d.method}</span>` }));
+      const sev = P.romeBP.find(d => d.ruler.includes("Severus"));
+      if (on.has("walker")) {
+        const wy = y(56.5), by_ = y(sev.pct), xx = x(sev.mid) + 12;
+        svg.append("path").attr("d", `M${xx},${wy}H${xx + 8}V${by_}H${xx}`).attr("fill", "none").attr("stroke", C.paper).attr("stroke-width", 1);
+        svg.append("text").attr("x", xx - 30).attr("y", by_ + 24).attr("font-size", 11.5).attr("fill", C.paper).text("10-point gap: the widest here");
       }
-      select.on("change", function () { show(rows.find(r => r.id === this.value), true); });
-      show(sel0, false);
-      if (anim && !REDUCED) setTimeout(() => show(sel0, true), k * 220);
-    });
-    keyRow(d3.select("#partKey"), cs.key);
-    d3.select("#partKey").selectAll("i").attr("class", null);
-    d3.select("#partSrc").text(cs.src);
+    }
+    const dots = svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", d => d.px).attr("cy", d => d.py).attr("r", d => (anim && !REDUCED ? 0 : d.r)).attr("fill", d => d.col).attr("stroke", C.ground).attr("stroke-width", 1);
+    if (anim && !REDUCED) dots.transition().delay(d => (d.px - m.l) * 2.2).duration(400).attr("r", d => d.r);
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "transparent")
+      .on("pointermove", ev => {
+        const [mx, my] = d3.pointer(ev, svg.node());
+        const f = d3.least(pts, p => Math.hypot(p.px - mx, p.py - my));
+        if (!f || Math.hypot(f.px - mx, f.py - my) > 30) { tip.hide(); dots.attr("stroke", C.ground); return; }
+        dots.attr("stroke", d => (d === f ? C.paper : C.ground)).attr("stroke-width", d => (d === f ? 2.5 : 1));
+        tip.show(ev, f.html);
+      }).on("pointerleave", () => { tip.hide(); dots.attr("stroke", C.ground).attr("stroke-width", 1); });
   }
+  segToggle("relLayers", () => drawRel(false), true);
 
-  /* ================= Exhibit 4: true weight ================= */
-  let weightSel = 1;
-  function drawWeight(anim) {
-    const top = d3.select("#weightTop"); top.selectAll("*").remove();
-    const w = Math.max(280, top.node().clientWidth);
-    const series = P.ptolSeries.map(s => { const coins = P.ptolCoins.filter(c => c.o === s.o); const big = d3.greatest(coins, c => c.fv * 1000 + c.wt); return { s, big, coins }; });
-    const cols = w > 900 ? 9 : w > 560 ? 5 : 3;
-    const cw = w / cols, Rmax = Math.min(64, cw * 0.42);
-    const ch = Rmax * 2 + 74;
-    const h = Math.ceil(series.length / cols) * ch;
-    const svg = top.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
-    series.forEach((d, i) => {
-      const r = Rmax * Math.sqrt(d.big.wt / 40.7);
-      const cx = (i % cols) * cw + cw / 2, base = Math.floor(i / cols) * ch + Rmax * 2;
-      const g = svg.append("g").attr("transform", `translate(${cx},${base - r})`).style("cursor", "pointer").attr("tabindex", 0).attr("role", "button").attr("aria-label", d.s.name);
-      g.append("circle").attr("r", Rmax).attr("cy", r - Rmax).attr("fill", "transparent").attr("stroke", d.s.o === weightSel ? C.red : "rgba(239,228,204,.22)").attr("stroke-width", d.s.o === weightSel ? 2 : 1).attr("stroke-dasharray", d.s.o === weightSel ? null : "3 4");
-      const inner = g.append("g");
-      P.makeCoin(inner, { r, value: Math.min(1, d.s.gpu / 0.385), metal: "bronze", seed: 30 + i, legend: "" }).mark(d.s.o === 9 ? "Π" : "");
-      if (anim && !REDUCED) inner.attr("transform", "scale(.01)").transition().delay(i * 70).duration(700).ease(d3.easeBackOut).attr("transform", "scale(1)");
-      const t = svg.append("g").attr("transform", `translate(${cx},${base + 20})`).attr("text-anchor", "middle");
-      t.append("text").attr("font-size", 11.5).attr("fill", d.s.o === weightSel ? C.paper : C.muted).text(d.s.name.replace("Standard ", "Std ").replace(/\(.*\)/, "").replace(", unmarked", "").trim().slice(0, 20));
-      t.append("text").attr("y", 18).style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", 16).attr("fill", C.paper).text(d.big.wt + " g");
-      t.append("text").attr("y", 34).attr("font-size", 10.5).attr("fill", C.bronzeHi).text(d.s.gpu.toFixed(3) + " g/unit");
-      const pick = () => { weightSel = d.s.o; drawWeight(false); drawWeightDetail(true); };
-      g.on("click", pick).on("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
-    });
-  }
-  function drawWeightDetail(anim) {
-    const det = d3.select("#weightDetail"); det.selectAll("*").remove();
-    const s = P.ptolSeries[weightSel - 1];
-    const coins = P.ptolCoins.filter(c => c.o === weightSel).sort((a, b) => b.fv - a.fv || b.wt - a.wt);
-    d3.select("#weightNote").text(`${s.name} · ${s.date}${s.anchored ? " (anchored)" : " (placed by series order)"} · ${s.n} specimens · ${s.gpu.toFixed(3)} g per unit`);
-    const w = Math.max(280, det.node().clientWidth);
-    const Rmax = Math.min(64, w / 12);
-    const gap = 26;
-    const widths = coins.map(c => 2 * Rmax * Math.sqrt(c.wt / 40.7));
-    // flow layout
-    let x = 0, y = 0, rowH = 0; const pos = [];
-    coins.forEach((c, i) => { const cw = Math.max(widths[i], 118); if (x + cw > w && x > 0) { x = 0; y += rowH + 70; rowH = 0; } pos.push({ x: x + cw / 2, y, r: widths[i] / 2 }); x += cw + gap; rowH = Math.max(rowH, 2 * Rmax); });
-    const h = y + 2 * Rmax + 64;
-    const svg = det.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
-    coins.forEach((c, i) => {
-      const p = pos[i];
-      const g = svg.append("g").attr("transform", `translate(${p.x},${p.y + 2 * Rmax - p.r})`);
-      const inner = g.append("g");
-      P.makeCoin(inner, { r: p.r, value: Math.min(1, s.gpu / 0.385), metal: "bronze", seed: 50 + i, legend: "" });
-      if (anim && !REDUCED) inner.attr("transform", "scale(.01)").transition().delay(i * 60).duration(600).attr("transform", "scale(1)");
-      const t = svg.append("g").attr("transform", `translate(${p.x},${p.y + 2 * Rmax + 18})`).attr("text-anchor", "middle");
-      t.append("text").attr("font-size", 12).attr("fill", C.paper).text(c.fv + " u · " + c.wt + " g");
-      t.append("text").attr("y", 16).attr("font-size", 10.5).text(c.ref.length > 14 ? c.ref.slice(0, 13) + "…" : c.ref);
-      g.append("title").text(`${c.ref}, ${c.type}: ${c.fv} units, ${c.wt} g (n=${c.n})`);
+  /* ================= 4 · THE PATTERN ================= */
+  const PRESSURE = {
+    rome: { m: "fine", what: "share of the denarius that was silver", bands: [[161, 180, "Danube wars and plague"], [193, 211, "Civil war; army pay raised"], [235, 284, "Third-century crisis"]] },
+    celtic: { m: "gold", what: "share of the stater that was gold", bands: [[-58, -50, "Caesar's Gallic War"]] },
+    ptol: { m: "gpu", what: "bronze per unit of face value", bands: [[-206, -186, "Revolt in Upper Egypt"], [-170, -168, "Seleucid invasion"]] },
+    tudor: { m: "penny", what: "silver in one penny", bands: [[1542, 1551, "Wars with France and Scotland"]] }
+  };
+  function drawPatterns(anim) {
+    const box = d3.select("#patterns"); box.selectAll("*").remove();
+    Object.entries(PRESSURE).forEach(([key, cfg], ci) => {
+      const S = P.SERIES[key], pts = P.indexed(key, cfg.m);
+      const panel = box.append("div").attr("class", "panel");
+      panel.append("h3").html(`<i class="swatch" style="background:${S.color}"></i>${S.name}`);
+      panel.append("div").attr("class", "m").text(cfg.what);
+      const holder = panel.append("div").style("position", "relative");
+      const w = Math.max(280, panel.node().clientWidth - 16), h = 230, m = { t: 16, r: 10, b: 26, l: 34 };
+      const svg = holder.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
+      const tip = tipFor(holder);
+      const xs = pts.map(p => p.x).concat(cfg.bands.flat().filter(v => typeof v === "number"));
+      const x = d3.scaleLinear(d3.extent(xs), [m.l, w - m.r]).nice(), y = d3.scaleLinear([0, 115], [h - m.b, m.t]);
+      hatch(svg, "ph" + key, "rgba(201,82,74,.5)");
+      cfg.bands.forEach(([a, b, t], bi) => {
+        const bx = x(a), bw = Math.max(5, x(b) - x(a));
+        svg.append("rect").attr("x", bx).attr("width", bw).attr("y", m.t).attr("height", h - m.t - m.b).attr("fill", `url(#ph${key})`).attr("opacity", .9)
+          .on("pointermove", ev => tip.show(ev, `<b>The pressure</b><br>${t}<br><span class="s">${fmtY(a)} to ${fmtY(b)}</span>`)).on("pointerleave", () => tip.hide());
+        svg.append("text").attr("x", bx + bw / 2).attr("y", m.t + 12 + bi * 12).attr("text-anchor", bw < 40 && bx + bw / 2 > w - 60 ? "end" : "middle").attr("font-size", 10.5).attr("fill", "#E08A80").style("pointer-events", "none").text(t);
+      });
+      svg.append("g").attr("class", "grid").selectAll("line").data([50, 100]).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+      svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 50, 100]).tickSize(0)).call(g => g.select(".domain").remove());
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(w < 400 ? 3 : 5).tickFormat(v => fmtY(v)).tickSizeOuter(0));
+      const path = svg.append("path").datum(pts).attr("d", d3.line().x(p => x(p.x)).y(p => y(p.y))).attr("fill", "none").attr("stroke", S.color).attr("stroke-width", 2.2);
+      if (anim && !REDUCED) { const L = path.node().getTotalLength(); path.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().delay(ci * 250).duration(1400).attr("stroke-dashoffset", 0).on("end", () => path.attr("stroke-dasharray", null)); }
+      const lo = d3.least(pts, p => p.y);
+      svg.append("circle").attr("cx", x(pts[0].x)).attr("cy", y(pts[0].y)).attr("r", 5).attr("fill", C.paper);
+      svg.append("circle").attr("cx", x(lo.x)).attr("cy", y(lo.y)).attr("r", 5).attr("fill", C.red);
+      svg.selectAll("circle.hp").data(pts).join("circle").attr("class", "hp").attr("cx", p => x(p.x)).attr("cy", p => y(p.y)).attr("r", 9).attr("fill", "transparent")
+        .on("pointermove", (ev, p) => tip.show(ev, `<b>${p.label}</b><br>${Math.round(p.y)}% of the first record<br><span class="s">${fmtY(p.x)} · ${p.src}</span>`)).on("pointerleave", () => tip.hide());
     });
   }
 
-  /* ================= Exhibit 5: race ================= */
-  const race = d3.select("#race");
-  const yr = document.getElementById("yr"), yrOut = document.getElementById("yrOut"), playBtn = document.getElementById("play");
-  let raceCoins = {}, raceLayout = null;
-  function valueAt(pts, t) { let v = pts[0].y, rec = pts[0]; for (const p of pts) { if (p.el <= t) { v = p.y; rec = p; } else break; } return { v, rec, ended: t > pts[pts.length - 1].el }; }
-  function layoutRace() {
-    race.selectAll("*").remove(); raceCoins = {};
-    const node = race.node(); const w = node.clientWidth || 800, h = node.clientHeight || 380;
-    race.attr("viewBox", `0 0 ${w} ${h}`);
-    const S = active();
-    const narrow = w < 560;
-    const m = { t: 24, r: 20, b: 26, l: narrow ? 96 : 150 };
-    const coinR = Math.min(24, ((h - m.t - m.b) / Math.max(1, S.length)) * 0.34);
-    const y = d3.scaleBand(S.map(s => s.key), [m.t, h - m.b]).padding(0.25);
-    const x = d3.scaleLinear([0, 110], [m.l + coinR * 2 + 16, w - m.r - 60]);
-    race.append("g").attr("class", "grid").selectAll("line").data([25, 50, 75, 100]).join("line").attr("y1", m.t - 8).attr("y2", h - m.b).attr("x1", x).attr("x2", x);
-    race.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues([0, 25, 50, 75, 100]).tickSizeOuter(0));
-    race.append("text").attr("x", x(100)).attr("y", m.t - 10).attr("text-anchor", "middle").attr("font-size", 11).text("start = 100");
-    S.forEach(s => {
-      const cy = y(s.key) + y.bandwidth() / 2;
-      race.append("text").attr("x", m.l - 8).attr("y", cy).attr("dy", "-0.15em").attr("text-anchor", "end").attr("fill", s.meta.color).attr("font-size", 13).text(s.meta.name);
-      race.append("text").attr("id", "rec-" + s.key).attr("x", m.l - 8).attr("y", cy).attr("dy", "1.05em").attr("text-anchor", "end").attr("font-size", 10.5);
-      const cg = race.append("g").attr("transform", `translate(${m.l + coinR + 6},${cy})`);
-      const metal = s.key === "celtic" ? "gold" : s.key === "ptol" ? "bronze" : s.key === "us" ? "zinc" : "silver";
-      const coin = P.makeCoin(cg, { r: coinR, value: 1, metal, seed: 9 + s.key.length * 7 });
-      const bar = race.append("rect").attr("x", x(0)).attr("y", cy - y.bandwidth() * 0.22).attr("height", y.bandwidth() * 0.44).attr("width", x(100) - x(0)).attr("fill", s.meta.color).attr("opacity", .85);
-      const val = race.append("text").attr("x", x(100) + 6).attr("y", cy).attr("dy", "0.35em").attr("font-size", 12).attr("fill", C.paper).text("100");
-      raceCoins[s.key] = { s, coin, bar, val };
+  /* ================= 5 · THE REOPENED CASES ================= */
+  const REPAIR = {
+    rome: "Aurelian's reform of 274 marked the coin XXI and nudged silver up to about 5%. A gesture, not a repair.",
+    celtic: "No recovery. The last staters were about 70% copper when Rome invaded in AD 43.",
+    ptol: "Later Ptolemies, and finally Cleopatra VII, struck heavier bronze for each unit of value. Partly repaired.",
+    tudor: "Mary I restored near-sterling in 1553, and Elizabeth I's Great Recoinage of 1560 called in the base coin and reissued it. Mostly repaired."
+  };
+  function drawRecover(anim) {
+    const { box, svg, w, narrow } = frame("vizRecover", 360), h = 360;
+    const tip = tipFor(box);
+    const m = { t: 24, r: narrow ? 92 : 220, b: 34, l: narrow ? 92 : 220 };
+    const y = d3.scaleLinear([0, 100], [h - m.b, m.t]);
+    const xL = m.l, xR = w - m.r;
+    svg.append("g").attr("class", "grid").selectAll("line").data([25, 50, 75, 100]).join("line").attr("x1", xL).attr("x2", xR).attr("y1", y).attr("y2", y);
+    [[xL, "At its lowest"], [xR, "At its last record"]].forEach(([xx, t]) => {
+      svg.append("line").attr("x1", xx).attr("x2", xx).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", C.rule);
+      svg.append("text").attr("x", xx).attr("y", h - 10).attr("text-anchor", "middle").attr("fill", C.paper).attr("font-size", 12).text(t);
     });
-    raceLayout = { x };
-    const maxEl = d3.max(S, s => d3.max(s.pts, p => p.el)) || 100;
-    yr.max = Math.ceil(maxEl);
-    if (+yr.value > maxEl) yr.value = Math.ceil(maxEl);
-    setRace(+yr.value, false);
+    svg.append("text").attr("x", xL - 8).attr("y", y(100) + 4).attr("text-anchor", "end").attr("font-size", 11).text("100% = start");
+    const rows = Object.keys(REPAIR).map(k => { const pts = P.indexed(k, PRESSURE[k].m), lo = d3.least(pts, p => p.y), last = pts[pts.length - 1]; return { k, S: P.SERIES[k], lo, last, up: last.y - lo.y > 5, verdict: { rome: "barely", celtic: "never", ptol: "partly repaired", tudor: "mostly repaired" }[k] }; });
+    const g = svg.selectAll("g.row").data(rows).join("g").attr("class", "row");
+    const line = g.append("line").attr("x1", xL).attr("x2", xR).attr("y1", d => y(d.lo.y)).attr("y2", d => y(anim && !REDUCED ? d.lo.y : d.last.y)).attr("stroke", d => d.S.color).attr("stroke-width", d => (d.up ? 3.4 : 2)).attr("stroke-dasharray", d => (d.up ? null : "5 5"));
+    g.append("circle").attr("cx", xL).attr("cy", d => y(d.lo.y)).attr("r", 5).attr("fill", d => d.S.color);
+    const endDot = g.append("circle").attr("cx", xR).attr("cy", d => y(anim && !REDUCED ? d.lo.y : d.last.y)).attr("r", 5).attr("fill", d => d.S.color);
+    // labels, nudged apart so close values don't collide
+    const place = (vals) => { const s = vals.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v); for (let k = 1; k < s.length; k++) if (s[k].v - s[k - 1].v < 16) s[k].v = s[k - 1].v + 16; const out = []; s.forEach(o => (out[o.i] = o.v)); return out; };
+    const ly = place(rows.map(r => h - y(r.lo.y))).map(v => h - v), ry = place(rows.map(r => h - y(r.last.y))).map(v => h - v);
+    g.append("text").attr("x", xL - 10).attr("y", (d, i) => ly[i] + 4).attr("text-anchor", "end").attr("font-size", narrow ? 11 : 12.5).attr("fill", C.paper).text(d => (narrow ? `${Math.round(d.lo.y)}%` : `${d.S.name} · ${Math.round(d.lo.y)}%`));
+    const rt = g.append("text").attr("x", xR + 10).attr("y", (d, i) => ry[i] + 4).attr("font-size", narrow ? 11 : 12.5).attr("fill", d => (d.up ? C.fine : C.muted)).text(d => (narrow ? `${d.S.name} ${Math.round(d.last.y)}%` : `${d.S.name} · ${Math.round(d.last.y)}% · ${d.verdict}`)).attr("opacity", anim && !REDUCED ? 0 : 1);
+    if (anim && !REDUCED) {
+      line.transition().delay((d, i) => 300 + i * 200).duration(1100).ease(d3.easeCubicOut).attr("y2", d => y(d.last.y));
+      endDot.transition().delay((d, i) => 300 + i * 200).duration(1100).ease(d3.easeCubicOut).attr("cy", d => y(d.last.y));
+      rt.transition().delay((d, i) => 1200 + i * 200).duration(400).attr("opacity", 1);
+    }
+    g.append("line").attr("x1", xL).attr("x2", xR).attr("y1", d => y(d.lo.y)).attr("y2", d => y(d.last.y)).attr("stroke", "transparent").attr("stroke-width", 18)
+      .on("pointermove", (ev, d) => { g.attr("opacity", o => (o === d ? 1 : .3)); tip.show(ev, `<b>${d.S.full}</b><br>Lowest: ${d.lo.label}, ${Math.round(d.lo.y)}%<br>Last: ${d.last.label}, ${Math.round(d.last.y)}%<br><span class="s">${REPAIR[d.k]}</span>`); })
+      .on("pointerleave", () => { g.attr("opacity", 1); tip.hide(); });
   }
-  function setRace(t, anim) {
-    yrOut.textContent = "Year " + t;
-    if (!raceLayout) return;
-    const { x } = raceLayout;
-    Object.values(raceCoins).forEach(rc => {
-      const { v, rec, ended } = valueAt(rc.s.pts, t);
-      const vv = Math.max(0, Math.min(110, v));
-      const d = anim && !REDUCED ? 180 : 0;
-      rc.bar.transition().duration(d).attr("width", Math.max(1, x(vv) - x(0))).attr("opacity", ended ? .4 : .85);
-      rc.val.transition().duration(d).attr("x", x(vv) + 6);
-      rc.val.text(Math.round(v) + (ended ? " · ended" : ""));
-      rc.coin.set(Math.min(1, v / 100), d);
-      d3.select("#rec-" + rc.s.key).text(rec.label.length > 18 ? rec.label.slice(0, 17) + "…" : rec.label);
-    });
-  }
-  let timer = null;
-  function stop() { if (timer) { timer.stop(); timer = null; } playBtn.textContent = "▶ Play"; }
-  playBtn.addEventListener("click", () => {
-    if (timer) return stop();
-    if (+yr.value >= +yr.max) yr.value = 0;
-    playBtn.textContent = "❚❚ Pause";
-    const v0 = +yr.value;
-    timer = d3.timer(el => { const v = Math.min(+yr.max, Math.round(v0 + el / 45)); if (v !== +yr.value) { yr.value = v; setRace(v, true); } if (v >= +yr.max) stop(); });
-  });
-  yr.addEventListener("input", () => { stop(); setRace(+yr.value, false); });
 
-  /* ================= Exhibit 6: nominal and real spending ================= */
-  const U = P.us, NOM = C.brass, REAL = C.fine;
+  /* ================= 6 · THE TURN ================= */
+  const EVENTS = [
+    [1933, "1933: gold coins called in"], [1934, "1934: gold revalued, $20.67 to $35"], [1943, "1943: steel cents"],
+    [1965, "1965: silver leaves dimes and quarters"], [1971, "1971: gold window closed"], [1982, "1982: penny becomes zinc"]
+  ];
+  const TRACKS = [
+    { label: "What backed the dollar", segs: [[1913, 1933, "Gold coin, for anyone", C.gold, 1], [1933, 1971, "Gold, for foreign governments only", C.gold, .45], [1971, 2025, "Policy alone", "#5a5048", 1]] },
+    { label: "Silver in a dime", segs: [[1913, 1965, "90% silver", C.fine, 1], [1965, 2025, "No silver: copper-nickel", "#5a5048", 1]] },
+    { label: "Copper in a penny", segs: [[1913, 1943, "95% copper", C.bronzeHi, 1], [1943, 1944, "Steel", "#9BA3A6", 1], [1944, 1982, "95% copper", C.bronzeHi, 1], [1982, 2025, "2.5% copper over zinc", "#9BA3A6", 1]] }
+  ];
+  function drawTurn(anim) {
+    const { box, svg, w, narrow } = frame("vizTurn", narrow0() ? 440 : 470), h = narrow0() ? 440 : 470;
+    const tip = tipFor(box);
+    const m = { t: 20, r: 16, b: 30, l: narrow ? 16 : 190 };
+    const x = d3.scaleLinear([1913, 2025], [m.l, w - m.r]);
+    const topH = 230, y = d3.scaleLinear([0, 110], [m.t + topH, m.t]);
+    svg.append("g").attr("class", "grid").selectAll("line").data([25, 50, 75, 100]).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([25, 50, 75, 100]).tickFormat(v => v + "¢").tickSize(0)).call(g => g.select(".domain").remove()).selectAll("text").attr("x", 30).attr("dy", -4);
+    svg.append("text").attr("x", m.l).attr("y", m.t + 4).attr("font-size", 12).attr("fill", C.paper).text("Cents of 1913 buying power in a dollar");
+    svg.append("rect").attr("x", m.l).attr("width", x(1971) - m.l).attr("y", m.t).attr("height", topH).attr("fill", "rgba(210,169,62,.06)");
+    const line = svg.append("path").datum(P.us).attr("d", d3.line().x(d => x(d.year)).y(d => y(d.idx))).attr("fill", "none").attr("stroke", C.red).attr("stroke-width", 2.6);
+    if (anim && !REDUCED) { const L = line.node().getTotalLength(); line.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().duration(2200).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0).on("end", () => line.attr("stroke-dasharray", null)); }
+    const v71 = by(1971).idx;
+    svg.append("circle").attr("cx", x(1971)).attr("cy", y(v71)).attr("r", 5).attr("fill", C.paper);
+    svg.append("text").attr("x", x(1971) + 8).attr("y", narrow ? y(v71) + 18 : y(v71) - 10).attr("font-size", 12).attr("fill", C.paper).text(narrow ? `${(100 - v71).toFixed(0)}% gone by 1971` : `1971: ${v71.toFixed(0)}¢ left. ${(100 - v71).toFixed(0)}% already gone.`);
+    svg.append("text").attr("x", x(2025)).attr("y", y(by(2025).idx) - 10).attr("text-anchor", "end").attr("font-size", 12).attr("fill", C.paper).text("2025: 3¢");
+    // tracks
+    const ty0 = m.t + topH + 34, th = 26, gap = 30;
+    TRACKS.forEach((tr, i) => {
+      const ty = ty0 + i * (th + gap);
+      svg.append("text").attr("x", narrow ? m.l : m.l - 10).attr("y", narrow ? ty - 6 : ty + th / 2 + 4).attr("text-anchor", narrow ? "start" : "end").attr("font-size", 12).attr("fill", C.paper).text(tr.label);
+      tr.segs.forEach(([a, b, t, col, op]) => {
+        const sx = x(a), sw = Math.max(1, x(b) - x(a));
+        const r = svg.append("rect").attr("x", sx).attr("y", ty).attr("height", th).attr("fill", col).attr("opacity", op).attr("width", anim && !REDUCED ? 0 : sw - 1);
+        if (anim && !REDUCED) r.transition().delay((a - 1913) * 18).duration(500).attr("width", sw - 1);
+        if (sw > t.length * 6.6) svg.append("text").attr("x", sx + 6).attr("y", ty + th / 2 + 4).attr("font-size", 11).attr("fill", col === "#5a5048" ? C.paper : "#1F2A2E").style("pointer-events", "none").text(t);
+        r.on("pointermove", ev => tip.show(ev, `<b>${tr.label}</b><br>${t}<br><span class="s">${a} to ${b === 2025 ? "today" : b}</span>`)).on("pointerleave", () => tip.hide());
+      });
+    });
+    // events across everything
+    const eg = svg.append("g").style("pointer-events", "none");
+    EVENTS.forEach(([yr, t], i) => {
+      eg.append("line").attr("x1", x(yr)).attr("x2", x(yr)).attr("y1", m.t + 14).attr("y2", ty0 + TRACKS.length * (th + gap) - gap).attr("stroke", C.paper).attr("stroke-opacity", .3).attr("stroke-dasharray", "2 3");
+    });
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", topH).attr("fill", "transparent")
+      .on("pointermove", ev => {
+        const [mx] = d3.pointer(ev, svg.node()), yr = Math.round(Math.max(1913, Math.min(2025, x.invert(mx)))), d = by(yr);
+        const ev2 = EVENTS.filter(e => Math.abs(e[0] - yr) <= 1).map(e => e[1]);
+        tip.show(ev, `<b>${yr}</b><br>A dollar bought ${d.idx.toFixed(1)}¢ of 1913 goods<br>Inflation ${d.infl == null ? "–" : d.infl.toFixed(1) + "%"}` + (ev2.length ? `<br><span class="s">${ev2.join("; ")}</span>` : ""));
+      }).on("pointerleave", () => tip.hide());
+    const keyRow = box.select(".turnkey").empty() ? box.append("div").attr("class", "turnkey") : box.select(".turnkey");
+    keyRow.html(EVENTS.map(e => `<span>${e[1]}</span>`).join(""));
+  }
+  const narrow0 = () => document.getElementById("vizTurn").clientWidth < 640;
+
+  /* ================= 7 · THE PENNY'S CRIME SCENE ================= */
+  function drawCost(anim) {
+    const box = d3.select("#vizCost"); box.selectAll("*").remove();
+    [["cent", 1, "The penny", "face value 1¢"], ["nickel", 5, "The nickel", "face value 5¢"]].forEach(([k, face, title, sub], pi) => {
+      const panel = box.append("div").attr("class", "panel");
+      panel.append("h3").text(title); panel.append("div").attr("class", "m").text(sub);
+      const holder = panel.append("div").style("position", "relative");
+      const w = Math.max(280, panel.node().clientWidth - 16), h = 260, m = { t: 22, r: 14, b: 26, l: 40 };
+      const svg = holder.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
+      const tip = tipFor(holder);
+      const D = P.coinCost, x = d3.scaleLinear([2005, 2024], [m.l, w - m.r]), y = d3.scaleLinear([0, k === "cent" ? 4 : 15], [h - m.b, m.t]);
+      svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+      svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v => v + "¢").tickSize(0)).call(g => g.select(".domain").remove());
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues([2005, 2010, 2015, 2020, 2024]).tickFormat(d3.format("d")).tickSizeOuter(0));
+      const cid = "cc" + k; svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("x", m.l).attr("y", 0).attr("height", h).attr("width", anim && !REDUCED ? 0 : w);
+      const cg = svg.append("g").attr("clip-path", `url(#${cid})`);
+      const area = d3.area().x(d => x(d.year)).y0(y(face));
+      cg.append("path").datum(D).attr("d", area.y1(d => y(Math.max(face, d[k])))).attr("fill", "rgba(201,82,74,.45)");
+      cg.append("path").datum(D).attr("d", d3.area().x(d => x(d.year)).y0(y(face)).y1(d => y(Math.min(face, d[k])))).attr("fill", "rgba(228,230,232,.4)");
+      cg.append("path").datum(D).attr("d", d3.line().x(d => x(d.year)).y(d => y(d[k]))).attr("fill", "none").attr("stroke", C.paper).attr("stroke-width", 2);
+      svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(face)).attr("y2", y(face)).attr("stroke", C.paper).attr("stroke-width", 1.5).attr("stroke-dasharray", "5 4");
+      svg.append("text").attr("x", m.l + 4).attr("y", y(face) - 6).attr("font-size", 11.5).attr("fill", C.paper).text(`Worth ${face}¢`);
+      const last = D[D.length - 1];
+      svg.append("text").attr("x", x(2024)).attr("y", y(last[k]) - 8).attr("text-anchor", "end").attr("font-size", 12.5).attr("fill", C.paper).style("font-family", "var(--f-display)").style("font-weight", 700).text(`${last[k]}¢ in 2024`);
+      if (k === "cent") svg.append("text").attr("x", x(2006) + 4).attr("y", y(1.21) - 26).attr("font-size", 11).attr("fill", "#E08A80").text("2006: the first loss");
+      if (anim && !REDUCED) svg.select(`#${cid} rect`).transition().delay(pi * 300).duration(1600).ease(d3.easeCubicInOut).attr("width", w);
+      svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "transparent")
+        .on("pointermove", ev => {
+          const [mx] = d3.pointer(ev, svg.node()), yr = Math.round(Math.max(2005, Math.min(2024, x.invert(mx)))), d = D.find(e => e.year === yr);
+          const gap = face - d[k];
+          tip.show(ev, `<b>${title}, FY${yr}</b><br>Cost to make and deliver: ${d[k]}¢<br>${gap >= 0 ? `Profit of ${gap.toFixed(2)}¢ on each coin` : `Loss of ${(-gap).toFixed(2)}¢ on each coin`}`);
+        }).on("pointerleave", () => tip.hide());
+    });
+  }
+
+  /* ================= 8 · TWO KINDS OF INFLATION ================= */
+  let inflMode = "all";
+  const band = v => (v < 0 ? "defl" : v <= 3 ? "calm" : v <= 8 ? "mid" : "spike");
+  const BAND_COL = { defl: "#8FB3C9", calm: C.fine, mid: C.brass, spike: C.red };
+  function drawInfl(anim) {
+    const { box, svg, w, narrow } = frame("vizInfl", 330), h = 330;
+    const tip = tipFor(box);
+    const m = { t: 18, r: 10, b: 30, l: 40 };
+    const D = P.us.filter(d => d.infl != null);
+    const x = d3.scaleBand(D.map(d => d.year), [m.l, w - m.r]).padding(0.12), y = d3.scaleLinear([-12, 19], [h - m.b, m.t]);
+    svg.append("g").attr("class", "grid").selectAll("line").data([-10, 5, 10, 15]).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([-10, 0, 5, 10, 15]).tickFormat(v => v + "%").tickSize(0)).call(g => g.select(".domain").remove());
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b + 2})`).call(d3.axisBottom(x).tickValues(D.map(d => d.year).filter(yr => yr % (narrow ? 25 : 10) === 0)).tickSizeOuter(0)).call(g => g.select(".domain").remove());
+    // the target: 2% from 2012
+    svg.append("rect").attr("x", x(2012)).attr("width", x(2025) + x.bandwidth() - x(2012)).attr("y", y(2.5)).attr("height", y(1.5) - y(2.5)).attr("fill", "rgba(228,230,232,.22)");
+    svg.append("text").attr("x", x(2012)).attr("y", y(-4)).attr("font-size", 11).attr("fill", C.paper).text("↑ Fed target band, 2%, from 2012");
+    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.paper).attr("stroke-opacity", .5);
+    const bars = svg.append("g").selectAll("rect").data(D).join("rect").attr("x", d => x(d.year)).attr("width", x.bandwidth()).attr("rx", 1)
+      .attr("fill", d => BAND_COL[band(d.infl)])
+      .attr("y", d => (anim && !REDUCED ? y(0) : y(Math.max(0, d.infl)))).attr("height", d => (anim && !REDUCED ? 0 : Math.abs(y(d.infl) - y(0))));
+    if (anim && !REDUCED) bars.transition().delay((d, i) => i * 14).duration(400).attr("y", d => y(Math.max(0, d.infl))).attr("height", d => Math.abs(y(d.infl) - y(0)));
+    const notes = [[1918, "WWI"], [1947, "post-WWII"], [1980, "oil shocks"], [2022, "2022"]];
+    notes.forEach(([yr, t]) => { const d = by(yr); svg.append("text").attr("x", x(yr) + x.bandwidth() / 2).attr("y", y(d.infl) - 6).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", C.paper).text(t); });
+    bars.on("pointermove", (ev, d) => tip.show(ev, `<b>${d.year}</b><br>Prices ${d.infl >= 0 ? "rose" : "fell"} ${Math.abs(d.infl).toFixed(1)}%<br><span class="s">${{ defl: "Falling prices", calm: "Near the target zone (0-3%)", mid: "Elevated (3-8%)", spike: "A spike (over 8%)" }[band(d.infl)]}</span>`)).on("pointerleave", () => tip.hide());
+    drawInfl.hi = () => {
+      const counts = d3.rollup(D, v => v.length, d => band(d.infl));
+      bars.transition("hi").duration(REDUCED ? 0 : 300).attr("opacity", d => (inflMode === "all" || band(d.infl) === inflMode ? 1 : 0.15));
+      const lab = { all: `${D.length} years`, calm: `${counts.get("calm") || 0} of ${D.length} years near the target zone`, spike: `${counts.get("spike") || 0} of ${D.length} years above 8%`, defl: `${counts.get("defl") || 0} of ${D.length} years of falling prices` }[inflMode];
+      let c = svg.select(".count"); if (c.empty()) c = svg.append("text").attr("class", "count").attr("x", w - m.r).attr("y", m.t + 4).attr("text-anchor", "end").attr("font-size", 13).attr("fill", C.paper);
+      c.text(lab);
+    };
+    drawInfl.hi();
+  }
+  segToggle("inflHi", v => { inflMode = v; drawInfl.hi(); });
+
+  /* ================= 9 · IN YOUR POCKET ================= */
+  const U = P.us, REAL = C.fine;
   const fmt$ = v => "$" + (v >= 100 ? d3.format(",.0f")(v) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + " bn";
-  const sp = { scale: "log", show: "both", dom: [1913, 2025] };
-  const spMain = d3.select("#spMain"), spCtx = d3.select("#spCtx"), spTip = d3.select("#spTip"), spBox = document.getElementById("spBox");
-  let spDraw = null;
-  function buildSpend() {
-    spMain.selectAll("*").remove(); spCtx.selectAll("*").remove();
-    const w = spMain.node().clientWidth || 900, h = spMain.node().clientHeight || 420, narrow = w < 560;
-    spMain.attr("viewBox", `0 0 ${w} ${h}`);
-    const m = { t: 24, r: narrow ? 60 : 96, b: 30, l: 64 };
-    spMain.append("defs").append("clipPath").attr("id", "spC").append("rect").attr("x", m.l).attr("y", 0).attr("width", w - m.l - m.r).attr("height", h - m.b);
-    const pat = spMain.select("defs").append("pattern").attr("id", "spHatch").attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
-    pat.append("rect").attr("width", 6).attr("height", 6).attr("fill", "#3a2a1f"); pat.append("line").attr("y2", 6).attr("stroke", "rgba(201,82,74,.6)").attr("stroke-width", 1.4);
-    const gy = spMain.append("g").attr("class", "grid"), ay = spMain.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`), ax = spMain.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`);
-    const pl = spMain.append("g").attr("clip-path", "url(#spC)");
-    const gap = pl.append("path").attr("fill", "url(#spHatch)");
-    const nomP = pl.append("path").attr("fill", "none").attr("stroke", NOM).attr("stroke-width", 2.4);
-    const realP = pl.append("path").attr("fill", "none").attr("stroke", REAL).attr("stroke-width", 2.4);
-    const lbl = spMain.append("g");
-    const lN = lbl.append("text").attr("fill", NOM).attr("font-size", 12), lR = lbl.append("text").attr("fill", REAL).attr("font-size", 12);
-    const hov = spMain.append("g").style("pointer-events", "none").attr("opacity", 0);
-    const vl = hov.append("line").attr("stroke", C.paper).attr("stroke-opacity", .45).attr("stroke-dasharray", "3 3").attr("y1", m.t).attr("y2", h - m.b);
-    const cN = hov.append("circle").attr("r", 5).attr("fill", NOM).attr("stroke", C.ground2).attr("stroke-width", 2);
-    const cR = hov.append("circle").attr("r", 5).attr("fill", REAL).attr("stroke", C.ground2).attr("stroke-width", 2);
-    const hit = spMain.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "transparent").style("cursor", "crosshair");
-    let x, y;
-    function draw(anim) {
-      const vis = U.filter(d => d.year >= sp.dom[0] && d.year <= sp.dom[1]);
-      const both = sp.show === "both";
-      const hi = d3.max(vis, d => (both ? d.nom : d.real)), lo = d3.min(vis, d => d.real);
-      x = d3.scaleLinear(sp.dom, [m.l, w - m.r]);
-      y = sp.scale === "log" ? d3.scaleLog([lo * 0.85, hi * 1.2], [h - m.b, m.t]) : d3.scaleLinear([0, hi * 1.08], [h - m.b, m.t]).nice();
-      const dur = anim && !REDUCED ? 700 : 0, tr = sel => (dur ? sel.transition().duration(dur).ease(d3.easeCubicInOut) : sel);
-      const [d0, d1] = y.domain(), ticks = sp.scale === "log" ? [1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000].filter(t => t >= d0 && t <= d1).filter((t, i, a) => a.length <= 8 || /^[13]/.test(String(t))) : y.ticks(6);
-      gy.selectAll("line").data(ticks).join("line").attr("x1", m.l).attr("x2", w - m.r).call(sel => tr(sel).attr("y1", y).attr("y2", y));
-      tr(ay).call(d3.axisLeft(y).tickValues(ticks).tickFormat(v => "$" + d3.format(",~r")(v)).tickSize(0)).call(g => g.select(".domain").remove());
-      tr(ax).call(d3.axisBottom(x).ticks(narrow ? 4 : 9).tickFormat(d3.format("d")).tickSizeOuter(0));
-      const yy = v => y(Math.max(y.domain()[0] * 0.5, v));
-      tr(nomP).attr("d", d3.line().x(d => x(d.year)).y(d => yy(d.nom))(U)).attr("opacity", both ? 1 : 0);
-      tr(realP).attr("d", d3.line().x(d => x(d.year)).y(d => yy(d.real))(U));
-      tr(gap).attr("d", d3.area().x(d => x(d.year)).y0(d => yy(d.real)).y1(d => yy(d.nom))(U)).attr("opacity", both ? 1 : 0);
-      const e = vis[vis.length - 1];
-      tr(lN).attr("x", x(e.year) + 6).attr("y", yy(e.nom) + 4).attr("opacity", both ? 1 : 0); lN.text("Nominal");
-      tr(lR).attr("x", x(e.year) + 6).attr("y", yy(e.real) + 4); lR.text(narrow ? "Real" : "Real (1913 $)");
-    }
-    hit.on("pointermove", ev => {
-      const [mx] = d3.pointer(ev, spMain.node());
-      const yr = Math.round(Math.max(sp.dom[0], Math.min(sp.dom[1], x.invert(mx)))), d = U.find(u => u.year === yr);
-      const both = sp.show === "both";
-      hov.attr("opacity", 1); vl.attr("x1", x(yr)).attr("x2", x(yr));
-      cN.attr("cx", x(yr)).attr("cy", y(d.nom)).attr("opacity", both ? 1 : 0); cR.attr("cx", x(yr)).attr("cy", y(d.real));
-      spTip.attr("hidden", null).html(`<b>${yr}</b><br>Nominal ${fmt$(d.nom)}<br>Real ${fmt$(d.real)} in 1913 dollars` + (d.realChg != null ? `<br>Real ${d.realChg >= 0 ? "+" : ""}${d.realChg.toFixed(1)}% · nominal ${d.nomChg >= 0 ? "+" : ""}${d.nomChg.toFixed(1)}%<br>Inflation ${d.infl.toFixed(1)}% · prices are ${(d.nom / d.real).toFixed(1)}× 1913` : "<br>Base year"));
-      const r = spBox.getBoundingClientRect(), tw = spTip.node().offsetWidth;
-      let lx = ev.clientX - r.left + 16; if (lx + tw > r.width - 6) lx = ev.clientX - r.left - tw - 16;
-      spTip.style("left", lx + "px").style("top", Math.max(4, y(d.real) - 120) + "px");
-    }).on("pointerleave", () => { hov.attr("opacity", 0); spTip.attr("hidden", true); });
-    // context strip with a brush
-    const ch = spCtx.node().clientHeight || 70;
-    spCtx.attr("viewBox", `0 0 ${w} ${ch}`);
-    const xc = d3.scaleLinear([1913, 2025], [m.l, w - m.r]), yc = d3.scaleLog([2, 4000], [ch - 18, 6]);
-    spCtx.append("path").attr("d", d3.area().x(d => xc(d.year)).y0(d => yc(d.real)).y1(d => yc(d.nom))(U)).attr("fill", "rgba(201,82,74,.25)");
-    spCtx.append("path").attr("d", d3.line().x(d => xc(d.year)).y(d => yc(d.nom))(U)).attr("fill", "none").attr("stroke", NOM).attr("stroke-width", 1.2);
-    spCtx.append("path").attr("d", d3.line().x(d => xc(d.year)).y(d => yc(d.real))(U)).attr("fill", "none").attr("stroke", REAL).attr("stroke-width", 1.2);
-    spCtx.append("g").attr("class", "axis").attr("transform", `translate(0,${ch - 18})`).call(d3.axisBottom(xc).ticks(narrow ? 4 : 12).tickFormat(d3.format("d")).tickSize(3));
-    const brush = d3.brushX().extent([[m.l, 2], [w - m.r, ch - 18]]).on("brush end", ev => {
-      if (!ev.selection) { if (ev.type === "end" && ev.sourceEvent) bg.transition().duration(REDUCED ? 0 : 600).call(brush.move, [xc(1913), xc(2025)]); return; }
-      let [a, b] = ev.selection.map(v => Math.round(xc.invert(v)));
-      if (b - a < 3) b = Math.min(2025, a + 3);
-      sp.dom = [a, b];
-      if (ev.sourceEvent) d3.selectAll("#spZoom button").attr("aria-pressed", "false");
-      draw(false);
-    });
-    const bg = spCtx.append("g").attr("class", "brush").call(brush);
-    bg.selectAll(".selection").attr("fill", C.paper).attr("fill-opacity", .12).attr("stroke", C.paper).attr("stroke-opacity", .6);
-    spCtx.on("dblclick", () => bg.transition().duration(REDUCED ? 0 : 600).call(brush.move, [xc(1913), xc(2025)]));
-    bg.call(brush.move, [xc(sp.dom[0]), xc(sp.dom[1])]);
-    draw(false);
-    spDraw = { draw, zoom: (a, b) => bg.transition().duration(REDUCED ? 0 : 900).ease(d3.easeCubicInOut).call(brush.move, [xc(a), xc(b)]) };
-  }
-  d3.selectAll("#spScale button").on("click", function () { sp.scale = this.dataset.v; d3.selectAll("#spScale button").attr("aria-pressed", function () { return String(this.dataset.v === sp.scale); }); spDraw.draw(true); });
-  d3.selectAll("#spShow button").on("click", function () { sp.show = this.dataset.v; d3.selectAll("#spShow button").attr("aria-pressed", function () { return String(this.dataset.v === sp.show); }); spDraw.draw(true); });
-  d3.selectAll("#spZoom button").on("click", function () { const v = this.dataset.v, [a, b] = v.split(",").map(Number); d3.selectAll("#spZoom button").attr("aria-pressed", function () { return String(this.dataset.v === v); }); spDraw.zoom(a, b); });
-
-  // inflation stripes
-  const inflColor = v => (v == null ? "#3a2a1f" : v >= 0 ? d3.interpolateRgb("#4a3a2e", "#E2675C")(Math.min(1, v / 14)) : d3.interpolateRgb("#4a3a2e", "#8FB3C9")(Math.min(1, -v / 11)));
-  function drawStripes() {
-    const box = d3.select("#stripes"); box.selectAll("*").remove();
-    const w = Math.max(280, box.node().clientWidth), h = 96;
-    const svg = box.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
-    const tip = box.append("div").attr("class", "tip paper").attr("hidden", true);
-    const x = d3.scaleBand(U.map(d => d.year), [0, w]).padding(0);
-    const bars = svg.append("g").selectAll("rect").data(U).join("rect").attr("x", d => x(d.year)).attr("width", x.bandwidth() + 0.6).attr("y", 0).attr("height", h - 22).attr("fill", d => inflColor(d.infl));
-    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - 22})`).call(d3.axisBottom(x).tickValues(U.map(d => d.year).filter(y => y % (w < 600 ? 25 : 10) === 0)).tickSize(3)).select(".domain").remove();
-    const mark = svg.append("rect").attr("y", -2).attr("height", h - 18).attr("width", x.bandwidth() + 2).attr("fill", "none").attr("stroke", C.paper).attr("stroke-width", 1.5).attr("opacity", 0);
-    bars.on("pointermove", function (ev, d) {
-      mark.attr("x", x(d.year) - 1).attr("opacity", 1);
-      const [px] = d3.pointer(ev, box.node());
-      tip.attr("hidden", null).html(`<b>${d.year}</b><br>${d.infl == null ? "Base year" : (d.infl >= 0 ? "Inflation " : "Deflation ") + Math.abs(d.infl).toFixed(1) + "%"}<br>Real spending ${d.realChg == null ? "–" : (d.realChg >= 0 ? "+" : "") + d.realChg.toFixed(1) + "%"}`);
-      const tw = tip.node().offsetWidth; tip.style("left", Math.min(w - tw, Math.max(0, px - tw / 2)) + "px").style("top", (h - 10) + "px");
-    }).on("pointerleave", () => { mark.attr("opacity", 0); tip.attr("hidden", true); })
-      .on("click", (ev, d) => { setMachine({ from: d.year }); document.getElementById("machineSec").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
-    if (!REDUCED && stripesAnim) { stripesAnim = false; bars.attr("height", 0).transition().delay((d, i) => i * 8).duration(400).attr("height", h - 22); }
-    const key = d3.select("#stripeKey"); key.selectAll("*").remove();
-    [["Deflation, up to -10.5%", "#8FB3C9"], ["About 0%", "#4a3a2e"], ["Inflation, up to 17.97%", "#E2675C"]].forEach(([t, c]) => { const s0 = key.append("span"); s0.append("i").style("background", c); s0.append("span").text(t); });
-  }
-  let stripesAnim = true;
-
-  /* ================= Exhibit 7: decade by decade ================= */
-  const DEC = [1913, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map((a, i, arr) => {
-    const b = arr[i + 1] || 2025, A = U.find(d => d.year === a), B = U.find(d => d.year === b);
-    const yrs = U.filter(d => d.year > a && d.year <= b);
-    const worst = d3.least(yrs, d => d.realChg);
-    return { id: a === 1913 ? "1913-20" : a === 2020 ? "2020-25" : a + "s", a, b, nom: (B.nom / A.nom - 1) * 100, real: (B.real / A.real - 1) * 100, infl: (B.cpi / A.cpi - 1) * 100, down: yrs.filter(d => d.realChg < 0).length, n: yrs.length, worst };
-  });
-  let decSort = "time";
-  function drawDecades(anim) {
-    const box = d3.select("#decades");
-    let svg = box.select("svg");
-    const w = Math.max(280, box.node().clientWidth), narrow = w < 640, h = narrow ? 300 : 340;
-    const m = { t: 18, r: 8, b: 40, l: 52 };
-    if (svg.empty() || +svg.attr("data-w") !== w) {
-      box.selectAll("*").remove();
-      svg = box.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h).attr("data-w", w);
-      box.append("div").attr("class", "tip paper").attr("hidden", true);
-      svg.append("g").attr("class", "grid"); svg.append("g").attr("class", "axis ay").attr("transform", `translate(${m.l},0)`);
-      svg.append("line").attr("class", "zero").attr("stroke", C.paper).attr("stroke-opacity", .5);
-      svg.append("g").attr("class", "groups");
-    }
-    const tip = box.select(".tip");
-    const order = DEC.slice().sort((p, q) => (decSort === "time" ? p.a - q.a : decSort === "real" ? q.real - p.real : q.infl - p.infl));
-    const x = d3.scaleBand(order.map(d => d.id), [m.l, w - m.r]).padding(0.22), xi = d3.scaleBand(["nom", "real"], [0, x.bandwidth()]).padding(0.08);
-    const y = d3.scaleLinear([-30, 230], [h - m.b, m.t]);
-    svg.select(".grid").selectAll("line").data([50, 100, 150, 200]).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
-    svg.select(".ay").call(d3.axisLeft(y).tickValues([0, 50, 100, 150, 200]).tickFormat(v => "+" + v + "%").tickSize(0)).call(g => g.select(".domain").remove());
-    svg.select(".zero").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0));
-    const dur = anim && !REDUCED ? 750 : 0;
-    const gs = svg.select(".groups").selectAll("g.dec").data(order, d => d.id).join(en => {
-      const g = en.append("g").attr("class", "dec").attr("transform", d => `translate(${x(d.id)},0)`);
-      g.append("rect").attr("class", "nom").attr("fill", C.brass).attr("rx", 2);
-      g.append("rect").attr("class", "real").attr("rx", 2);
-      g.append("text").attr("class", "lab").attr("text-anchor", "middle").attr("font-size", narrow ? 9.5 : 11.5);
-      g.append("text").attr("class", "rv").attr("text-anchor", "middle").attr("font-size", narrow ? 9 : 10.5);
-      g.append("rect").attr("class", "hitb").attr("fill", "transparent");
-      return g;
-    });
-    gs.transition().duration(dur).ease(d3.easeCubicInOut).attr("transform", d => `translate(${x(d.id)},0)`);
-    const bar = (sel, k) => sel.attr("x", xi(k)).attr("width", xi.bandwidth()).attr("y", d => y(Math.max(0, d[k]))).attr("height", d => Math.abs(y(d[k]) - y(0)));
-    const grow = !gs.select("rect.nom").attr("height") && !REDUCED;
-    gs.select("rect.nom").call(sel => { if (grow) sel.attr("y", y(0)).attr("height", 0).attr("x", xi("nom")).attr("width", xi.bandwidth()).transition().delay((d, i) => i * 50).duration(600).call(t => bar(t, "nom")); else bar(sel, "nom"); });
-    gs.select("rect.real").attr("fill", d => (d.real >= 0 ? C.fine : C.red)).call(sel => { if (grow) sel.attr("y", y(0)).attr("height", 0).attr("x", xi("real")).attr("width", xi.bandwidth()).transition().delay((d, i) => 200 + i * 50).duration(600).call(t => bar(t, "real")); else bar(sel, "real"); });
-    gs.select("text.lab").attr("x", x.bandwidth() / 2).attr("y", h - m.b + 16).attr("fill", C.paper).text(d => d.id);
-    gs.select("text.rv").attr("x", xi("real") + xi.bandwidth() / 2).attr("y", d => (d.real >= 0 ? y(d.real) - 5 : y(d.real) + 12)).attr("fill", d => (d.real >= 0 ? C.fine : "#E08A80")).text(d => (narrow ? "" : (d.real >= 0 ? "+" : "") + Math.round(d.real) + "%"));
-    gs.select("rect.hitb").attr("x", 0).attr("width", x.bandwidth()).attr("y", m.t).attr("height", h - m.t - m.b + 20)
-      .on("pointermove", function (ev, d) {
-        gs.attr("opacity", o => (o === d ? 1 : 0.4));
-        const [px, py] = d3.pointer(ev, box.node());
-        tip.attr("hidden", null).html(`<b>${d.id}</b> (${d.a}-${d.b})<br>Nominal ${d.nom >= 0 ? "+" : ""}${d.nom.toFixed(0)}% · real ${d.real >= 0 ? "+" : ""}${d.real.toFixed(0)}%<br>Prices ${d.infl >= 0 ? "+" : ""}${d.infl.toFixed(0)}%<br>Real fell in ${d.down} of ${d.n} years` + (d.worst.realChg < 0 ? `; worst ${d.worst.year}, ${d.worst.realChg.toFixed(1)}%` : ""));
-        const tw = tip.node().offsetWidth; let lx = px + 14; if (lx + tw > w) lx = px - tw - 14;
-        tip.style("left", lx + "px").style("top", Math.max(0, py - 90) + "px");
-      }).on("pointerleave", () => { gs.attr("opacity", 1); tip.attr("hidden", true); });
-  }
-  d3.selectAll("#decSort button").on("click", function () { decSort = this.dataset.v; d3.selectAll("#decSort button").attr("aria-pressed", function () { return String(this.dataset.v === decSort); }); drawDecades(true); });
-
-  /* ================= Exhibit 8: the time machine ================= */
   const mc = { from: 1913, to: 2025, amt: 100 };
   const mcAmt = document.getElementById("mcAmt"), mcFrom = document.getElementById("mcFrom"), mcTo = document.getElementById("mcTo");
   let mcViz = null;
@@ -873,14 +755,14 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
     const w = svg.node().clientWidth || 700, h = 360, narrow = w < 560;
     svg.attr("viewBox", `0 0 ${w} ${h}`);
     const gw = Math.min(narrow ? w : w * 0.55, 330), cell = gw / 10, r = cell * 0.4;
-    const grid = svg.append("g").attr("transform", `translate(0,30)`);
+    const grid = svg.append("g").attr("transform", "translate(0,30)");
     svg.append("text").attr("x", 0).attr("y", 16).attr("fill", C.paper).attr("font-size", 12.5).text("100 cents of the first year's buying power");
     const cents = grid.selectAll("circle").data(d3.range(100)).join("circle").attr("cx", i => (i % 10) * cell + cell / 2).attr("cy", i => Math.floor(i / 10) * cell + cell / 2).attr("r", r).attr("stroke-width", 1);
     const kept = svg.append("text").attr("x", 0).attr("y", 30 + gw + 26).style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", 22).attr("fill", C.paper);
     let rv = null;
     if (!narrow) {
       const x0 = gw + 60, bw = 70, top = 46, bh = 250;
-      svg.append("text").attr("x", x0).attr("y", 16).attr("fill", C.paper).attr("font-size", 12.5).text("Real spending over the same span");
+      svg.append("text").attr("x", x0).attr("y", 16).attr("fill", C.paper).attr("font-size", 12.5).text("Real spending, after inflation");
       const yb = d3.scaleLinear([0, 1], [top + bh, top]);
       const b1 = svg.append("rect").attr("x", x0).attr("width", bw).attr("fill", "#8f9699").attr("rx", 3);
       const b2 = svg.append("rect").attr("x", x0 + bw + 30).attr("width", bw).attr("fill", REAL).attr("rx", 3);
@@ -890,7 +772,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
       const y2 = svg.append("text").attr("x", x0 + bw * 1.5 + 30).attr("y", top + bh + 18).attr("text-anchor", "middle").attr("font-size", 12);
       const ratio = svg.append("text").attr("x", x0).attr("y", top + bh + 46).style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", 20).attr("fill", REAL);
       rv = (A, B, d) => {
-        const mx = Math.max(A.real, B.real); yb.domain([0, mx]);
+        yb.domain([0, Math.max(A.real, B.real)]);
         const tr = s0 => (d ? s0.transition().duration(d) : s0);
         tr(b1).attr("y", yb(A.real)).attr("height", top + bh - yb(A.real)); tr(b2).attr("y", yb(B.real)).attr("height", top + bh - yb(B.real));
         tr(t1).attr("y", yb(A.real) - 6).text(fmt$(A.real)); tr(t2).attr("y", yb(B.real) - 6).text(fmt$(B.real));
@@ -906,7 +788,7 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
       const fill = i => (i < left ? C.bronzeHi : "none"), stroke = i => (i < left ? "#6b3f22" : "rgba(239,228,204,.28)");
       if (d && lastLeft != null && !REDUCED) {
         const lo = Math.min(left, lastLeft), hi = Math.max(left, lastLeft);
-        cents.filter(i => i >= lo && i < hi).transition().delay(i => (left < lastLeft ? (hi - 1 - i) : (i - lo)) * 8).duration(160).attr("fill", fill).attr("stroke", stroke);
+        cents.filter(i => i >= lo && i < hi).transition().delay(i => (left < lastLeft ? hi - 1 - i : i - lo) * 8).duration(160).attr("fill", fill).attr("stroke", stroke);
       } else cents.interrupt().attr("fill", fill).attr("stroke", stroke);
       lastLeft = left;
       kept.text(B.cpi >= A.cpi ? `${left} of 100 cents kept` : `Worth ${(A.cpi / B.cpi * 100).toFixed(0)} cents: prices fell`);
@@ -927,101 +809,61 @@ body.no-anno .anno, body.no-anno .anno-band { display: none; }
   mcAmt.addEventListener("input", () => setMachine({ amt: Math.max(0, +mcAmt.value || 0) }));
   mcFrom.addEventListener("input", () => setMachine({ from: +mcFrom.value }));
   mcTo.addEventListener("input", () => setMachine({ to: +mcTo.value }));
+  d3.selectAll(".presets button").on("click", function () { const [a, b] = this.dataset.p.split(",").map(Number); setMachine({ from: a, to: b }); });
 
-  /* ================= Exhibit 9: loss ================= */
-  const COLS = [{ k: "name", t: "Case" }, { k: "measure", t: "Measure" }, { k: "first", t: "First" }, { k: "low", t: "Lowest" }, { k: "last", t: "Last" }, { k: "span", t: "Span, yrs" }, { k: "lowIdx", t: "Low as % of first" }, { k: "half", t: "Years to half" }, { k: "rate", t: "Annual rate to low" }];
-  let sortK = "lowIdx", sortDir = 1;
-  function drawLoss() {
-    const rows = active().map(s => {
-      const pts = s.pts, first = pts[0], last = pts[pts.length - 1], low = d3.least(pts, p => p.y), half = pts.find(p => p.y <= 50);
-      const rate = low.el > 0 ? (Math.pow(low.y / 100, 1 / low.el) - 1) * 100 : 0;
-      return { s, name: s.meta.name, measure: s.measure.label, first: first.raw, low: low.raw, lowWhen: low.label, last: last.raw, span: last.el, lowIdx: low.y, half: half ? half.el : null, rate, unit: s.measure.unit };
-    }).sort((a, b) => { const A = a[sortK], B = b[sortK]; if (A == null) return 1; if (B == null) return -1; return (A > B ? 1 : A < B ? -1 : 0) * sortDir; });
-    d3.select("#loss thead").selectAll("tr").data([0]).join("tr").selectAll("th").data(COLS).join("th").attr("scope", "col").attr("tabindex", 0)
-      .attr("aria-sort", c => (c.k === sortK ? (sortDir > 0 ? "ascending" : "descending") : null)).text(c => c.t)
-      .on("click keydown", (ev, c) => { if (ev.type === "keydown" && ev.key !== "Enter") return; if (sortK === c.k) sortDir *= -1; else { sortK = c.k; sortDir = 1; } drawLoss(); });
-    d3.select("#loss tbody").selectAll("tr").data(rows, r => r.s.key).join("tr").html(r =>
-      `<td><span class="nm" style="color:${r.s.meta.color}">${r.name}</span></td><td style="font-size:14px">${r.measure}</td>` +
-      `<td class="num">${fmtRaw(r.first, r.unit)}</td><td class="num">${fmtRaw(r.low, r.unit)}<br><span style="color:var(--muted);font-size:11.5px">${r.lowWhen}</span></td>` +
-      `<td class="num">${fmtRaw(r.last, r.unit)}</td><td class="num">${Math.round(r.span)}</td>` +
-      `<td class="num">${r.lowIdx.toFixed(1)}%<span class="bar" style="width:${Math.max(2, r.lowIdx * 0.6)}px"></span></td>` +
-      `<td class="num">${r.half == null ? "never" : Math.round(r.half)}</td><td class="num">${r.rate.toFixed(2)}% / yr</td>`);
-  }
-
-  /* ================= Exhibit 10: ledger ================= */
+  /* ================= THE LEDGER ================= */
   const conf = c => { if (!c) return ""; const l = c.toLowerCase(); const cls = l.startsWith("low") || l.startsWith("medium-low") ? "lo" : l.startsWith("high") ? "hi" : "md"; return `<span class="conf ${cls}">${c}</span>`; };
   const LEDGER = {
-    rome: { title: "Rome", src: "D.R. Walker, The Metrology of the Roman Silver Coinage (1976-78), XRF surface analysis; Butcher & Ponting 2005, Oxford Journal of Archaeology 24.2, AAS/ICP-AES on drilled samples.",
-      head: ["Years", "Ruler", "Weight g", "Fineness %", "Silver g", "Butcher & Ponting", "Notes"],
-      rows: () => P.romeWalker.map(d => { const bp = P.romeBP.find(b => d.mid >= b.s && d.mid <= b.e); return [`${P.fmtYear(d.s)} to ${P.fmtYear(d.e)}`, d.ruler, d.wg ?? "–", (d.lo != null ? `${d.lo}-${d.hi}` : d.pct) + (d.approx ? " (approx.)" : ""), d.ag ?? "–", bp ? `${bp.lo != null ? bp.lo + "-" + bp.hi : bp.pct}% · ${bp.method}` : "–", d.note || ""]; }) },
+    rome: { title: "Rome", src: "D.R. Walker, The Metrology of the Roman Silver Coinage (1976-78), as tabulated by the University of Oregon Klio project; Butcher & Ponting 2005, Oxford Journal of Archaeology 24.2, drilled samples.",
+      head: ["Years", "Ruler", "Weight g", "Silver %", "Silver g", "Drilled core (Butcher & Ponting)", "Notes"],
+      rows: () => P.romeWalker.map(d => { const bp = P.romeBP.find(b => d.mid >= b.s && d.mid <= b.e); return [`${fmtY(d.s)} to ${fmtY(d.e)}`, d.ruler, d.wg ?? "–", (d.lo != null ? `${d.lo}-${d.hi}` : d.pct) + (d.approx ? " (range)" : ""), d.ag ?? "–", bp ? `${bp.lo != null ? bp.lo + "-" + bp.hi : bp.pct}% · ${bp.method}` : "–", d.note || ""]; }) },
+    ant: { title: "Rome, year by year", src: "University of Oregon Klio, \"Debasement of Antoninianus, 238-274\" (after Walker).",
+      head: ["Issue", "Weight g", "Silver %", "Silver g"], rows: () => P.klioAnt.map(d => [d.label, d.wg, d.pct, d.ag]) },
+    pay: { title: "Army pay", src: "Legionary base pay after M.A. Speidel, Journal of Roman Studies 82 (1992). Severus and Caracalla figures are disputed estimates. Silver per coin from Walker.",
+      head: ["Emperor", "Year", "Pay, denarii", "Range", "Silver per coin g", "Silver in a year's pay g"], rows: () => P.armyPay.map(d => [d.who, "AD " + d.year, d.pay, d.est ? `${d.lo}-${d.hi} (estimate)` : "attested", d.ag, Math.round(d.pay * d.ag)]) },
     celtic: { title: "Britain", src: "R.D. Van Arsdell, Celtic Coinage of Britain, 3rd ed. online, Manufacturing Methods p.2.",
       head: ["Date", "Series", "Type", "Weight g", "Au %", "Ag %", "Cu %", "Method", "Confidence", "Notes"],
       rows: () => P.celtic.slice().sort((a, b) => a.year - b.year).map(d => [d.label, d.series, d.type, d.wt ?? "–", d.au ?? "–", d.ag ?? "–", d.cu ?? "–", d.method + " · " + d.qual, conf(d.conf), d.note || ""])
         .concat(P.celticQual.map(q => ["c. 60-45 BC", q.tribe, "Qualitative", "–", "–", "–", "–", "Analyses", conf(q.conf), q.note])) },
     ptol: { title: "Alexandria", src: "A Metrological Survey of Ptolemaic Bronze Coins II: Alexandria, 1st and 2nd centuries BC, AJN 2021, Tables 1-4.",
-      head: ["Series", "Date", "Anchored", "Catalogue", "Type", "Face value", "Mean g", "n", "g per unit"],
-      rows: () => P.ptolCoins.map(c => { const s = P.ptolSeries[c.o - 1]; return [s.name, s.date, s.anchored ? "Yes" : "No", c.ref, c.type, c.fv, c.wt, c.n, (c.wt / c.fv).toFixed(3)]; }) },
-    tudor: { title: "London", src: "C.E. Challis, A New History of the Royal Mint (CUP 1992), App. 2, pp. 717-728; penny fine silver from J. Munro (2010), Toronto Economics WP 417.",
-      head: ["Date", "Monarch", "Event", "Indenture fineness", "%", "Penny fine silver g", "Notes"],
+      head: ["Series", "Date", "Dated?", "Catalogue", "Type", "Face value", "Mean g", "n", "g per unit"],
+      rows: () => P.ptolCoins.map(c => { const s = P.ptolSeries[c.o - 1]; return [s.name, s.date, s.anchored ? "Yes" : "Placed by order", c.ref, c.type, c.fv, c.wt, c.n, (c.wt / c.fv).toFixed(3)]; }) },
+    tudor: { title: "London", src: "C.E. Challis, A New History of the Royal Mint (CUP 1992), App. 2, pp. 717-728; penny silver from J. Munro (2010), Toronto Economics WP 417.",
+      head: ["Date", "Monarch", "Event", "Mint contract", "Silver %", "Silver in penny g", "Notes"],
       rows: () => P.tudor.map(d => [d.date, d.mon, d.ev, d.oz || "–", d.pct ?? "–", d.pg ?? "–", d.note || ""]) },
-    us: { title: "Washington", src: "US Bureau of Labor Statistics, CPI-U annual averages. Purchasing power in 2025 dollars. Nominal and real spending from Macro_US_Data.xlsx.",
-      head: ["Year", "CPI-U", "Inflation %", "Value of $1 in 2025 dollars", "% of 1913 power", "Nominal $ bn", "Real $ bn (1913 $)", "Real change %"],
-      rows: () => P.us.map(d => [d.year, d.cpi, d.infl == null ? "–" : d.infl.toFixed(2), "$" + d.pp.toFixed(2), d.idx.toFixed(1), d.nom, d.real, d.realChg == null ? "–" : `<span style="color:${d.realChg < 0 ? "var(--red-hi)" : "var(--fine)"}">${d.realChg >= 0 ? "+" : ""}${d.realChg.toFixed(2)}</span>`]) }
+    us: { title: "Washington", src: "US Bureau of Labor Statistics, CPI-U annual averages. Nominal and real spending from Macro_US_Data.xlsx.",
+      head: ["Year", "CPI-U", "Inflation %", "$1 then in 2025 dollars", "Cents of 1913 power", "Nominal $ bn", "Real $ bn (1913 $)", "Real change %"],
+      rows: () => P.us.map(d => [d.year, d.cpi, d.infl == null ? "–" : d.infl.toFixed(2), "$" + d.pp.toFixed(2), d.idx.toFixed(1), d.nom, d.real, d.realChg == null ? "–" : `<span style="color:${d.realChg < 0 ? "var(--red-hi)" : "var(--fine)"}">${d.realChg >= 0 ? "+" : ""}${d.realChg.toFixed(2)}</span>`]) },
+    cost: { title: "Coin costs", src: "US Mint annual reports, total unit cost to produce and distribute, FY2005-2024, as tabulated by CoinNews.",
+      head: ["Fiscal year", "Penny cost ¢", "Profit or loss per penny ¢", "Nickel cost ¢", "Profit or loss per nickel ¢"], rows: () => P.coinCost.map(d => [d.year, d.cent, (1 - d.cent).toFixed(2), d.nickel, (5 - d.nickel).toFixed(2)]) }
   };
   let tab = "rome";
   const tabs = d3.select("#tabs");
-  KEYS.forEach(k => tabs.append("button").attr("type", "button").attr("role", "tab").attr("id", "tab-" + k).text(LEDGER[k].title).on("click", () => { tab = k; drawLedger(); }));
+  Object.keys(LEDGER).forEach(k => tabs.append("button").attr("type", "button").attr("role", "tab").attr("id", "tab-" + k).text(LEDGER[k].title).on("click", () => { tab = k; drawLedger(); }));
   function drawLedger() {
     tabs.selectAll("button").attr("aria-selected", function () { return String(this.id === "tab-" + tab); });
-    const L = LEDGER[tab];
-    const t = d3.select("#ledger"); t.selectAll("*").remove();
+    const L = LEDGER[tab], t = d3.select("#ledger"); t.selectAll("*").remove();
     t.append("thead").append("tr").selectAll("th").data(L.head).join("th").attr("scope", "col").style("cursor", "default").text(d => d);
     t.append("tbody").selectAll("tr").data(L.rows()).join("tr").selectAll("td").data(r => r).join("td").attr("class", d => (typeof d === "number" ? "num" : null)).html(d => String(d));
     d3.select("#ledgerSrc").text("Source: " + L.src);
   }
 
-  /* ================= update ================= */
-  function update(anim = true) {
-    KEYS.forEach(k => d3.select("#case-" + k).classed("off", !state.on[k]));
-    const multi = state.view === "multi";
-    d3.select("#overlay").attr("hidden", multi ? true : null);
-    d3.select("#multi").attr("hidden", multi ? null : true);
-    d3.select("#scaleWrap").style("opacity", multi ? .35 : 1).style("pointer-events", multi ? "none" : null);
-    tip.attr("hidden", true);
-    if (multi) drawMulti(); else drawOverlay(anim);
-    layoutRace(); drawLoss();
-  }
-  // animate exhibits once as they scroll into view; they render complete before that
-  const once = new Set();
+  /* ================= boot ================= */
+  const DRAW = { ex1: drawPay, ex3: drawRel, ex4: drawPatterns, ex5: drawRecover, ex6: drawTurn, ex7: drawCost, ex8: drawInfl };
+  function drawAll(anim) { drawBoard(); Object.values(DRAW).forEach(f => f(anim)); drawMethods(); buildMachine(); setMachine({}); }
+  const seen = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting || once.has(e.target.id) || REDUCED) return;
-    once.add(e.target.id);
-    if (e.target.id === "melt") drawMelt(true);
-    if (e.target.id === "parts") drawParts(true);
-    if (e.target.id === "weight") { drawWeight(true); drawWeightDetail(true); }
-    if (e.target.id === "spendSec") drawStripes();
-    if (e.target.id === "decadeSec") { d3.select("#decades").selectAll("*").remove(); drawDecades(true); }
+    if (!e.isIntersecting || seen.has(e.target.id)) return;
+    seen.add(e.target.id);
+    if (DRAW[e.target.id] && !REDUCED) DRAW[e.target.id](true);
   }), { threshold: 0.25 });
   function start() {
-    update(false); drawMelt(false); drawParts(false); drawWeight(false); drawWeightDetail(false); drawLedger();
-    if (REDUCED) stripesAnim = false;
-    buildSpend(); drawStripes(); drawDecades(false); buildMachine(); setMachine({});
-    ["melt", "parts", "weight", "spendSec", "decadeSec"].forEach(id => io.observe(document.getElementById(id)));
+    drawAll(false); drawLedger();
+    Object.keys(DRAW).forEach(id => io.observe(document.getElementById(id)));
   }
-  let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { update(false); drawMelt(false); drawParts(false); drawWeight(false); drawWeightDetail(false); buildSpend(); stripesAnim = false; drawStripes(); drawDecades(false); buildMachine(); setMachine({}); }, 200); });
+  let rt; let lastW = window.innerWidth;
+  window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(() => drawAll(false), 200); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-})();
-</script>
-
-<script>
-(function () {
-  const btn = document.getElementById("annoToggle");
-  let on = true;
-  try { on = localStorage.getItem("pennyAnno") !== "off"; } catch (e) {}
-  function apply() { document.body.classList.toggle("no-anno", !on); btn.setAttribute("aria-pressed", String(on)); btn.textContent = "✎ Annotations: " + (on ? "on" : "off"); }
-  btn.addEventListener("click", () => { on = !on; try { localStorage.setItem("pennyAnno", on ? "on" : "off"); } catch (e) {} apply(); window.dispatchEvent(new Event("resize")); });
-  apply();
 })();
 </script>
 </body>

@@ -4,11 +4,10 @@ A scrolling D3 story about currency debasement (Rome, Celtic Britain, Ptolemaic 
 
 ## What's new in this version
 
-- **Hover layer on every sticky chart** (story page): move or drag across a chart to scrub through the records. A crosshair glides between points, a paper tooltip shows the source row, and the coin in the corner repaints to match. New points pop in as each note reveals them.
-- **Removed** the old note V-e (dollar re-projected onto the ancient board by years elapsed).
-- **Case V, continued: Concern, and hope**: a new scrolling chart of US nominal and real spending (linear → log → zoom on 2000-25 → long-run trend), plus an "Up years, down years" breakout of annual real change.
-- **The verdict**: a new final summary chart. Every case measured against its own start, at three moments (start, lowest, last), with real US spending as the reason-for-hope row.
-- **Evidence Room**: three new exhibits: nominal vs real spending with log/linear, zoom presets and a brushable strip; an inflation stripe chart; decade-by-decade growth (sortable); and a dollar time machine. The ledger's Washington tab gains nominal, real and real-change columns.
+- **Test-audience feedback applied** (story page): a new cold-open hook at the last penny (12 Nov 2025) that explains the title honestly (production ended; about 114 billion pennies are still legal tender) and asks the question of the piece; the same three beats (the coin, the pressure, the cut) shown for every case; the word "debasement" held back until the red string names it; modern inflation framed as "the same pattern," not debasement, with its own 1965/1971 beat and a one-card Song China bridge; the Fed's 2% target separated from runaway collapse; late Roman figures shown as ranges with the reason given; a fuller source list (University of Oregon Klio tables, St. Louis Fed, US Mint).
+- **New outro**: lands back on the reader's own pennies, names the pattern, and ends on recognition rather than gloom, with no money advice.
+- **Evidence Room rebuilt** as nine exhibits, each proving one turn in the case (motive, method, reliability, pattern, recovery, the turn to modern money, the penny's cost, two kinds of inflation, and a personal calculator), plus the full ledger.
+- **Design annotations removed** from both pages.
 
 ## Files
 
