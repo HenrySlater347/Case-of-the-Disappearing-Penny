@@ -1815,9 +1815,10 @@ svg text:not([fill]) { fill: var(--muted); }
     const romeAt = yr => { let v = P.romeWalker[0]; P.romeWalker.forEach(d => { if (d.s <= yr) v = d; }); return v; };
     const ROME = d3.range(14).map(k => { const yr = -27 + 25 * k, d = romeAt(yr); return { k, yr, v: d.pct / 98 * 100, who: d.ruler, lab: P.fmtYear(yr) }; });
     const usAt = yr => P.us.find(d => d.year === yr);
-    const US = [0, 1, 2, 3, 4].map(k => { const yr = 1913 + 25 * k; return { k, yr, v: usAt(yr).idx, lab: String(yr) }; })
-      .concat([{ k: (2025 - 1913) / 25, yr: 2025, v: usAt(2025).idx, lab: "2025", you: true }]);
-    const GHOST = { k: (2050 - 1913) / 25, lab: "next" };
+    // every coin sits on a whole 25-year generation so the rows line up; today (2025) is noted under the 2013 coin
+    const US = [0, 1, 2, 3, 4].map(k => { const yr = 1913 + 25 * k; return { k, yr, v: usAt(yr).idx, lab: String(yr) }; });
+    const TODAY = usAt(2025).idx;
+    const GHOST = { k: 5, lab: "2038" };
     const box = d3.select("#vizPunch"); const w0 = Math.max(280, box.node().clientWidth);
     const vertical = w0 < 760;
     const read = d3.select("#punchRead"), line = document.querySelector(".punch-line");
@@ -1836,7 +1837,7 @@ svg text:not([fill]) { fill: var(--muted); }
     } else {
       Rmax = Math.min(24, (w0 - 90) / 2 / 2 * 0.7); const rowH = 2 * Rmax + 22; H = 40 + 14 * rowH + 10;
       ({ svg } = vizBox("vizPunch", H));
-      const colX = [w0 * 0.33, w0 * 0.78];
+      const colX = [w0 * 0.32, w0 * 0.68];
       pos = (row, k) => [colX[row], 40 + Rmax + k * rowH];
       [["Rome", "silver in the coin"], ["Washington", "what a dollar buys"]].forEach(([n, sub], i) => {
         svg.append("text").attr("x", colX[i]).attr("y", 12).attr("text-anchor", "middle").style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", 16).attr("fill", i ? P.SERIES.us.color : P.SERIES.rome.color).text(n);
@@ -1855,12 +1856,17 @@ svg text:not([fill]) { fill: var(--muted); }
         const r = Math.max(2.2, Rmax * Math.sqrt(d.v / 100));
         const cg = g.append("g").attr("class", "stamp");
         P.makeCoin(cg, { r, value: Math.max(0.03, d.v / 100), metal, seed: 80 + i + row * 20 });
-        const lab = vertical ? g.append("text").attr("x", (row ? 1 : -1) * (Rmax + 8)).attr("y", 4).attr("text-anchor", row ? "start" : "end").attr("font-size", 10.5).attr("fill", d.you ? C.paper : null).text(`${d.you ? "now" : d.lab} · ${Math.round(d.v)}%`)
-          : g.append("text").attr("y", d.you ? -Rmax - 22 : Rmax + 15).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", d.you ? C.paper : null).text(d.you ? "2025 · you" : d.lab);
-        const val = vertical ? null : g.append("text").attr("y", d.you ? -Rmax - 8 : Rmax + 29).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", C.paper).text(Math.round(d.v) + "%");
+        const lab = vertical ? g.append("text").attr("x", (row ? 1 : -1) * (Rmax + 8)).attr("y", 4).attr("text-anchor", row ? "start" : "end").attr("font-size", 10.5).text(`${d.lab} · ${Math.round(d.v)}%`)
+          : g.append("text").attr("y", Rmax + 15).attr("text-anchor", "middle").attr("font-size", 10.5).text(d.lab);
+        const val = vertical ? null : g.append("text").attr("y", Rmax + 29).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", C.paper).text(Math.round(d.v) + "%");
+        if (row === 1 && d.k === 4) {
+          const note = vertical ? g.append("text").attr("x", Rmax + 8).attr("y", 18).attr("font-size", 10.5).attr("fill", C.paper).text(`today · ${Math.round(TODAY)}%`)
+            : g.append("text").attr("y", Rmax + 44).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text(`2025: ${Math.round(TODAY)}%`);
+          note.attr("class", "today-note");
+        }
         g.append("circle").attr("r", Rmax).attr("fill", "transparent").on("pointermove", ev => {
           const [px, py] = d3.pointer(ev, box.node());
-          tip.show(px, py, `<b>${row ? "Washington" : "Rome"} · ${d.you ? "today" : "generation " + (Math.round(d.k) + 1)}</b>${d.lab}${d.who ? " · " + d.who : ""}<br>${Math.round(d.v)}% of what the first holder's coin was worth`);
+          tip.show(px, py, `<b>${row ? "Washington" : "Rome"} · generation ${d.k + 1}</b>${d.lab}${d.who ? " · " + d.who : ""}<br>${Math.round(d.v)}% of what the first holder's coin was worth${row && d.k === 4 ? `<br><span class="s">Today, 2025: ${Math.round(TODAY)}%</span>` : ""}`);
         }).on("pointerleave", () => tip.hide());
         return { d, g, cg, lab, val };
       });
@@ -1871,23 +1877,24 @@ svg text:not([fill]) { fill: var(--muted); }
     const ghost = svg.append("g").attr("transform", `translate(${gx},${gy})`);
     const ring = ghost.append("circle").attr("r", Rmax).attr("fill", "none").attr("stroke", C.paper).attr("stroke-width", 1.6).attr("stroke-dasharray", "4 4");
     ghost.append("text").attr("text-anchor", "middle").attr("dy", "0.36em").style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", Rmax * 0.9).attr("fill", C.paper).text("?");
-    if (vertical) ghost.append("text").attr("y", Rmax + 14).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("the next generation");
-    else { ghost.append("text").attr("y", Rmax + 15).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("the next"); ghost.append("text").attr("y", Rmax + 29).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("generation"); }
+    if (vertical) ghost.append("text").attr("x", Rmax + 8).attr("y", 4).attr("font-size", 10.5).attr("fill", C.paper).text("2038 · ?");
+    else { ghost.append("text").attr("y", Rmax + 15).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("2038"); ghost.append("text").attr("y", Rmax + 29).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("next generation"); }
     // a quiet comparison at generation 5 (four hand-offs)
     const [ax, ay] = pos(0, 4), [bx, by] = pos(1, 4);
     const cmp = svg.append("g").attr("opacity", 0);
     if (!vertical) {
-      cmp.append("path").attr("d", `M${ax - Rmax - 6},${ay - Rmax - 4} H${ax + Rmax + 6} M${bx - Rmax - 6},${by + Rmax + 36} H${bx + Rmax + 6}`).attr("stroke", C.red).attr("stroke-width", 1.2);
-      cmp.append("line").attr("x1", ax - Rmax - 6).attr("x2", ax - Rmax - 6).attr("y1", ay - Rmax - 4).attr("y2", by + Rmax + 36).attr("stroke", C.red).attr("stroke-width", 1.2);
-      cmp.append("line").attr("x1", ax + Rmax + 6).attr("x2", ax + Rmax + 6).attr("y1", ay - Rmax - 4).attr("y2", by + Rmax + 36).attr("stroke", C.red).attr("stroke-width", 1.2);
+      cmp.append("path").attr("d", `M${ax - Rmax - 6},${ay - Rmax - 4} H${ax + Rmax + 6} M${bx - Rmax - 6},${by + Rmax + 52} H${bx + Rmax + 6}`).attr("stroke", C.red).attr("stroke-width", 1.2);
+      cmp.append("line").attr("x1", ax - Rmax - 6).attr("x2", ax - Rmax - 6).attr("y1", ay - Rmax - 4).attr("y2", by + Rmax + 52).attr("stroke", C.red).attr("stroke-width", 1.2);
+      cmp.append("line").attr("x1", ax + Rmax + 6).attr("x2", ax + Rmax + 6).attr("y1", ay - Rmax - 4).attr("y2", by + Rmax + 52).attr("stroke", C.red).attr("stroke-width", 1.2);
     }
     const msg = (k) => {
       const r = ROME[Math.min(k, 13)], u = US.filter(d => d.k <= k + 0.01).pop();
-      return `<b>Generation ${k + 1}</b> &nbsp;Rome keeps ${Math.round(r.v)}% &nbsp;·&nbsp; ${k <= 4 ? `Washington keeps ${Math.round(u.v)}%` : `Washington: out of generations. Today it keeps 3%`}`;
+      return `<b>Generation ${k + 1}</b> &nbsp;Rome keeps ${Math.round(r.v)}% &nbsp;·&nbsp; ${k <= 4 ? `Washington keeps ${Math.round(u.v)}%` : k === 5 ? `Washington's next coin hasn't been struck` : `Washington: no more generations to show. Today it keeps ${Math.round(TODAY)}%`}`;
     };
     const FINAL = `<b>Four hand-offs in,</b> a Roman still held 92% of Augustus's silver. A dollar bought 4% of what it did in 1913. Rome's coin kept more than half its silver for ten generations; the dollar lost more than half its buying power within two.`;
     function setAll(on) {
       R.concat(U).forEach(o => { o.cg.interrupt().attr("transform", null).attr("opacity", on ? 1 : 0); o.lab.attr("opacity", on ? 1 : 0); if (o.val) o.val.attr("opacity", on ? 1 : 0); });
+      svg.selectAll(".today-note").attr("opacity", on ? 1 : 0);
       ghost.attr("opacity", on ? 1 : 0); cmp.attr("opacity", on ? 1 : 0); line.classList.toggle("on", on);
       read.html(on ? FINAL : "");
     }
@@ -1899,13 +1906,13 @@ svg text:not([fill]) { fill: var(--muted); }
       setAll(false); read.html("");
       const step = 520;
       d3.range(14).forEach(k => timers.push(setTimeout(() => {
-        const hand = R.filter(o => o.d.k === k).concat(U.filter(o => o.d.k > k - 1 + 0.01 && o.d.k <= k + 0.01));
+        const hand = R.filter(o => o.d.k === k).concat(U.filter(o => o.d.k === k));
         hand.forEach(o => {
           o.cg.attr("opacity", 0).attr("transform", "scale(1.6)").transition().duration(380).ease(d3.easeBackOut.overshoot(2.2)).attr("opacity", 1).attr("transform", "scale(1)");
           o.lab.transition().delay(200).duration(300).attr("opacity", 1); if (o.val) o.val.transition().delay(200).duration(300).attr("opacity", 1);
         });
         read.html(msg(k));
-        if (k === 4) cmp.transition().delay(250).duration(500).attr("opacity", 1);
+        if (k === 4) { cmp.transition().delay(250).duration(500).attr("opacity", 1); svg.selectAll(".today-note").transition().delay(500).duration(400).attr("opacity", 1); }
       }, 300 + k * step)));
       timers.push(setTimeout(() => {
         ghost.attr("opacity", 0).transition().duration(900).attr("opacity", 1);
