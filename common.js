@@ -242,63 +242,88 @@
   /* ---------- Coin renderer (SVG) ---------- */
   let coinUid = 0;
   const silverScale = t => {
-    const s = d3.scaleLinear().domain([0, 0.06, 0.35, 0.7, 1]).range([PAL.verdigris, PAL.bronze, PAL.billon, PAL.worn, PAL.fine]).clamp(true);
+    const s = d3.scaleLinear().domain([0, 0.06, 0.35, 0.7, 1]).range(["#6E5A44", PAL.bronze, PAL.billon, PAL.worn, PAL.fine]).clamp(true);
     return s(t);
   };
   const goldScale = t => d3.scaleLinear().domain([0, 0.35, 0.8]).range([PAL.copper, "#C08A3E", PAL.gold]).clamp(true)(t);
   const bronzeScale = t => d3.scaleLinear().domain([0, 1]).range([PAL.verdigris, PAL.bronze]).clamp(true)(t);
   const zincScale = t => d3.scaleLinear().domain([0, 1]).range([PAL.zinc, PAL.copper]).clamp(true)(t);
 
+  /* A struck-metal coin. Value (0-1) is carried by the metal itself, never by spots: a fine coin is bright, with
+     crisp lathe lines and a hot highlight; as value drains the alloy shifts colour, the shine dies, the surface tones
+     darker from the rim inward and the grain coarsens, the way a worn base-metal coin actually looks. */
   function makeCoin(parent, opts) {
     const o = Object.assign({ r: 60, value: 1, metal: "silver", legend: "", seed: 7, rim: 0.86 }, opts);
     const id = "coin" + (++coinUid);
+    const R = o.r;
     const g = parent.append("g").attr("class", "coin");
     const defs = g.append("defs");
-    const grad = defs.append("radialGradient").attr("id", id + "g").attr("cx", "36%").attr("cy", "32%").attr("r", "75%");
+    const grad = defs.append("radialGradient").attr("id", id + "g").attr("cx", "38%").attr("cy", "34%").attr("r", "78%");
     const s0 = grad.append("stop").attr("offset", "0%");
-    const s1 = grad.append("stop").attr("offset", "60%");
+    const s1 = grad.append("stop").attr("offset", "58%");
     const s2 = grad.append("stop").attr("offset", "100%");
-    defs.append("clipPath").attr("id", id + "c").append("circle").attr("r", o.r);
-    defs.append("path").attr("id", id + "p").attr("d", arcPath(o.r * 0.72));
+    // toning: transparent centre, darker toward the rim
+    const tone = defs.append("radialGradient").attr("id", id + "t").attr("cx", "50%").attr("cy", "50%").attr("r", "50%");
+    const t0 = tone.append("stop").attr("offset", "35%").attr("stop-opacity", 0);
+    const t1 = tone.append("stop").attr("offset", "100%").attr("stop-opacity", 1);
+    // specular shine on the high points
+    const shine = defs.append("radialGradient").attr("id", id + "s").attr("cx", "50%").attr("cy", "50%").attr("r", "50%");
+    shine.append("stop").attr("offset", "0%").attr("stop-color", "#fff").attr("stop-opacity", .9);
+    shine.append("stop").attr("offset", "100%").attr("stop-color", "#fff").attr("stop-opacity", 0);
+    // bevelled rim: lit from the top left
+    const bev = defs.append("linearGradient").attr("id", id + "b").attr("x1", "15%").attr("y1", "10%").attr("x2", "85%").attr("y2", "90%");
+    const b0 = bev.append("stop").attr("offset", "0%"), b1 = bev.append("stop").attr("offset", "100%");
+    // metal grain: fine fractal noise turned into dark specks
+    const grain = defs.append("filter").attr("id", id + "n").attr("x", 0).attr("y", 0).attr("width", 1).attr("height", 1);
+    const turb = grain.append("feTurbulence").attr("type", "fractalNoise").attr("baseFrequency", 0.9).attr("numOctaves", 2).attr("seed", o.seed);
+    grain.append("feColorMatrix").attr("type", "matrix").attr("values", "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05");
+    defs.append("clipPath").attr("id", id + "c").append("circle").attr("r", R);
+    defs.append("path").attr("id", id + "p").attr("d", arcPath(R * 0.72));
 
-    const body = g.append("circle").attr("r", o.r).attr("fill", `url(#${id}g)`);
-    const patches = g.append("g").attr("clip-path", `url(#${id}c)`);
-    const rnd = d3.randomLcg(o.seed / 100);
-    const blot = d3.range(14).map(i => {
-      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * o.r * 0.95;
-      return { x: Math.cos(a) * d, y: Math.sin(a) * d, rx: o.r * (0.1 + rnd() * 0.22), ry: o.r * (0.07 + rnd() * 0.16), rot: rnd() * 180, k: rnd(), c: rnd() > 0.45 ? PAL.verdigris : PAL.bronze };
-    });
-    const blots = patches.selectAll("ellipse").data(blot).join("ellipse")
-      .attr("cx", d => d.x).attr("cy", d => d.y).attr("rx", d => d.rx).attr("ry", d => d.ry)
-      .attr("transform", d => `rotate(${d.rot} ${d.x} ${d.y})`).attr("fill", d => d.c).attr("opacity", 0);
-    // beaded border
+    g.append("circle").attr("r", R).attr("fill", `url(#${id}g)`);
+    const face = g.append("g").attr("clip-path", `url(#${id}c)`);
+    // lathe lines from the die: concentric hairlines
+    const lathe = face.append("g").attr("fill", "none").attr("stroke", "#fff");
+    d3.range(R * 0.1, R * 0.86, Math.max(1.6, R / 26)).forEach(rr => lathe.append("circle").attr("r", rr).attr("stroke-width", Math.max(.35, R / 260)));
+    const grainR = face.append("rect").attr("x", -R).attr("y", -R).attr("width", 2 * R).attr("height", 2 * R).attr("filter", `url(#${id}n)`).style("mix-blend-mode", "multiply");
+    const toneC = face.append("circle").attr("r", R).attr("fill", `url(#${id}t)`);
+    const shineE = face.append("ellipse").attr("cx", -R * 0.32).attr("cy", -R * 0.36).attr("rx", R * 0.42).attr("ry", R * 0.26).attr("transform", `rotate(-35 ${-R * 0.32} ${-R * 0.36})`).attr("fill", `url(#${id}s)`);
+    // raised rim and border
+    g.append("circle").attr("r", R * 0.965).attr("fill", "none").attr("stroke", `url(#${id}b)`).attr("stroke-width", Math.max(1.5, R * 0.07));
     const beads = g.append("g");
     d3.range(56).forEach(i => {
       const a = (i / 56) * Math.PI * 2;
-      beads.append("circle").attr("cx", Math.cos(a) * o.r * 0.9).attr("cy", Math.sin(a) * o.r * 0.9).attr("r", o.r * 0.022);
+      beads.append("circle").attr("cx", Math.cos(a) * R * 0.87).attr("cy", Math.sin(a) * R * 0.87).attr("r", R * 0.02);
     });
-    g.append("circle").attr("r", o.r - 0.75).attr("fill", "none").attr("stroke-width", 1.5).attr("class", "coin-rim");
-    const inner = g.append("circle").attr("r", o.r * 0.5).attr("fill", "none").attr("stroke-width", 1.2);
-    const legend = g.append("text").attr("class", "coin-legend").attr("font-size", Math.max(7, o.r * 0.15))
+    g.append("circle").attr("r", R - 0.5).attr("fill", "none").attr("stroke-width", 1).attr("class", "coin-rim");
+    const inner = g.append("circle").attr("r", R * 0.5).attr("fill", "none").attr("stroke-width", Math.max(.8, R / 80));
+    const legend = g.append("text").attr("class", "coin-legend").attr("font-size", Math.max(7, R * 0.15))
       .append("textPath").attr("href", `#${id}p`).attr("startOffset", "50%").attr("text-anchor", "middle").text(o.legend);
-    const mark = g.append("text").attr("class", "coin-mark").attr("text-anchor", "middle").attr("dy", "0.35em").attr("font-size", o.r * 0.34);
+    const mark = g.append("text").attr("class", "coin-mark").attr("text-anchor", "middle").attr("dy", "0.35em").attr("font-size", R * 0.34);
 
     function paint(v, dur) {
       const sc = o.metal === "gold" ? goldScale : o.metal === "bronze" ? bronzeScale : o.metal === "zinc" ? zincScale : silverScale;
-      const base = sc(v);
-      const c = d3.color(base);
+      const base = sc(v), c = d3.color(base);
+      const decay = o.metal === "zinc" ? 0.15 : 1 - v;
       const tr = sel => (dur ? sel.transition().duration(dur) : sel);
-      tr(s0).attr("stop-color", d3.color(base).brighter(0.9));
+      tr(s0).attr("stop-color", c.brighter(0.75 * (0.5 + 0.5 * v)).formatHex());
       tr(s1).attr("stop-color", base);
-      tr(s2).attr("stop-color", d3.color(base).darker(0.9));
+      tr(s2).attr("stop-color", c.darker(0.7 + 0.6 * decay).formatHex());
+      tr(t0).attr("stop-color", c.darker(1.6).formatHex());
+      tr(t1).attr("stop-color", c.darker(1.6).formatHex());
+      tr(toneC).attr("opacity", 0.18 + 0.62 * decay);
+      tr(grainR).attr("opacity", 0.08 + 0.3 * decay);
+      tr(lathe).attr("stroke-opacity", 0.03 + 0.11 * (1 - decay));
+      tr(shineE).attr("opacity", 0.08 + 0.5 * (1 - decay));
+      tr(b0).attr("stop-color", c.brighter(0.9 * (1 - decay * 0.6)).formatHex());
+      tr(b1).attr("stop-color", c.darker(1.2).formatHex());
+      turb.attr("baseFrequency", 0.95 - 0.45 * decay);
       const dark = c.darker(1.4).formatHex();
       tr(beads.selectAll("circle")).attr("fill", dark);
       tr(g.selectAll(".coin-rim")).attr("stroke", dark);
-      tr(inner).attr("stroke", dark);
+      tr(inner).attr("stroke", dark).attr("stroke-opacity", 0.55 + 0.45 * (1 - decay));
       tr(g.select(".coin-legend")).attr("fill", dark);
       tr(mark).attr("fill", dark);
-      const decay = o.metal === "zinc" ? 0 : 1 - v;
-      tr(blots).attr("opacity", d => (d.k < decay * 1.05 ? 0.35 + 0.45 * decay : 0));
     }
     paint(o.value, 0);
     return {

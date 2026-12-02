@@ -8,6 +8,9 @@ A scrolling D3 story about currency debasement (Rome, Celtic Britain, Ptolemaic 
 - **New outro**: lands back on the reader's own pennies, names the pattern, and ends on recognition rather than gloom, with no money advice.
 - **Evidence Room rebuilt** as nine exhibits, each proving one turn in the case (motive, method, reliability, pattern, recovery, the turn to modern money, the penny's cost, two kinds of inflation, and a personal calculator), plus the full ledger.
 - **Design annotations removed** from both pages.
+- **Coins re-textured**: every coin is now drawn as struck metal (grain, lathe lines, bevelled rim, shine). Lost value shows as dulled, toned metal rather than spots.
+- **The verdict is a connected scatterplot**: each case's start, lowest point and last record, placed by years since the case opened and share of value kept.
+- **Final punch, "Pass it down"**: Rome's and Washington's coins handed down one 25-year generation at a time, ending on a coin not yet struck.
 
 ## Files
 
