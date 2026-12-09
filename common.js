@@ -248,6 +248,8 @@
   const goldScale = t => d3.scaleLinear().domain([0, 0.35, 0.8]).range([PAL.copper, "#C08A3E", PAL.gold]).clamp(true)(t);
   const bronzeScale = t => d3.scaleLinear().domain([0, 1]).range([PAL.verdigris, PAL.bronze]).clamp(true)(t);
   const zincScale = t => d3.scaleLinear().domain([0, 1]).range([PAL.zinc, PAL.copper]).clamp(true)(t);
+  // Roman silver-to-bronze alloy: interpolated in Lab so a half-silver coin is visibly half bronze
+  const denariusScale = t => d3.interpolateLab("#9A5B2E", "#E6E8EA")(Math.max(0, Math.min(1, t)));
 
   /* A struck-metal coin. Value (0-1) is carried by the metal itself, never by spots: a fine coin is bright, with
      crisp lathe lines and a hot highlight; as value drains the alloy shifts colour, the shine dies, the surface tones
@@ -302,7 +304,7 @@
     const mark = g.append("text").attr("class", "coin-mark").attr("text-anchor", "middle").attr("dy", "0.35em").attr("font-size", R * 0.34);
 
     function paint(v, dur) {
-      const sc = o.metal === "gold" ? goldScale : o.metal === "bronze" ? bronzeScale : o.metal === "zinc" ? zincScale : silverScale;
+      const sc = o.metal === "gold" ? goldScale : o.metal === "bronze" ? bronzeScale : o.metal === "zinc" ? zincScale : o.metal === "denarius" ? denariusScale : silverScale;
       const base = sc(v), c = d3.color(base);
       const decay = o.metal === "zinc" ? 0.15 : 1 - v;
       const tr = sel => (dur ? sel.transition().duration(dur) : sel);
@@ -387,7 +389,26 @@
     const good = inner.append("rect").attr("x", -o.r).attr("width", 2 * o.r).attr("fill", o.good);
     const surf = inner.append("line").attr("x1", -o.r).attr("x2", o.r).attr("stroke", "rgba(255,255,255,.55)").attr("stroke-width", 1.2);
     inner.append("circle").attr("r", o.r * 0.62).attr("fill", "none").attr("stroke", "rgba(0,0,0,.18)").attr("stroke-width", 1);
-    g.append("circle").attr("r", o.r).attr("fill", "none").attr("stroke", o.rim).attr("stroke-width", Math.max(2, o.r * 0.12));
+    // struck-metal finish shared with makeCoin
+    const fx = g.append("defs");
+    const nf = fx.append("filter").attr("id", id + "n").attr("x", 0).attr("y", 0).attr("width", 1).attr("height", 1);
+    nf.append("feTurbulence").attr("type", "fractalNoise").attr("baseFrequency", 0.85).attr("numOctaves", 2).attr("seed", meltUid);
+    nf.append("feColorMatrix").attr("type", "matrix").attr("values", "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05");
+    const sh = fx.append("radialGradient").attr("id", id + "s");
+    sh.append("stop").attr("offset", "0%").attr("stop-color", "#fff").attr("stop-opacity", .75);
+    sh.append("stop").attr("offset", "100%").attr("stop-color", "#fff").attr("stop-opacity", 0);
+    const tn = fx.append("radialGradient").attr("id", id + "t");
+    tn.append("stop").attr("offset", "45%").attr("stop-color", "#000").attr("stop-opacity", 0);
+    tn.append("stop").attr("offset", "100%").attr("stop-color", "#000").attr("stop-opacity", .38);
+    const lathe = inner.append("g").attr("fill", "none").attr("stroke", "#fff").attr("stroke-opacity", .08);
+    d3.range(o.r * 0.12, o.r * 0.86, Math.max(1.6, o.r / 22)).forEach(rr => lathe.append("circle").attr("r", rr).attr("stroke-width", .5));
+    inner.append("rect").attr("x", -o.r).attr("y", -o.r).attr("width", 2 * o.r).attr("height", 2 * o.r).attr("filter", `url(#${id}n)`).attr("opacity", .22).style("mix-blend-mode", "multiply");
+    inner.append("circle").attr("r", o.r).attr("fill", `url(#${id}t)`);
+    inner.append("ellipse").attr("cx", -o.r * .3).attr("cy", -o.r * .35).attr("rx", o.r * .42).attr("ry", o.r * .24).attr("transform", `rotate(-35 ${-o.r * .3} ${-o.r * .35})`).attr("fill", `url(#${id}s)`).attr("opacity", .45);
+    const bv = fx.append("linearGradient").attr("id", id + "b").attr("x1", "15%").attr("y1", "10%").attr("x2", "85%").attr("y2", "90%");
+    bv.append("stop").attr("offset", "0%").attr("stop-color", d3.color(o.rim).brighter(1.6).formatHex());
+    bv.append("stop").attr("offset", "100%").attr("stop-color", d3.color(o.rim).darker(0.8).formatHex());
+    g.append("circle").attr("r", o.r).attr("fill", "none").attr("stroke", `url(#${id}b)`).attr("stroke-width", Math.max(2, o.r * 0.12));
     const est = g.append("circle").attr("r", o.r + Math.max(3, o.r * 0.1)).attr("fill", "none").attr("stroke", "#EFE4CC").attr("stroke-width", 1).attr("stroke-dasharray", "2 3").attr("opacity", o.est ? 0.8 : 0);
     function place(f, dur, delay) {
       const yTop = o.r - 2 * o.r * Math.max(0, Math.min(1, f));
