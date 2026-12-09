@@ -44,3 +44,8 @@ python3 -m http.server 8000
 ```
 
 then visit `http://localhost:8000`.
+
+
+## About page
+
+`about.html` is the investigator page, linked from the colophon on the main page and the Evidence Room footer. Its portrait lives in `images/investigator.jpg`.

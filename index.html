@@ -214,6 +214,14 @@ svg text:not([fill]) { fill: var(--muted); }
 .cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 10px; padding: 16px 28px; font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: .06em; color: var(--ink); background: var(--brass-hi); text-decoration: none; box-shadow: 0 0 0 1px var(--brass), 0 0 0 5px var(--ground), 0 0 0 6px var(--brass); transition: background .2s; }
 .cta:hover { background: var(--paper); }
 .final .sub { font-family: var(--f-type); font-size: 13px; color: var(--muted); margin-top: 16px; }
+.colophon { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.colophon .col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 44px; }
+.colophon h4 { font-family: var(--f-display); font-size: 17px; letter-spacing: .04em; color: var(--paper); margin: 0 0 6px; }
+.colophon p { font-size: 16.5px; line-height: 1.55; color: var(--text); margin: 0 0 12px; max-width: 34em; }
+.colophon a { color: var(--brass-hi); }
+.about-btn { display: inline-block; font-family: var(--f-type); font-size: 14px; padding: 9px 16px; border: 1px solid var(--brass); color: var(--brass-hi) !important; text-decoration: none; transition: background .2s, color .2s; }
+.about-btn:hover, .about-btn:focus-visible { background: var(--brass); color: var(--ground) !important; }
+@media (max-width: 700px) { .colophon .col-grid { grid-template-columns: 1fr; } }
 .sources { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--rule); font-family: var(--f-type); font-size: 12.5px; color: var(--muted); columns: 2; column-gap: 40px; }
 .sources p { margin: 0 0 .7em; break-inside: avoid; }
 .sources a { color: var(--worn); }
@@ -683,6 +691,28 @@ svg text:not([fill]) { fill: var(--muted); }
       <div class="eyebrow" style="color:var(--red-hi);margin-bottom:12px">Case closed</div>
       <a class="cta" href="explore.html">Open the evidence room →</a>
       <div class="sub">Nine exhibits re-argue the case, one for each turn in the story. Check my work.</div>
+    </div>
+    <div class="colophon" id="colophon">
+      <div class="eyebrow" style="margin-bottom:14px">Colophon · how this case file was made</div>
+      <div class="col-grid">
+        <div>
+          <h4>The investigator</h4>
+          <p>Written and designed by Henry Slater, 2026. Thanks to the test readers whose notes reshaped the story.</p>
+          <a class="about-btn" href="about.html">About the investigator →</a>
+        </div>
+        <div>
+          <h4>The method</h4>
+          <p>Every case is measured against itself: its first record is 100%, and each later value is a share of that start. The five coins are measured differently (silver in the denarius, gold in the stater, bronze per unit of value in Alexandria, silver in the English penny, and what a dollar buys), so the charts compare the shape of each decline, not the metal. Where sources give a range, I plot the midpoint; where a value comes from ancient texts instead of lab tests, it is marked as an estimate.</p>
+        </div>
+        <div>
+          <h4>The build</h4>
+          <p>Charts drawn with <a href="https://d3js.org" target="_blank" rel="noopener">D3.js</a> (v7) in plain HTML, CSS and JavaScript, hosted on GitHub Pages. The coins are drawn from the data, not photographed: their colour, wear and size follow the numbers. Type is set in Cinzel, after Roman inscriptions; Crimson Pro for reading; and Special Elite for the case-file notes.</p>
+        </div>
+        <div>
+          <h4>Use of AI</h4>
+          <p>I used Claude, an AI assistant made by Anthropic, as a collaborator on this project. It helped write and debug the D3 code, drafted passages of text from my project brief, and suggested chart designs. I chose the topic, gathered the data, set the direction, decided what stayed and what changed, and revised the work after reader testing. Every figure on this site traces back to a source listed below, and any errors are mine.</p>
+        </div>
+      </div>
     </div>
     <div class="sources">
       <div class="eyebrow" style="margin-bottom:10px">Sources · for readers and teachers who want to check the work</div>
