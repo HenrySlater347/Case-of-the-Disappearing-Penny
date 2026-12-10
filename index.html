@@ -1921,7 +1921,7 @@ svg text:not([fill]) { fill: var(--muted); }
     const ring = ghost.append("circle").attr("r", Rmax).attr("fill", "none").attr("stroke", C.paper).attr("stroke-width", 1.6).attr("stroke-dasharray", "4 4");
     ghost.append("text").attr("text-anchor", "middle").attr("dy", "0.36em").style("font-family", "var(--f-display)").style("font-weight", 700).attr("font-size", Rmax * 0.9).attr("fill", C.paper).text("?");
     if (vertical) ghost.append("text").attr("x", Rmax + 8).attr("y", 4).attr("font-size", 10.5).attr("fill", C.paper).text("2038 · ?");
-    else { ghost.append("text").attr("y", -Rmax - 10).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("next generation"); ghost.append("text").attr("y", Rmax + 15).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("2038"); }
+    else { ghost.append("text").attr("y", -Rmax - 22).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("Next"); ghost.append("text").attr("y", -Rmax - 9).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("Generation"); ghost.append("text").attr("y", Rmax + 15).attr("text-anchor", "middle").attr("font-size", 10.5).attr("fill", C.paper).text("2038"); }
     // a quiet comparison at generation 5 (four hand-offs)
     const [ax, ay] = pos(0, 4), [bx, by] = pos(1, 4);
     const cmp = svg.append("g").attr("opacity", 0);
